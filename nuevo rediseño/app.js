@@ -1,0 +1,402 @@
+import {
+  CONTACT,
+  PROJECTS,
+  REVIEWS,
+  $,
+  $$,
+  getSavedLang,
+  setSavedLang,
+  initThemeToggle,
+  initSmartHeader,
+  initBackToTopMarquees,
+  initDialogsAndDrawer,
+  syncLangBadges,
+} from './data.js';
+
+const state = {
+  lang: getSavedLang(),
+  filter: 'all',
+};
+
+const i18n = {
+  es: {
+    skip: 'Saltar al contenido principal',
+    'nav.home': 'INICIO',
+    'nav.about': 'SOBRE MÍ',
+    'nav.projects': 'MIS PROYECTOS',
+    'nav.process': 'CÓMO TRABAJO',
+    'nav.pricing': 'PRECIOS ↗',
+    'nav.contact': 'CONTACTO',
+    'nav.cta': 'CONTACTAR',
+    'hero.playHint': 'VER SHOWCASE →',
+    'about.badge': 'SOBRE MÍ · PALMA DE MALLORCA',
+    'about.title': 'WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA',
+    'about.cta': 'VER MIS PROYECTOS',
+    'about.lead': 'Soy Musa. Diseño y programo cada proyecto desde cero para que tu negocio destaque de verdad en internet y en la calle.',
+    'about.p1': 'No soy una agencia llena de intermediarios ni trabajo con plantillas lentas. Hablas directamente conmigo desde la primera idea hasta el día en que tu web, tu carta QR o tus reservas empiezan a traer clientes reales.',
+    'about.p2': 'Me encargo del entorno digital completo: web, cartas interactivas con alérgenos e idiomas, códigos QR físicos para mesas y furgonetas, posicionamiento en Google Maps y propiedad 100% del código para ti.',
+    'about.sealCode': 'MNX-V2.0 · ESTUDIO INDEPENDIENTE',
+    'metrics.m1.label': 'Proyectos en producción',
+    'metrics.m1.sub': "Palma, Port d'Andratx y Reino Unido",
+    'metrics.m2.label': 'Valoración en Google Maps',
+    'metrics.m2.sub': 'Reseñas reales verificadas',
+    'metrics.m3.label': 'Comisiones en reservas',
+    'metrics.m3.sub': 'Sistemas propios sin cuotas mensuales',
+    'metrics.m4.label': 'Propiedad total',
+    'metrics.m4.sub': 'Código fuente, dominio y activos tuyos',
+    'projects.eyebrow': '◊◊ MIS PROYECTOS · CASOS REALES',
+    'projects.title': 'QUÉ HAY DETRÁS DE CADA TRABAJO',
+    'projects.intro': 'Toca cualquier proyecto para abrir su ficha completa en una nueva ventana: carta digital con alérgenos, códigos QR físicos, reservas, apps propias e identidad.',
+    'projects.fAll': 'TODOS (10)',
+    'projects.fHosp': 'RESTAURACIÓN & QR',
+    'projects.fLocal': 'NEGOCIOS LOCALES',
+    'projects.fBrand': 'E-COMMERCE & COMUNIDAD',
+    'projects.viewCase': 'VER QUÉ SE HIZO →',
+    'p1.title': 'CONSULTORÍA',
+    'p1.desc1': 'Todo proyecto empieza escuchando de verdad. Antes de tocar una pantalla, me siento contigo (en persona en Palma o por llamada) para entender cómo funciona tu negocio, quién es tu cliente y qué necesitas resolver: más reservas, una carta QR clara o una imagen que transmita confianza.',
+    'p1.desc2': 'Analizo tu ficha de Google Maps y tu competencia local para detectar oportunidades reales y definir un alcance claro y honesto desde el primer día.',
+    'p2.title': 'ARQUITECTURA',
+    'p2.desc1': 'Ordeno la estructura para que cualquier persona entienda en 3 segundos qué haces, dónde estás y dónde pulsar para reservar mesa, pedir cita o escribirte por WhatsApp sin rodeos.',
+    'p2.desc2': 'Planifico también los idiomas (ES/EN/DE/FR/AR), los alérgenos en hostelería y la conexión con el mundo físico: códigos QR de mesa, carteles exteriores, tarjetas o vinilos de flota.',
+    'p3.title': 'DISEÑO & CÓDIGO',
+    'p3.desc1': 'Diseño la identidad visual y programo tu web desde cero con código limpio y moderno (HTML5, TypeScript, Tailwind, Supabase y Cloudflare). Cero plantillas pesadas ni plugins que frenen tu móvil.',
+    'p3.desc2': 'Cuido cada transición, el contraste Día/Noche, la lectura en iPhone y Android y las herramientas a medida que necesites: desde apps para editar tu carta hasta sistemas propios de reservas.',
+    'p4.title': 'DESPEGUE',
+    'p4.desc1': 'Publico tu web en producción con dominio propio, certificado SSL, velocidad Cloudflare Edge, SEO local y vinculación a tu ficha de Google Maps y reseñas.',
+    'p4.desc2': 'El 100% del código y los activos son tuyos desde el primer día. Y después no desaparezco: sigo a un mensaje de WhatsApp para cambios, nuevos QR o mejoras futuras.',
+    'pricingCta.kicker': '◊◊ TARIFAS EN PÁGINA APARTE',
+    'pricingCta.title': '¿QUIERES VER LOS PLANES Y PRECIOS AL DETALLE?',
+    'pricingCta.btn': 'VER PLANES Y PRECIOS ↗',
+    'pricingCta.desc': 'Para mantener la portada limpia y centrada en el trabajo real, he separado las tarifas y preguntas frecuentes en su propia página.',
+    'reviews.eyebrow': '◇◇ 5.0 ESTRELLAS EN GOOGLE MAPS',
+    'reviews.title': 'LO QUE DICEN LOS NEGOCIOS QUE YA CONFÍAN EN MYNEXT',
+    'reviews.cta': 'VER EN GOOGLE MAPS',
+    'footer.tagline': 'HABLEMOS DE TU PROYECTO.<br />SIN COMPROMISO.',
+    'footer.waBtn': 'WHATSAPP DIRECTO',
+    'footer.formLead': 'Cuéntame brevemente qué necesitas y te respondo en menos de 24h directamente por correo o WhatsApp.',
+    'footer.accept': 'Acepto recibir respuesta sobre mi solicitud (<span class="is-accent-text">sin spam</span>)',
+    'footer.submit': 'ENVIAR MENSAJE',
+    'heroModal.eyebrow': '◊◊ SHOWCASE MYNEXT 2026',
+    'heroModal.title': 'PROYECTOS REALES EN PRODUCCIÓN',
+    'err.email': 'Introduce un correo válido.',
+    'err.name': 'Indica tu nombre o negocio.',
+    'err.message': 'Describe brevemente tu proyecto (mín. 10 caracteres).',
+    'err.accept': 'Debes aceptar la casilla para enviar.',
+    'form.success': '¡Mensaje listo! Puedes enviarlo en tu correo o abrir WhatsApp directamente.',
+  },
+  en: {
+    skip: 'Skip to main content',
+    'nav.home': 'HOME',
+    'nav.about': 'ABOUT ME',
+    'nav.projects': 'MY PROJECTS',
+    'nav.process': 'HOW I WORK',
+    'nav.pricing': 'PRICING ↗',
+    'nav.contact': 'CONTACT',
+    'nav.cta': 'GET IN TOUCH',
+    'hero.playHint': 'VIEW SHOWCASE →',
+    'about.badge': 'ABOUT ME · PALMA DE MALLORCA',
+    'about.title': 'MEMORABLE WEBSITES & CUSTOM DIGITAL SYSTEMS',
+    'about.cta': 'VIEW MY PROJECTS',
+    'about.lead': 'I’m Musa. I design and code every project from scratch so your business truly stands out online and on the street.',
+    'about.p1': 'No agency layers or slow bloated templates. You talk directly to me from the first idea until the day your website, QR menu, or bookings bring real clients.',
+    'about.p2': 'I handle the full digital ecosystem: websites, interactive menus with allergens & languages, physical QR stands for tables and vans, Google Maps SEO, and 100% code ownership.',
+    'about.sealCode': 'MNX-V2.0 · INDEPENDENT STUDIO',
+    'metrics.m1.label': 'Live production projects',
+    'metrics.m1.sub': "Palma, Port d'Andratx & UK",
+    'metrics.m2.label': 'Google Maps rating',
+    'metrics.m2.sub': 'Verified real reviews',
+    'metrics.m3.label': 'Booking commissions',
+    'metrics.m3.sub': 'Own systems with zero monthly fees',
+    'metrics.m4.label': 'Full ownership',
+    'metrics.m4.sub': 'Source code, domain & assets yours',
+    'projects.eyebrow': '◊◊ MY PROJECTS · REAL WORK',
+    'projects.title': 'WHAT’S BEHIND EVERY PROJECT',
+    'projects.intro': 'Tap any project to open its full case study in a new window: digital menu with allergens, physical QR stands, bookings, custom apps & branding.',
+    'projects.fAll': 'ALL (10)',
+    'projects.fHosp': 'HOSPITALITY & QR',
+    'projects.fLocal': 'LOCAL BUSINESS',
+    'projects.fBrand': 'E-COMMERCE & COMMUNITY',
+    'projects.viewCase': 'SEE WHAT WE BUILT →',
+    'p1.title': 'CONSULTING',
+    'p1.desc1': 'Every project begins with real listening. Before opening any design tool, I meet with you (in Palma or on a call) to understand your business, ideal customers, and core goals.',
+    'p1.desc2': 'I audit your Google Maps profile and local competitors to spot practical wins and agree on a clear, honest scope from day one.',
+    'p2.title': 'ARCHITECTURE',
+    'p2.desc1': 'I organize every section so visitors understand what you offer in 3 seconds and know right where to tap to book or message you on WhatsApp.',
+    'p2.desc2': 'I also plan languages (ES/EN/DE/FR/AR), hospitality allergen clarity, and physical touchpoints: table QRs, storefront posters, cards, and fleet wraps.',
+    'p3.title': 'DESIGN & CODE',
+    'p3.desc1': 'I design the interface and code it from scratch with clean modern tech (HTML5, TypeScript, Tailwind, Supabase & Cloudflare). Zero bloated templates.',
+    'p3.desc2': 'Every transition, Day/Night contrast pair, mobile layout, and custom tool (like private menu-editor apps or direct booking flows) is crafted with care.',
+    'p4.title': 'LAUNCH',
+    'p4.desc1': 'I launch with custom domain, SSL, Cloudflare Edge speed, local SEO, and Google Maps review integration ready to go.',
+    'p4.desc2': 'You own 100% of the code and assets from day one—and I stay one WhatsApp message away for updates, new QRs, or future growth.',
+    'pricingCta.kicker': '◊◊ DEDICATED PRICING PAGE',
+    'pricingCta.title': 'WANT TO SEE PLANS & PRICING IN DETAIL?',
+    'pricingCta.btn': 'VIEW PLANS & PRICING ↗',
+    'pricingCta.desc': 'To keep the main page clean and focused on real work, pricing and FAQs live on their own dedicated page.',
+    'reviews.eyebrow': '◇◇ 5.0 STARS ON GOOGLE MAPS',
+    'reviews.title': 'WHAT BUSINESSES WHO TRUST MYNEXT SAY',
+    'reviews.cta': 'VIEW ON GOOGLE MAPS',
+    'footer.tagline': 'LET’S TALK ABOUT YOUR PROJECT.<br />NO OBLIGATION.',
+    'footer.waBtn': 'DIRECT WHATSAPP',
+    'footer.formLead': 'Tell me briefly what you need and I will reply in under 24 hours directly by email or WhatsApp.',
+    'footer.accept': 'I agree to receive a reply to my request (<span class="is-accent-text">no spam</span>)',
+    'footer.submit': 'SEND MESSAGE',
+    'heroModal.eyebrow': '◊◊ MYNEXT SHOWCASE 2026',
+    'heroModal.title': 'REAL PROJECTS IN PRODUCTION',
+    'err.email': 'Please enter a valid email.',
+    'err.name': 'Please enter your name or business.',
+    'err.message': 'Briefly describe your project (min. 10 chars).',
+    'err.accept': 'Please check the box to submit.',
+    'form.success': 'Message ready! Send it via email or open WhatsApp directly.',
+  },
+};
+
+const processLists = {
+  p1: {
+    es: ['Reunión directa 1:1', 'Auditoría Google Maps', 'Objetivos y cliente ideal', 'Estudio competencia', 'Alcance y plazo claro', 'Sin intermediarios'],
+    en: ['Direct 1:1 kickoff', 'Google Maps audit', 'Goals & target audience', 'Local competitor review', 'Clear scope & timeline', 'Zero middlemen'],
+  },
+  p2: {
+    es: ['Mapa de secciones', 'Flujo WhatsApp / Reservas', 'Idiomas y alérgenos', 'Materiales físicos QR', 'SEO local base', 'Enfoque Mobile-First'],
+    en: ['Section blueprint', 'WhatsApp / Booking flow', 'Languages & allergens', 'Physical QR touchpoints', 'Local SEO base', 'Mobile-first layout'],
+  },
+  p3: {
+    es: ['Diseño exclusivo cero', 'Código limpio rápido', 'Modo Día / Noche', 'Apps de gestión propias', 'Seguridad y cabeceras', 'Pruebas en móvil real'],
+    en: ['Bespoke UI design', 'Clean fast codebase', 'Day / Night themes', 'Custom admin apps', 'Security headers', 'Real mobile testing'],
+  },
+  p4: {
+    es: ['Dominio y SSL activo', 'Cloudflare Edge global', 'Alta Google Maps', 'Propiedad 100% código', 'Guía rápida de uso', 'Soporte post-entrega'],
+    en: ['Domain & SSL live', 'Global Cloudflare Edge', 'Google Maps synced', '100% code ownership', 'Quick handover guide', 'Post-launch support'],
+  },
+};
+
+function applyTranslations() {
+  const dict = i18n[state.lang];
+  syncLangBadges(state.lang);
+
+  $$('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+
+  Object.entries(processLists).forEach(([id, data]) => {
+    const el = $(`#${id}-list`);
+    if (el) el.innerHTML = data[state.lang].map((item) => `<li>${item}</li>`).join('');
+  });
+
+  renderPortfolio();
+  renderReviewsCarousel();
+  renderHeroLightbox();
+}
+
+function renderPortfolio() {
+  const grid = $('#portfolio-grid');
+  if (!grid) return;
+  const dict = i18n[state.lang];
+  const filtered = state.filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.group === state.filter);
+
+  grid.innerHTML = filtered
+    .map(
+      (p) => `
+      <a href="./proyecto.html?slug=${p.slug}" target="_blank" rel="noopener noreferrer" class="case-card">
+        <div class="case-card__media">
+          <img src="${p.image}" alt="${p.title}" loading="eager" />
+        </div>
+        <div class="case-card__tags">
+          <span class="case-sector-pill">${p.sector[state.lang]}</span>
+          <span class="case-result-pill">${p.result[state.lang]}</span>
+        </div>
+        <h3 class="case-card__title">${p.title}</h3>
+        <p class="case-card__desc">${p.summary[state.lang]}</p>
+        <div class="case-card__meta">
+          <span class="case-card__btn">${dict['projects.viewCase']}</span>
+          <span class="case-card__loc">${p.location}</span>
+        </div>
+      </a>
+    `,
+    )
+    .join('');
+}
+
+function renderReviewsCarousel() {
+  const track = $('#reviews-track');
+  if (!track) return;
+  const doubled = [...REVIEWS, ...REVIEWS];
+
+  track.innerHTML = doubled
+    .map(
+      (r, idx) => `
+      <button type="button" class="review-tile" data-review-idx="${idx % REVIEWS.length}">
+        <div class="review-tile__top">
+          <span class="review-tile__stars" aria-hidden="true">★★★★★</span>
+          <span class="review-result-chip">${r.result[state.lang]}</span>
+        </div>
+        <p class="review-tile__quote">“${r.text[state.lang]}”</p>
+        <span class="review-tile__author">
+          <span class="review-avatar" aria-hidden="true">${r.initials}</span>
+          <span class="review-author-meta">
+            <strong>${r.name}</strong>
+            <span>${r.company}</span>
+          </span>
+        </span>
+      </button>
+    `,
+    )
+    .join('');
+
+  track.querySelectorAll('[data-review-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const r = REVIEWS[Number(btn.getAttribute('data-review-idx'))];
+      if (!r) return;
+      $('#rd-name').textContent = r.name;
+      $('#rd-company').textContent = r.company;
+      $('#rd-text').textContent = r.text[state.lang];
+      $('#rd-result').textContent = r.result[state.lang];
+      $('#review-dialog')?.showModal();
+    });
+  });
+}
+
+function renderHeroLightbox() {
+  const grid = $('#hero-lightbox-grid');
+  if (!grid) return;
+  grid.innerHTML = PROJECTS.slice(0, 8)
+    .map(
+      (p) => `
+      <a href="./proyecto.html?slug=${p.slug}" target="_blank" rel="noopener noreferrer" class="lightbox-item">
+        <img src="${p.image}" alt="${p.title}" loading="lazy" />
+        <span>${p.title} →</span>
+      </a>
+    `,
+    )
+    .join('');
+}
+
+function initProcessStackMotion() {
+  const panels = $$('.process-panel');
+  if (!panels.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight || 1;
+    panels.forEach((panel, i) => {
+      const inner = panel.querySelector('.process-panel__inner');
+      if (!inner) return;
+      const next = panels[i + 1];
+      if (!next) {
+        inner.style.transform = '';
+        inner.style.opacity = '';
+        return;
+      }
+      const nextTop = next.getBoundingClientRect().top;
+      const progress = Math.max(0, Math.min(1, (vh - nextTop) / vh));
+      const scale = 1 - progress * 0.06;
+      const opacity = 1 - progress * 0.45;
+      inner.style.transform = `scale(${scale.toFixed(4)})`;
+      inner.style.opacity = opacity.toFixed(3);
+    });
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    },
+    { passive: true },
+  );
+  update();
+}
+
+function initScrollSpy() {
+  const links = $$('.nav-desktop .nav-link[href^="#"]');
+  const sections = links.map((l) => $(l.getAttribute('href'))).filter(Boolean);
+  if (!sections.length || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = `#${entry.target.id}`;
+        links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === id));
+      });
+    },
+    { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
+  );
+  sections.forEach((s) => observer.observe(s));
+}
+
+function initFilters() {
+  $$('.filter-chip[data-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $$('.filter-chip[data-filter]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      state.filter = btn.getAttribute('data-filter') || 'all';
+      renderPortfolio();
+    });
+  });
+}
+
+function initForm() {
+  const form = $('#contact-form');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const dict = i18n[state.lang];
+    const emailEl = $('#cf-email');
+    const nameEl = $('#cf-name');
+    const msgEl = $('#cf-message');
+    const acceptEl = $('#cf-accept');
+    const feedback = $('#form-feedback');
+
+    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim());
+    const okName = nameEl.value.trim().length >= 2;
+    const okMsg = msgEl.value.trim().length >= 10;
+    const okAccept = acceptEl.checked;
+
+    emailEl.classList.toggle('is-invalid', !okEmail);
+    nameEl.classList.toggle('is-invalid', !okName);
+    msgEl.classList.toggle('is-invalid', !okMsg);
+
+    $('#err-email').textContent = okEmail ? '' : dict['err.email'];
+    $('#err-name').textContent = okName ? '' : dict['err.name'];
+    $('#err-message').textContent = okMsg ? '' : dict['err.message'];
+    $('#err-accept').textContent = okAccept ? '' : dict['err.accept'];
+
+    if (!okEmail || !okName || !okMsg || !okAccept) return;
+
+    const service = $('#cf-service').value;
+    const body = `Hola Musa,\n\nNombre/Negocio: ${nameEl.value.trim()}\nEmail: ${emailEl.value.trim()}\nProyecto: ${service}\n\nMensaje:\n${msgEl.value.trim()}`;
+    const mailUrl = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Nuevo Proyecto (${service}) | MYNEXT`)}&body=${encodeURIComponent(body)}`;
+    const waUrl = `https://wa.me/${CONTACT.phone}?text=${encodeURIComponent(body)}`;
+
+    feedback.className = 'mc-feedback is-success';
+    feedback.innerHTML = `${dict['form.success']}<br><a href="${mailUrl}" style="text-decoration:underline;margin-right:16px;">Abrir Email →</a><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Enviar por WhatsApp →</a>`;
+    form.reset();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const toggleLang = () => {
+    state.lang = state.lang === 'es' ? 'en' : 'es';
+    setSavedLang(state.lang);
+    applyTranslations();
+  };
+  $('#lang-toggle')?.addEventListener('click', toggleLang);
+  $('#lang-toggle-mobile')?.addEventListener('click', toggleLang);
+  $('#hero-lightbox-trigger')?.addEventListener('click', () => $('#hero-lightbox')?.showModal());
+
+  initThemeToggle();
+  initSmartHeader();
+  initProcessStackMotion();
+  initScrollSpy();
+  initBackToTopMarquees();
+  initDialogsAndDrawer();
+  initFilters();
+  initForm();
+  applyTranslations();
+});

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planes y Precios — MyNext by Musa</title>
+  <meta name="description" content="Tarifas claras y transparentes de MyNext by Musa: Plan Básico (280€), Plan Business (380€), Cartas Digitales QR y SEO Local. Sin letra pequeña." />
+  <link rel="icon" type="image/svg+xml" href="./brand/favicon/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="./brand/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" href="./brand/favicon/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip">Saltar al contenido principal</a>
+
+  <!-- HEADER -->
+  <header class="site-header header-revelador" id="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-logo-link" aria-label="MyNext by Musa — Inicio">
+        <img src="./brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-dark" width="196" height="44" />
+        <img src="./brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-light" width="196" height="44" />
+        <img src="./brand/logos/Avatar_Circular_Negro_Lavanda.svg" alt="MyNext by Musa" class="logo-mobile logo-for-dark" width="40" height="40" />
+        <span class="logo-mobile logo-mobile-frame logo-for-light" aria-hidden="true">
+          <img src="./brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="MyNext by Musa" width="24" height="24" />
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a href="./index.html#inicio" class="nav-link" data-i18n="nav.home">INICIO</a>
+        <a href="./index.html#sobre-mi" class="nav-link" data-i18n="nav.about">SOBRE MÍ</a>
+        <a href="./index.html#proyectos" class="nav-link" data-i18n="nav.projects">MIS PROYECTOS</a>
+        <a href="./index.html#proceso" class="nav-link" data-i18n="nav.process">CÓMO TRABAJO</a>
+        <a href="./planes.html" class="nav-link is-active" data-i18n="nav.pricing">PRECIOS</a>
+        <a href="./index.html#contacto" class="nav-link" data-i18n="nav.contact">CONTACTO</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
+          <span data-lang-badge="es" class="is-current">ES</span>
+          <span class="lang-sep">/</span>
+          <span data-lang-badge="en">EN</span>
+        </button>
+
+        <button type="button" id="mobile-menu-open" class="mobile-burger" aria-label="Abrir menú" aria-controls="mobile-nav-dialog">
+          <span></span><span></span><span></span>
+        </button>
+
+        <a href="./index.html#inicio" class="mc-pill mc-pill--header">
+          <span class="mc-pill__label" data-i18n="back.home">← VOLVER A INICIO</span>
+          <span class="mc-pill__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <dialog id="mobile-nav-dialog" class="mobile-drawer" aria-label="Menú de navegación">
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__top">
+        <img src="./brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="150" height="34" />
+        <img src="./brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="150" height="34" />
+        <div class="mobile-drawer__top-actions">
+          <button type="button" id="lang-toggle-mobile" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
+            <span data-lang-badge="es" class="is-current">ES</span>
+            <span class="lang-sep">/</span>
+            <span data-lang-badge="en">EN</span>
+          </button>
+          <button type="button" id="mobile-menu-close" class="drawer-close" aria-label="Cerrar menú">✕</button>
+        </div>
+      </div>
+      <nav class="mobile-drawer__links">
+        <a href="./index.html#inicio" data-mobile-link data-i18n="nav.home">INICIO</a>
+        <a href="./index.html#sobre-mi" data-mobile-link data-i18n="nav.about">SOBRE MÍ</a>
+        <a href="./index.html#proyectos" data-mobile-link data-i18n="nav.projects">MIS PROYECTOS</a>
+        <a href="./index.html#proceso" data-mobile-link data-i18n="nav.process">CÓMO TRABAJO</a>
+        <a href="./planes.html" data-mobile-link class="is-accent" data-i18n="nav.pricing">PRECIOS</a>
+        <a href="./index.html#contacto" data-mobile-link data-i18n="nav.contact">CONTACTO</a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <div class="eco-dots" aria-hidden="true">
+          <span class="eco-dot eco-dot--lavender"></span>
+          <span class="eco-dot eco-dot--orange"></span>
+          <span class="eco-dot eco-dot--cobalt"></span>
+        </div>
+        <p>Palma de Mallorca · +34 673 109 486</p>
+        <p>mynextbymusa@gmail.com</p>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content" class="planes-page">
+    <section class="services-section planes-hero">
+      <div class="mc-container">
+        <div class="services-head">
+          <p class="eyebrow-lead is-mono-kicker" data-i18n="planes.kicker">◊◊ TARIFAS TRANSPARENTES · SIN LETRA PEQUEÑA</p>
+          <h1 class="display-h2 services-title" data-i18n="planes.title">PLANES Y PRECIOS CLAROS</h1>
+          <div class="services-subgrid">
+            <p class="body-copy" data-i18n="planes.p1">
+              Sin sorpresas ni presupuestos inflados de agencia. Trabajas directamente conmigo y el 100% del código y dominio quedan a tu nombre.
+            </p>
+            <p class="body-copy" data-i18n="planes.p2">
+              Elige el plan que mejor encaje con tu negocio o escríbeme por WhatsApp si necesitas una carta QR, una app propia o algo a medida.
+            </p>
+          </div>
+        </div>
+
+        <div id="planes-cards-grid" class="services-cards-grid"></div>
+
+        <!-- Included guarantee strip -->
+        <div class="included-strip">
+          <span class="included-strip__title" data-i18n="planes.includedTitle">INCLUIDO EN CUALQUIER PROYECTO MYNEXT</span>
+          <div class="included-strip__items">
+            <span data-i18n="planes.inc1">Diseño 100% desde cero</span>
+            <span data-i18n="planes.inc2">Velocidad Cloudflare Edge</span>
+            <span data-i18n="planes.inc3">Mobile-First iOS / Android</span>
+            <span data-i18n="planes.inc4">Trato directo 1:1 con Musa</span>
+          </div>
+        </div>
+
+        <!-- 3 Real Footnotes from original planes/index.html -->
+        <div id="planes-notes-grid" class="plan-notes-grid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-section" aria-labelledby="faq-heading">
+      <div class="mc-container faq-layout">
+        <div class="faq-head">
+          <p class="eyebrow-lead is-mono-kicker" data-i18n="faq.eyebrow">◊◊ TRANSPARENCIA TOTAL</p>
+          <h2 id="faq-heading" class="display-h2 faq-title" data-i18n="faq.title">PREGUNTAS FRECUENTES</h2>
+          <p class="body-copy faq-intro" data-i18n="faq.intro">
+            Todo lo que suele preguntar un negocio antes de empezar. Si tienes otra duda, escríbeme directo por WhatsApp.
+          </p>
+          <a href="https://wa.me/34673109486?text=%C2%A1Hola%20Musa!%20Tengo%20una%20duda%20sobre%20los%20planes%20y%20precios%20de%20MYNEXT." target="_blank" rel="noopener noreferrer" class="mc-pill">
+            <span class="mc-pill__label" data-i18n="faq.cta">PREGUNTAR POR WHATSAPP</span>
+            <span class="mc-pill__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div id="planes-faq-list" class="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer case-footer">
+    <div class="mc-container footer-legal">
+      <span>© 2026 MyNext by Musa · Palma de Mallorca</span>
+      <div class="footer-legal__links">
+        <a href="./index.html" data-i18n="nav.home">INICIO</a>
+        <a href="./index.html#proyectos" data-i18n="nav.projects">MIS PROYECTOS</a>
+        <a href="tel:+34673109486">+34 673 109 486</a>
+        <a href="mailto:mynextbymusa@gmail.com">MYNEXTBYMUSA@GMAIL.COM</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING THEME TOGGLE -->
+  <button type="button" id="theme-toggle" class="tdnn" aria-label="Cambiar entre modo Noche Violeta y modo Día Naranja" aria-pressed="false">
+    <span class="tdnn__orb" aria-hidden="true">
+      <span class="tdnn__star tdnn__star--1"></span>
+      <span class="tdnn__star tdnn__star--2"></span>
+      <span class="tdnn__star tdnn__star--3"></span>
+    </span>
+  </button>
+
+  <script type="module" src="./planes.js"></script>
+</body>
+</html>
