@@ -10,6 +10,7 @@ import {
   initThemeToggle,
   initSmartHeader,
   initDialogsAndDrawer,
+  initScrollReveals,
   syncLangBadges,
 } from './data.js';
 
@@ -24,7 +25,7 @@ const copy = {
     'nav.process': 'CÓMO TRABAJO',
     'nav.pricing': 'PRECIOS',
     'nav.contact': 'CONTACTO',
-    'back.home': '← VOLVER A INICIO',
+    'back.home': 'VOLVER A INICIO',
     'planes.kicker': '◊◊ TARIFAS TRANSPARENTES · SIN LETRA PEQUEÑA',
     'planes.title': 'PLANES Y PRECIOS CLAROS',
     'planes.p1': 'Sin sorpresas ni presupuestos inflados de agencia. Trabajas directamente conmigo y el 100% del código y dominio quedan a tu nombre.',
@@ -47,7 +48,7 @@ const copy = {
     'nav.process': 'HOW I WORK',
     'nav.pricing': 'PRICING',
     'nav.contact': 'CONTACT',
-    'back.home': '← BACK TO HOME',
+    'back.home': 'BACK TO HOME',
     'planes.kicker': '◊◊ TRANSPARENT PRICING · ZERO FINE PRINT',
     'planes.title': 'CLEAR PLANS & PRICING',
     'planes.p1': 'No agency markups or hidden surprises. You work directly with me and own 100% of your code and domain.',
@@ -144,5 +145,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initSmartHeader();
   initDialogsAndDrawer();
+  initScrollReveals();
   render();
 });

@@ -8,6 +8,7 @@ import {
   initThemeToggle,
   initSmartHeader,
   initDialogsAndDrawer,
+  initScrollReveals,
   syncLangBadges,
 } from './data.js';
 
@@ -22,7 +23,7 @@ const uiCopy = {
     'nav.process': 'CÓMO TRABAJO',
     'nav.pricing': 'PRECIOS ↗',
     'nav.contact': 'CONTACTO',
-    'back.projects': '← PROYECTOS',
+    'back.projects': 'PROYECTOS',
     'back.all': '← TODOS LOS PROYECTOS',
     'btn.visit': 'VISITAR WEB EN VIVO',
     'btn.similar': 'RESERVAR CONSULTA SIMILAR →',
@@ -47,7 +48,7 @@ const uiCopy = {
     'nav.process': 'HOW I WORK',
     'nav.pricing': 'PRICING ↗',
     'nav.contact': 'CONTACT',
-    'back.projects': '← PROJECTS',
+    'back.projects': 'PROJECTS',
     'back.all': '← ALL PROJECTS',
     'btn.visit': 'VISIT LIVE SITE',
     'btn.similar': 'BOOK A SIMILAR PROJECT →',
@@ -191,5 +192,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initSmartHeader();
   initDialogsAndDrawer();
+  initScrollReveals();
   render();
 });
