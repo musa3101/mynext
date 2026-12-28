@@ -3,9 +3,9 @@
    - Night Default:  Deep Violet Obsidian (#0E0B1D) / Dark Amethyst (#17122E)
                      Lavender Ivory (#F5F3FF) / Soft Lilac Slate (#C4BBD9)
                      Official Digital Lavender (#8B5CF6 / #A78BFA)
-   - Day Mode:       Warm Terracotta Alabaster (#F6EFEA) / Cream Surface (#FFFBF8)
-                     Deep Espresso Obsidian (#14100E) / Warm Espresso Slate (#4E423C)
-                     Official Impact Orange (#F15B21 / AA #C84310 / Bright #FF7338)
+   - Day Mode:       Pomada Alabaster (#F3F7F0) / Pure Soft White (#FFFFFF)
+                     Deep Petroleum Slate (#19323C) / Slate Ink (#455A62)
+                     Warm Clay Accent (#8C5E58) + Official Impact Orange (#F15B21 / AA #C84310)
    - Typography:     Space Grotesk + Plus Jakarta Sans + JetBrains Mono (local TTF)
    ========================================================================== */
 
@@ -110,64 +110,65 @@
 }
 
 html[data-theme="light"] {
-  /* Day Mode: Warm Terracotta Alabaster & Official Impact Orange (#F15B21) */
-  --bg: #F6EFEA;
-  --surface: #FFFBF8;
-  --surface-elevated: #FFFFFF;
-  --display-ink: #14100E;
-  --body-ink: #4E423C;
+  /* Day Mode: Pomada Alabaster (#F3F7F0), Deep Petroleum (#19323C), Warm Clay (#8C5E58) & Impact Orange (#F15B21) */
+  --bg: #F3F7F0;
+  --surface: #FFFFFF;
+  --surface-elevated: #E9F0E5;
+  --display-ink: #19323C;
+  --body-ink: #415861;
   --accent: #F15B21;
   --accent-bright: #FF7338;
   --accent-text: #C84310;
+  --accent-secondary: #8C5E58;
   --accent-spark: #F15B21;
-  --accent-glow: rgba(241, 91, 33, 0.42);
-  --accent-ring: rgba(241, 91, 33, 0.22);
-  --line: rgba(20, 16, 14, 0.14);
-  --line-strong: rgba(20, 16, 14, 0.28);
-  --header-glass: rgba(246, 239, 234, 0.84);
+  --accent-glow: rgba(241, 91, 33, 0.36);
+  --accent-ring: rgba(25, 50, 60, 0.16);
+  --line: rgba(25, 50, 60, 0.14);
+  --line-strong: rgba(140, 94, 88, 0.34);
+  --header-glass: rgba(243, 247, 240, 0.86);
 
-  /* Tactile Depth & Double-Bezel Shadows (Warm Day) */
-  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 18px 40px -18px rgba(20, 16, 14, 0.15);
-  --shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 26px 52px -18px rgba(20, 16, 14, 0.22), 0 0 0 1px rgba(241, 91, 33, 0.28);
-  --shadow-dialog: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 32px 84px -16px rgba(20, 16, 14, 0.34);
+  /* Tactile Depth & Double-Bezel Shadows (Pomada Day) */
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 18px 40px -18px rgba(25, 50, 60, 0.14);
+  --shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 26px 52px -18px rgba(25, 50, 60, 0.22), 0 0 0 1px rgba(241, 91, 33, 0.30);
+  --shadow-dialog: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 32px 84px -16px rgba(25, 50, 60, 0.34);
 
-  /* Inverted Sections (Process & Reviews: Deep Espresso Obsidian) */
-  --inv-bg: #14100E;
-  --inv-surface: #1F1916;
-  --inv-ink: #FFFBF8;
-  --inv-muted: #C8BEB8;
-  --inv-line: rgba(255, 251, 248, 0.16);
-  --inv-accent: #FF7338;
-  --inv-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 42px -18px rgba(8, 5, 4, 0.62);
+  /* Inverted Sections (Process & Reviews: Deep Petroleum Slate #19323C) */
+  --inv-bg: #19323C;
+  --inv-surface: #22404C;
+  --inv-ink: #F3F7F0;
+  --inv-muted: #BDCDD2;
+  --inv-line: rgba(243, 247, 240, 0.16);
+  --inv-accent: #FF824D;
+  --inv-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 42px -18px rgba(10, 22, 27, 0.56);
 
   /* Marquee Ticker */
-  --marquee-bg: #14100E;
-  --marquee-ink: #FF8A5B;
+  --marquee-bg: #19323C;
+  --marquee-ink: #FF8B5E;
 
-  /* Expanding Pill CTA (Day Primary: Espresso -> Impact Orange Fill) */
-  --pill-bg: #14100E;
-  --pill-ink: #FFFBF8;
-  --pill-border: #14100E;
+  /* Expanding Pill CTA (Day Primary: Petroleum -> Impact Orange Fill) */
+  --pill-bg: #19323C;
+  --pill-ink: #F3F7F0;
+  --pill-border: #19323C;
   --pill-circle-bg: #F15B21;
-  --pill-circle-ink: #14100E;
-  --pill-hover-ink: #14100E;
+  --pill-circle-ink: #19323C;
+  --pill-hover-ink: #19323C;
 
-  /* Expanding Pill CTA (Inside Inverted Espresso Sections: Impact Orange -> Espresso Fill) */
+  /* Expanding Pill CTA (Inside Inverted Petroleum Sections: Impact Orange -> Petroleum Fill) */
   --pill-inv-bg: #F15B21;
-  --pill-inv-ink: #14100E;
+  --pill-inv-ink: #19323C;
   --pill-inv-border: #F15B21;
-  --pill-inv-circle-bg: #14100E;
-  --pill-inv-circle-ink: #F15B21;
-  --pill-inv-hover-ink: #FFFBF8;
+  --pill-inv-circle-bg: #19323C;
+  --pill-inv-circle-ink: #FF8B5E;
+  --pill-inv-hover-ink: #F3F7F0;
 
   /* Inputs */
-  --input-bg: #FFFBF8;
-  --input-border: rgba(20, 16, 14, 0.2);
-  --input-ink: #14100E;
+  --input-bg: #FFFFFF;
+  --input-border: rgba(25, 50, 60, 0.2);
+  --input-ink: #19323C;
 
   /* Hero Atmosphere */
-  --hero-glow-1: rgba(241, 91, 33, 0.14);
-  --hero-glow-2: rgba(200, 67, 16, 0.08);
+  --hero-glow-1: rgba(140, 94, 88, 0.11);
+  --hero-glow-2: rgba(241, 91, 33, 0.10);
 }
 
 /* ==========================================================================
@@ -864,7 +865,7 @@ html[data-theme="light"] .hero-tint--light {
 }
 
 html[data-theme="light"] .hero-outline-layer text {
-  stroke: rgba(20, 16, 14, 0.22);
+  stroke: rgba(25, 50, 60, 0.28);
 }
 
 .hero-mask-track {
@@ -1244,24 +1245,24 @@ html[data-theme="light"] .manifesto-watermark {
   color: #FFFFFF;
 }
 
-/* Day Mode Flagship Card Harmony: Official Impact Orange (#F15B21) */
+/* Day Mode Flagship Card Harmony: Official Impact Orange (#F15B21) + Deep Petroleum (#19323C) */
 html[data-theme="light"] .solution-card--flagship {
   --card-bg: #F15B21;
   --card-grad: linear-gradient(155deg, #FF7338 0%, #F15B21 52%, #D44711 100%);
-  --card-border: rgba(255, 255, 255, 0.36);
-  --card-text: #14100E;
-  --card-accent: #FFFBF8;
-  --card-cta-bg: #14100E;
-  --card-cta-ink: #FFFBF8;
-  --card-cta-circle-bg: #FFFBF8;
-  --card-cta-circle-ink: #14100E;
-  --card-cta-hover-ink: #14100E;
-  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 24px 54px -18px rgba(241, 91, 33, 0.45);
+  --card-border: rgba(255, 255, 255, 0.4);
+  --card-text: #19323C;
+  --card-accent: #F3F7F0;
+  --card-cta-bg: #19323C;
+  --card-cta-ink: #F3F7F0;
+  --card-cta-circle-bg: #F3F7F0;
+  --card-cta-circle-ink: #19323C;
+  --card-cta-hover-ink: #19323C;
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 24px 54px -18px rgba(241, 91, 33, 0.42);
 }
 
 html[data-theme="light"] .solution-card--flagship .solution-card__desc,
 html[data-theme="light"] .solution-card--flagship .solution-card__ideal {
-  color: #14100E;
+  color: #19323C;
 }
 
 /* Card 3: Cartas Digitales & QR (Nextool) — Deep Cobalt */
@@ -1278,8 +1279,9 @@ html[data-theme="light"] .solution-card--flagship .solution-card__ideal {
   --card-cta-hover-ink: #DBEAFE;
 }
 
-/* Card 4: SEO Local & Evolución (MyNext Spark) — Deep Ember */
-.solution-card--spark {
+/* Card 4: SEO Local & Evolución (MyNext Spark) — Deep Clay/Ember */
+.solution-card--spark,
+.solution-card--ember {
   --card-bg: #1E120E;
   --card-grad: linear-gradient(165deg, rgba(241, 91, 33, 0.14) 0%, transparent 55%);
   --card-border: rgba(251, 146, 60, 0.42);
@@ -1290,6 +1292,20 @@ html[data-theme="light"] .solution-card--flagship .solution-card__ideal {
   --card-cta-circle-bg: #1E120E;
   --card-cta-circle-ink: #FDBA74;
   --card-cta-hover-ink: #FFF7ED;
+}
+
+html[data-theme="light"] .solution-card--spark,
+html[data-theme="light"] .solution-card--ember {
+  --card-bg: #19323C;
+  --card-grad: linear-gradient(165deg, rgba(140, 94, 88, 0.24) 0%, rgba(25, 50, 60, 0) 60%);
+  --card-border: rgba(140, 94, 88, 0.55);
+  --card-text: #F3F7F0;
+  --card-accent: #FF9466;
+  --card-cta-bg: #F15B21;
+  --card-cta-ink: #19323C;
+  --card-cta-circle-bg: #19323C;
+  --card-cta-circle-ink: #FF9466;
+  --card-cta-hover-ink: #F3F7F0;
 }
 
 .solution-card__art {
@@ -3492,4 +3508,225 @@ html[data-theme="light"] .tdnn__star {
 .footer-contact-meta a:hover {
   color: var(--accent-text);
 }
+
+/* ==========================================================================
+   BOOKING PAGE: reservar.html (Cal.com Inline Responsive Embed)
+   ========================================================================== */
+.booking-page {
+  min-height: 100svh;
+  padding: 98px 0 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.booking-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.booking-hero__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.booking-title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.02;
+}
+
+.booking-lead {
+  max-width: 68ch;
+  color: var(--body-ink);
+  margin: 0;
+}
+
+.booking-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.booking-shell {
+  width: 100%;
+  border-radius: 24px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-dialog);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-shell__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--display-ink);
+}
+
+.booking-status-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+  margin-right: 8px;
+}
+
+.cal-embed-frame {
+  position: relative;
+  width: 100%;
+  min-height: 680px;
+  background: var(--surface);
+}
+
+#my-cal-inline {
+  width: 100%;
+  min-height: 680px;
+  overflow: auto;
+}
+
+.cal-fallback-iframe {
+  width: 100%;
+  height: 700px;
+  border: 0;
+  display: block;
+}
+
+.booking-shell__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 22px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-elevated);
+}
+
+.booking-emails {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--body-ink);
+}
+
+.booking-emails a {
+  color: var(--display-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.booking-emails a:hover {
+  color: var(--accent-text);
+}
+
+/* Booking Thank-You State */
+.booking-success {
+  padding: clamp(36px, 6vw, 72px) clamp(24px, 4vw, 56px);
+  border-radius: 24px;
+  border: 1.5px solid var(--accent);
+  background: var(--surface);
+  box-shadow: var(--shadow-dialog);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.booking-success[hidden] {
+  display: none !important;
+}
+
+.booking-success__icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  box-shadow: 0 14px 36px -10px var(--accent-glow);
+}
+
+.booking-success__title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  color: var(--display-ink);
+}
+
+.booking-success__text {
+  max-width: 58ch;
+  color: var(--body-ink);
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.booking-success__details {
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--display-ink);
+}
+
+.booking-success__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+@media (max-width: 767px) {
+  .booking-page {
+    padding: 84px 0 60px;
+    gap: 20px;
+  }
+
+  .booking-shell {
+    border-radius: 18px;
+  }
+
+  .booking-shell__bar,
+  .booking-shell__foot {
+    padding: 12px 16px;
+  }
+
+  .cal-embed-frame,
+  #my-cal-inline {
+    min-height: 620px;
+  }
+}
+
 

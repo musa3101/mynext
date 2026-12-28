@@ -28,16 +28,16 @@ const copy = {
     'planes.kicker': '◊◊ TARIFAS TRANSPARENTES · SIN LETRA PEQUEÑA',
     'planes.title': 'PLANES Y PRECIOS CLAROS',
     'planes.p1': 'Sin sorpresas ni presupuestos inflados de agencia. Trabajas directamente conmigo y el 100% del código y dominio quedan a tu nombre.',
-    'planes.p2': 'Elige el plan que mejor encaje con tu negocio o escríbeme por WhatsApp si necesitas una carta QR, una app propia o algo a medida.',
+    'planes.p2': 'Elige el plan que mejor encaje con tu negocio o reserva una llamada si necesitas una carta QR, una app propia o algo a medida.',
     'planes.includedTitle': 'INCLUIDO EN CUALQUIER PROYECTO MYNEXT',
     'planes.inc1': 'Diseño 100% desde cero',
-    'planes.inc2': 'Velocidad Cloudflare Edge',
+    'planes.inc2': 'Carga ultrarrápida',
     'planes.inc3': 'Mobile-First iOS / Android',
     'planes.inc4': 'Trato directo 1:1 con Musa',
     'faq.eyebrow': '◊◊ TRANSPARENCIA TOTAL',
     'faq.title': 'PREGUNTAS FRECUENTES',
-    'faq.intro': 'Todo lo que suele preguntar un negocio antes de empezar. Si tienes otra duda, escríbeme directo por WhatsApp.',
-    'faq.cta': 'PREGUNTAR POR WHATSAPP',
+    'faq.intro': 'Todo lo que suele preguntar un negocio antes de empezar. Si tienes otra duda, reserva una primera consulta gratuita o escríbenos.',
+    'faq.cta': 'RESERVAR CONSULTA',
   },
   en: {
     skip: 'Skip to main content',
@@ -51,16 +51,16 @@ const copy = {
     'planes.kicker': '◊◊ TRANSPARENT PRICING · ZERO FINE PRINT',
     'planes.title': 'CLEAR PLANS & PRICING',
     'planes.p1': 'No agency markups or hidden surprises. You work directly with me and own 100% of your code and domain.',
-    'planes.p2': 'Choose the plan that fits your business or message me on WhatsApp for custom QR menus, private apps, or bespoke projects.',
+    'planes.p2': 'Choose the plan that fits your business or book a call for custom QR menus, private apps, or bespoke projects.',
     'planes.includedTitle': 'INCLUDED IN EVERY MYNEXT PROJECT',
     'planes.inc1': '100% custom design from scratch',
-    'planes.inc2': 'Cloudflare Edge speed',
+    'planes.inc2': 'Ultra-fast loading',
     'planes.inc3': 'Mobile-first iOS / Android',
     'planes.inc4': 'Direct 1:1 work with Musa',
     'faq.eyebrow': '◊◊ FULL TRANSPARENCY',
     'faq.title': 'FREQUENTLY ASKED QUESTIONS',
-    'faq.intro': 'Everything businesses usually ask before starting. Have another question? Message me directly on WhatsApp.',
-    'faq.cta': 'ASK ON WHATSAPP',
+    'faq.intro': 'Everything businesses usually ask before starting. Have another question? Book a free first consultation or email us.',
+    'faq.cta': 'BOOK A CONSULTATION',
   },
 };
 
@@ -75,7 +75,7 @@ function render() {
 
   $('#planes-cards-grid').innerHTML = PLANS.map((p) => {
     const priceText = typeof p.price === 'string' ? p.price : p.price[lang];
-    const waUrl = `https://wa.me/${CONTACT.phone}?text=${encodeURIComponent(p.waText)}`;
+    const waUrl = `./reservar.html?plan=${encodeURIComponent(p.id)}`;
     return `
       <article class="solution-card ${p.variant}">
         <div class="solution-card__top">

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservar Primera Consulta — MyNext by Musa</title>
+  <meta name="description" content="Reserva tu primera consulta gratuita con MyNext by Musa directamente en el calendario, sin salir de nuestra web." />
+  <link rel="icon" type="image/svg+xml" href="./brand/favicon/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="./brand/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" href="./brand/favicon/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al calendario</a>
+
+  <!-- CABECERA OFICIAL MYNEXT -->
+  <header class="site-header" id="site-header">
+    <div class="mc-container header-inner">
+      <a href="./index.html" class="brand-logo" aria-label="MyNext by Musa — Inicio">
+        <img src="./brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-dark" width="196" height="44" />
+        <img src="./brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-light" width="196" height="44" />
+        <img src="./brand/logos/Avatar_Circular_Negro_Lavanda.svg" alt="MyNext by Musa" class="logo-mobile logo-for-dark" width="40" height="40" />
+        <span class="logo-mobile logo-mobile-frame logo-for-light">
+          <img src="./brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="MyNext by Musa" width="24" height="24" />
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a href="./index.html#inicio" data-i18n="nav.home">INICIO</a>
+        <a href="./index.html#sobre-mi" data-i18n="nav.about">SOBRE MÍ</a>
+        <a href="./index.html#proyectos" data-i18n="nav.projects">MIS PROYECTOS</a>
+        <a href="./index.html#proceso" data-i18n="nav.process">CÓMO TRABAJO</a>
+        <a href="./planes.html" target="_blank" rel="noopener noreferrer" data-i18n="nav.pricing">PRECIOS ↗</a>
+        <a href="./index.html#contacto" data-i18n="nav.contact">CONTACTO</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma ES / EN">
+          <span data-lang-badge="es" class="is-current">ES</span>
+          <span class="lang-sep">/</span>
+          <span data-lang-badge="en">EN</span>
+        </button>
+
+        <button type="button" id="mobile-menu-open" class="mobile-burger" aria-label="Abrir menú" aria-controls="mobile-nav-dialog" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+
+        <a href="./index.html" class="mc-pill mc-pill--header">
+          <span class="mc-pill__label" data-i18n="nav.back">← VOLVER A LA WEB</span>
+          <span class="mc-pill__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5M11 19l-7-7 7-7" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENÚ MÓVIL -->
+  <dialog id="mobile-nav-dialog" class="mc-dialog mc-dialog--drawer" aria-label="Menú de navegación">
+    <div class="drawer-head">
+      <div class="drawer-brand">
+        <img src="./brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="150" height="34" />
+        <img src="./brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="150" height="34" />
+      </div>
+      <div class="drawer-head__controls">
+        <button type="button" id="lang-toggle-mobile" class="lang-toggle" aria-label="Cambiar idioma ES / EN">
+          <span data-lang-badge="es" class="is-current">ES</span>
+          <span class="lang-sep">/</span>
+          <span data-lang-badge="en">EN</span>
+        </button>
+        <button type="button" class="dialog-close" data-close-dialog="mobile-nav-dialog" aria-label="Cerrar menú">✕</button>
+      </div>
+    </div>
+    <nav class="drawer-nav">
+      <a href="./index.html#inicio" data-mobile-link data-i18n="nav.home">INICIO</a>
+      <a href="./index.html#sobre-mi" data-mobile-link data-i18n="nav.about">SOBRE MÍ</a>
+      <a href="./index.html#proyectos" data-mobile-link data-i18n="nav.projects">MIS PROYECTOS</a>
+      <a href="./index.html#proceso" data-mobile-link data-i18n="nav.process">CÓMO TRABAJO</a>
+      <a href="./planes.html" target="_blank" rel="noopener noreferrer" data-mobile-link data-i18n="nav.pricing">PRECIOS ↗</a>
+      <a href="./index.html#contacto" data-mobile-link data-i18n="nav.contact">CONTACTO</a>
+    </nav>
+    <div class="drawer-footer">
+      <p>Palma de Mallorca · CP 07001</p>
+      <p>hola@mynextbymusa.com</p>
+      <p>consulta@mynextbymusa.com</p>
+    </div>
+  </dialog>
+
+  <main id="main-content" class="booking-page">
+    <div class="mc-container">
+      <!-- ENCABEZADO COMPACTO -->
+      <section class="booking-hero" aria-labelledby="booking-heading">
+        <div class="booking-hero__top">
+          <span class="eyebrow-lead is-mono-kicker" data-i18n="bk.kicker">◊◊ PRIMERA CONSULTA GRATUITA</span>
+          <span id="booking-context-pill" class="case-result-pill" hidden></span>
+        </div>
+        <h1 id="booking-heading" class="display-h1 booking-title" data-i18n="bk.title">RESERVA TU CITA CON MUSA</h1>
+        <p class="body-copy booking-lead" data-i18n="bk.lead">
+          Elige el día y la hora que mejor te venga para hablar directamente sobre tu negocio, sin compromiso y sin salir de nuestra web.
+        </p>
+        <div class="booking-meta-row">
+          <span class="case-sector-pill" data-i18n="bk.meta1">Videollamada o llamada</span>
+          <span class="case-sector-pill" data-i18n="bk.meta2">Sin compromiso</span>
+          <span class="case-sector-pill" data-i18n="bk.meta3">Trato directo 1:1 con Musa</span>
+        </div>
+      </section>
+
+      <!-- CALENDARIO INLINE RESPONSIVE -->
+      <section id="booking-calendar-section" class="booking-shell" aria-label="Calendario de reservas">
+        <div class="booking-shell__bar">
+          <span>
+            <span class="booking-status-dot" aria-hidden="true"></span>
+            <span data-i18n="bk.barTitle">Agenda en tiempo real · Palma de Mallorca (CET)</span>
+          </span>
+          <a href="https://cal.com/mynextbymusa/primera-consulta-mynext" target="_blank" rel="noopener noreferrer" data-i18n="bk.externalLink">
+            Abrir en ventana externa ↗
+          </a>
+        </div>
+
+        <div class="cal-embed-frame">
+          <div id="my-cal-inline" aria-label="Calendario interactivo para reservar primera consulta"></div>
+        </div>
+
+        <div class="booking-shell__foot">
+          <div class="booking-emails">
+            <span data-i18n="bk.emailHelp">¿Prefieres escribir?</span>
+            <a href="mailto:hola@mynextbymusa.com">hola@mynextbymusa.com</a>
+            <a href="mailto:consulta@mynextbymusa.com">consulta@mynextbymusa.com</a>
+          </div>
+          <button type="button" id="manual-confirm-btn" class="filter-chip" data-i18n="bk.alreadyBooked">
+            Ya he reservado mi cita ✓
+          </button>
+        </div>
+      </section>
+
+      <!-- PANTALLA DE AGRADECIMIENTO TRAS CONFIRMAR CITA -->
+      <section id="booking-success" class="booking-success" aria-live="polite" hidden>
+        <div class="booking-success__icon" aria-hidden="true">✓</div>
+        <span class="eyebrow-lead is-mono-kicker" data-i18n="ok.kicker">◊◊ RESERVA CONFIRMADA</span>
+        <h2 class="display-h2 booking-success__title" data-i18n="ok.title">¡GRACIAS POR RESERVAR!</h2>
+        <p class="booking-success__text" data-i18n="ok.text">
+          Tu primera consulta ha quedado registrada. Revisa tu correo electrónico para ver los detalles de la cita y el enlace de conexión. ¡Qué ganas de hablar sobre tu proyecto!
+        </p>
+        <div id="booking-success-details" class="booking-success__details" hidden></div>
+        <div class="booking-emails">
+          <a href="mailto:hola@mynextbymusa.com">hola@mynextbymusa.com</a>
+          <a href="mailto:consulta@mynextbymusa.com">consulta@mynextbymusa.com</a>
+        </div>
+        <div class="booking-success__actions">
+          <a href="./index.html" class="mc-pill">
+            <span class="mc-pill__label" data-i18n="ok.homeBtn">VOLVER A LA WEB PRINCIPAL</span>
+            <span class="mc-pill__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+          <a href="./index.html#proyectos" class="filter-chip" data-i18n="ok.projectsBtn">VER MIS PROYECTOS</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer case-footer">
+    <div class="mc-container footer-legal">
+      <span>© 2026 MyNext by Musa · Palma de Mallorca</span>
+      <div class="footer-legal__links">
+        <a href="./index.html" data-i18n="nav.home">INICIO</a>
+        <a href="./index.html#proyectos" data-i18n="nav.projects">MIS PROYECTOS</a>
+        <a href="./planes.html" data-i18n="nav.pricing">PRECIOS</a>
+        <a href="mailto:hola@mynextbymusa.com">HOLA@MYNEXTBYMUSA.COM</a>
+        <a href="mailto:consulta@mynextbymusa.com">CONSULTA@MYNEXTBYMUSA.COM</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERRUPTOR FLOTANTE DUAL-THEME -->
+  <button type="button" id="theme-toggle" class="tdnn" aria-label="Cambiar entre modo Noche Violeta y modo Día Pomada" aria-pressed="false">
+    <span class="tdnn__orb" aria-hidden="true">
+      <span class="tdnn__star tdnn__star--1"></span>
+      <span class="tdnn__star tdnn__star--2"></span>
+      <span class="tdnn__star tdnn__star--3"></span>
+    </span>
+  </button>
+
+  <script type="module" src="./reservar.js"></script>
+</body>
+</html>
