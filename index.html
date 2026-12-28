@@ -105,36 +105,80 @@
   </dialog>
 
   <main id="main-content">
-    <!-- 2. HERO EDITORIAL & MANIFIESTO (Limpio, directo, con Wordmark oficial + métricas reales) -->
-    <section id="inicio" class="hero-studio manifesto-section" aria-label="MyNext by Musa — Inicio">
-      <div class="mc-container">
-        <div class="hero-wordmark-bar">
-          <img src="/brand/logos/Solo_Wordmark_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="hero-wordmark-svg logo-for-dark" width="380" height="95" />
-          <img src="/brand/logos/Solo_Wordmark_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="hero-wordmark-svg logo-for-light" width="380" height="95" />
-          <span class="hero-status-pill">
-            <span class="eco-dot eco-dot--orange" aria-hidden="true"></span>
-            <span data-i18n="manifesto.badge">DISEÑO &amp; DESARROLLO WEB · PALMA DE MALLORCA</span>
-          </span>
-        </div>
+    <!-- 2. HERO CUTOUT BANNER (Máscara tipográfica gigante MYNEXT BY MUSA con alto contraste en Día y Noche) -->
+    <section id="inicio" class="hero-cutout" aria-label="MyNext by Musa Showcase">
+      <button type="button" id="hero-lightbox-trigger" class="hero-cutout__btn" aria-label="Ver showcase completo de proyectos MyNext">
+        <svg class="hero-cutout__svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="mnx-letter-backing-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3B2A7A" />
+              <stop offset="50%" stop-color="#6D4AFF" />
+              <stop offset="100%" stop-color="#9A7BFF" />
+            </linearGradient>
+            <linearGradient id="mnx-letter-backing-light" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#241914" />
+              <stop offset="55%" stop-color="#5E2813" />
+              <stop offset="100%" stop-color="#D94A14" />
+            </linearGradient>
+            <mask id="mnx-word-mask">
+              <rect x="0" y="0" width="1600" height="420" fill="black" />
+              <g class="hero-mask-track">
+                <text x="0" y="348" fill="white" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="360" letter-spacing="-12">MYNEXT BY MUSA · MYNEXT BY MUSA · </text>
+                <text x="6350" y="348" fill="white" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="360" letter-spacing="-12">MYNEXT BY MUSA · MYNEXT BY MUSA · </text>
+              </g>
+            </mask>
+          </defs>
 
+          <!-- Base luminosa dentro de las letras para que nunca se pierdan sobre fondo oscuro -->
+          <g mask="url(#mnx-word-mask)">
+            <rect class="hero-backing hero-backing--dark" x="0" y="0" width="1600" height="420" fill="url(#mnx-letter-backing-dark)" />
+            <rect class="hero-backing hero-backing--light" x="0" y="0" width="1600" height="420" fill="url(#mnx-letter-backing-light)" />
+            <g class="hero-photo-track">
+              <image href="/assets/img/portfolio/porfolio3.webp" x="0" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice" />
+              <image href="/assets/img/portfolio/porfolio10.webp" x="600" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice" />
+              <image href="/assets/img/portfolio/porfolio1.webp" x="1200" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice" />
+              <image href="/assets/img/portfolio/porfolio8.webp" x="1800" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice" />
+              <image href="/assets/img/portfolio/porfolio2-v3.webp" x="2400" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice" />
+              <image href="/assets/img/portfolio/porfolio7.webp" x="3000" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice" />
+              <image href="/assets/img/portfolio/porfolio3.webp" x="3600" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice" />
+              <image href="/assets/img/portfolio/porfolio10.webp" x="4200" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice" />
+            </g>
+            <!-- Velo sutil tintado para armonizar con el color de marca -->
+            <rect class="hero-tint hero-tint--dark" x="0" y="0" width="1600" height="420" fill="#8B5CF6" fill-opacity="0.22" />
+            <rect class="hero-tint hero-tint--light" x="0" y="0" width="1600" height="420" fill="#F15B21" fill-opacity="0.14" />
+          </g>
+
+          <!-- Contorno fino para legibilidad cristalina en cada letra -->
+          <g class="hero-mask-track hero-outline-layer" aria-hidden="true">
+            <text x="0" y="348" fill="none" stroke-width="2.5" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="360" letter-spacing="-12">MYNEXT BY MUSA · MYNEXT BY MUSA · </text>
+            <text x="6350" y="348" fill="none" stroke-width="2.5" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="360" letter-spacing="-12">MYNEXT BY MUSA · MYNEXT BY MUSA · </text>
+          </g>
+        </svg>
+
+        <span class="hero-play-hint" data-i18n="hero.playHint">VER SHOWCASE →</span>
+      </button>
+    </section>
+
+    <!-- 3. MANIFIESTO SPLIT (55% / 45% + PROOF & GUARANTEES STRIP) -->
+    <section class="manifesto-section" aria-label="MyNext by Musa — Presentación">
+      <div class="mc-container">
         <div class="manifesto-grid">
           <div class="manifesto-left">
+            <div class="brand-badge-pill">
+              <span class="eco-dot eco-dot--orange" aria-hidden="true"></span>
+              <span data-i18n="manifesto.badge">DISEÑO &amp; DESARROLLO WEB · PALMA DE MALLORCA</span>
+            </div>
             <h1 class="display-h2 manifesto-title" data-i18n="manifesto.title">
               WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA
             </h1>
-            <div class="hero-cta-group">
-              <a href="#proceso" class="mc-pill">
-                <span class="mc-pill__label" data-i18n="manifesto.cta">PROCESO CREATIVO</span>
-                <span class="mc-pill__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M13 5l7 7-7 7" />
-                  </svg>
-                </span>
-              </a>
-              <button type="button" id="hero-lightbox-trigger" class="filter-chip hero-showcase-btn" data-i18n="hero.playHint">
-                VER SHOWCASE →
-              </button>
-            </div>
+            <a href="#proceso" class="mc-pill">
+              <span class="mc-pill__label" data-i18n="manifesto.cta">PROCESO CREATIVO</span>
+              <span class="mc-pill__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </span>
+            </a>
           </div>
 
           <div class="manifesto-right">

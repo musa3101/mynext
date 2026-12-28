@@ -797,72 +797,124 @@ textarea {
 }
 
 /* ==========================================================================
-   2. HERO STUDIO & MANIFESTO (Limpio, editorial, con Wordmark oficial)
+   2. HERO CUTOUT BANNER (Máscara tipográfica gigante nítida en Día y Noche)
    ========================================================================== */
-.hero-studio {
-  position: relative;
-  padding-top: clamp(112px, 13vw, 152px);
-  padding-bottom: 76px;
+.hero-cutout {
+  padding-top: 92px;
   width: 100%;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse 68% 58% at 78% 12%, var(--hero-glow-1), transparent 66%),
-    radial-gradient(ellipse 46% 44% at 14% 82%, var(--hero-glow-2), transparent 64%),
+    radial-gradient(ellipse 68% 60% at 76% 18%, var(--hero-glow-1), transparent 68%),
+    radial-gradient(ellipse 46% 44% at 16% 85%, var(--hero-glow-2), transparent 65%),
     var(--bg);
-}
-
-.hero-wordmark-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px 24px;
-  padding-bottom: clamp(28px, 4vw, 44px);
-  margin-bottom: clamp(28px, 4vw, 44px);
   border-bottom: 1px solid var(--line);
 }
 
-.hero-wordmark-svg {
-  width: clamp(190px, 32vw, 340px);
-  height: auto;
-  flex-shrink: 0;
+.hero-cutout__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
 }
 
-.hero-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
+.hero-cutout__svg {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 34vw, 460px);
+}
+
+.hero-photo-track image {
+  filter: brightness(1.38) contrast(1.08) saturate(35%);
+  opacity: 0.72;
+  transition: filter 0.4s ease, opacity 0.4s ease;
+}
+
+html[data-theme="light"] .hero-photo-track image {
+  filter: brightness(1.06) contrast(1.12) saturate(28%);
+  opacity: 0.85;
+}
+
+.hero-cutout__btn:hover .hero-photo-track image {
+  filter: brightness(1.42) contrast(1.1) saturate(72%);
+  opacity: 0.88;
+}
+
+.hero-backing--light,
+.hero-tint--light {
+  display: none;
+}
+
+html[data-theme="light"] .hero-backing--dark,
+html[data-theme="light"] .hero-tint--dark {
+  display: none;
+}
+
+html[data-theme="light"] .hero-backing--light,
+html[data-theme="light"] .hero-tint--light {
+  display: block;
+}
+
+.hero-outline-layer text {
+  stroke: rgba(196, 181, 253, 0.55);
+}
+
+html[data-theme="light"] .hero-outline-layer text {
+  stroke: rgba(20, 16, 14, 0.22);
+}
+
+.hero-mask-track {
+  animation: heroMaskScroll 38s linear infinite;
+}
+
+.hero-photo-track {
+  animation: heroPhotoScroll 28s linear infinite alternate;
+}
+
+@keyframes heroMaskScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-3175px); }
+}
+
+@keyframes heroPhotoScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-1600px); }
+}
+
+.hero-play-hint {
+  position: absolute;
+  bottom: 16px;
+  right: 22px;
+  padding: 9px 18px;
   border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--pill-ink);
   border: 1px solid var(--line-strong);
-  background: var(--surface);
+  box-shadow: 0 14px 32px -10px rgba(7, 4, 20, 0.55);
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--body-ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.hero-cta-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.hero-showcase-btn {
-  min-height: 48px;
-  padding: 0 22px;
-  font-size: 0.8rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hero-cutout__btn:hover .hero-play-hint,
+.hero-cutout__btn:focus-visible .hero-play-hint {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ==========================================================================
    3. MANIFESTO SPLIT (55% / 45% + ARCHITECTURAL STUDIO SEAL)
    ========================================================================== */
 .manifesto-section {
-  padding-bottom: 76px;
+  padding: 48px 0 76px;
 }
 
 .manifesto-grid {
@@ -2710,13 +2762,12 @@ html[data-theme="light"] .tdnn__star {
     height: 78px;
   }
 
-  .hero-studio {
-    padding-top: 98px;
-    padding-bottom: 52px;
+  .hero-cutout {
+    padding-top: 78px;
   }
 
-  .hero-wordmark-svg {
-    width: clamp(175px, 52vw, 240px);
+  .hero-cutout__svg {
+    height: clamp(190px, 52vw, 240px);
   }
 
   /* Keep Marco Creativo sticky stacking ACTIVE on Mobile (iOS Safari + Android) */
@@ -2845,6 +2896,8 @@ html[data-theme="light"] .tdnn__star {
     scroll-behavior: auto;
   }
 
+  .hero-mask-track,
+  .hero-photo-track,
   .mc-marquee__track,
   .reviews-carousel__track {
     animation: none;
