@@ -13,16 +13,17 @@ const i18n = {
     'nav.process': 'PROCESO',
     'nav.reviews': 'RESEÑAS',
     'nav.cta': 'SOLICITAR PRESUPUESTO',
-    'hero.playHint': 'VER SHOWCASE',
-    'manifesto.title': 'CREAMOS WEBS QUE CONVIERTEN VISITAS EN CLIENTES',
+    'hero.playHint': 'VER SHOWCASE →',
+    'manifesto.badge': 'DISEÑO & DESARROLLO WEB · PALMA DE MALLORCA',
+    'manifesto.title': 'WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA',
     'manifesto.cta': 'PROCESO CREATIVO',
-    'manifesto.lead': 'Diseñamos webs como nos gustaría que nos las hicieran a nosotros: con estrategia, con velocidad y sin dejar nada al azar.',
-    'manifesto.p1': 'Soy <strong>Musa</strong>, creador de <strong>MYNEXT</strong> en Palma de Mallorca. Ayudo a negocios locales y empresas a construir una presencia digital sólida, trabajando directamente contigo desde la primera idea hasta el lanzamiento.',
+    'manifesto.lead': 'Diseñamos webs como nos gustaría que nos las hicieran a nosotros: rápidas, limpias, memorables y sin dejar nada al azar.',
+    'manifesto.p1': 'Soy <strong>Musa</strong>, creador de <strong>MyNext by Musa</strong> en Palma de Mallorca. Ayudo a negocios locales y empresas a construir una presencia digital sólida, trabajando directamente contigo desde la primera idea hasta el lanzamiento.',
     'manifesto.p2': 'Sin plantillas lentas, sin intermediarios y sin sobrecostes de agencia. El 100% del código, el dominio y los activos son tuyos desde el primer día.',
-    'services.eyebrow': '◊◊ SOLUCIONES DIGITALES MYNEXT',
+    'services.eyebrow': '◊◊ ECOSISTEMA DIGITAL MYNEXT BY MUSA',
     'services.title': 'DEJA DE USAR PLANTILLAS LENTAS, TU NEGOCIO MERECE MÁS',
-    'services.p1': '¿Y si tu página web cargara en menos de un segundo, se viera impecable en el móvil y trajera clientes reales cada semana desde Google y WhatsApp?',
-    'services.p2': 'Cuatro soluciones claras y sin letra pequeña. Elige el plan que encaja con la etapa actual de tu negocio o escríbeme y lo adaptamos a tu medida.',
+    'services.p1': '¿Y si tu página web cargara al instante, se viera impecable en cualquier móvil y trajera clientes reales cada semana desde Google y WhatsApp?',
+    'services.p2': 'Cuatro soluciones claras alineadas con el ecosistema MyNext, Nextool y Apps. Sin letra pequeña ni sorpresas.',
     'card1.title': 'Plan Básico: Web de Impacto',
     'card1.desc': 'Presencia profesional rápida, clara y enfocada en que tus clientes locales te encuentren y contacten en un clic.',
     'card1.cta': 'LO QUIERO',
@@ -83,16 +84,17 @@ const i18n = {
     'nav.process': 'PROCESS',
     'nav.reviews': 'REVIEWS',
     'nav.cta': 'REQUEST QUOTE',
-    'hero.playHint': 'VIEW SHOWCASE',
-    'manifesto.title': 'WE BUILD WEBSITES THAT TURN VISITS INTO CLIENTS',
+    'hero.playHint': 'VIEW SHOWCASE →',
+    'manifesto.badge': 'WEB DESIGN & DEVELOPMENT · PALMA DE MALLORCA',
+    'manifesto.title': 'MEMORABLE WEBSITES & CUSTOM DIGITAL SYSTEMS',
     'manifesto.cta': 'CREATIVE PROCESS',
-    'manifesto.lead': 'We build websites the way we would want them built for us: with strategy, speed, and nothing left to chance.',
-    'manifesto.p1': 'I’m <strong>Musa</strong>, founder of <strong>MYNEXT</strong> in Palma de Mallorca. I help local businesses build a strong digital presence, working directly with you from concept to launch.',
+    'manifesto.lead': 'We build websites the way we would want them built for us: fast, clean, memorable, and with nothing left to chance.',
+    'manifesto.p1': 'I’m <strong>Musa</strong>, founder of <strong>MyNext by Musa</strong> in Palma de Mallorca. I help local businesses build a strong digital presence, working directly with you from concept to launch.',
     'manifesto.p2': 'No slow templates, no middlemen, and no agency markups. 100% of your code, domain, and assets belong to you from day one.',
-    'services.eyebrow': '◊◊ MYNEXT DIGITAL SOLUTIONS',
+    'services.eyebrow': '◊◊ MYNEXT BY MUSA DIGITAL ECOSYSTEM',
     'services.title': 'STOP USING SLOW TEMPLATES, YOUR BUSINESS DESERVES MORE',
-    'services.p1': 'What if your website loaded in under a second, looked sharp on every phone, and brought real inquiries every week from Google and WhatsApp?',
-    'services.p2': 'Four clear solutions with zero fine print. Pick the plan that fits your business today or message me for a custom setup.',
+    'services.p1': 'What if your website loaded instantly, looked sharp on every phone, and brought real inquiries every week from Google and WhatsApp?',
+    'services.p2': 'Four clear solutions aligned with the MyNext, Nextool, and Apps ecosystem. Zero fine print.',
     'card1.title': 'Basic Plan: Launch Site',
     'card1.desc': 'Fast, clear professional presence focused on helping local clients find you and reach out in one click.',
     'card1.cta': 'I WANT IT',
@@ -621,16 +623,17 @@ function openReviewModal(idx) {
 function initThemeToggle() {
   const btn = $('#theme-toggle');
   if (!btn) return;
-  const saved = localStorage.getItem('mynext-mc-theme');
-  if (saved === 'navy') {
-    document.body.classList.add('theme-navy');
-    btn.setAttribute('aria-pressed', 'true');
-  }
+  const saved = localStorage.getItem('mynext-v2-theme');
+  const initial = saved === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', initial);
+  btn.setAttribute('aria-pressed', String(initial === 'light'));
 
   btn.addEventListener('click', () => {
-    const isNavy = document.body.classList.toggle('theme-navy');
-    btn.setAttribute('aria-pressed', String(isNavy));
-    localStorage.setItem('mynext-mc-theme', isNavy ? 'navy' : 'rosa');
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    btn.setAttribute('aria-pressed', String(next === 'light'));
+    localStorage.setItem('mynext-v2-theme', next);
   });
 }
 
