@@ -27,7 +27,7 @@ const i18n = {
     'nav.process': 'CÓMO TRABAJO',
     'nav.pricing': 'PRECIOS ↗',
     'nav.contact': 'CONTACTO',
-    'nav.cta': 'CONTACTAR',
+    'nav.cta': 'RESERVAR CITA',
     'hero.playHint': 'VER SHOWCASE →',
     'about.badge': 'SOBRE MÍ · PALMA DE MALLORCA',
     'about.title': 'WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA',
@@ -58,12 +58,12 @@ const i18n = {
     'p2.title': 'ARQUITECTURA',
     'p2.desc1': 'Ordeno la estructura para que cualquier persona entienda en 3 segundos qué haces, dónde estás y dónde pulsar para reservar mesa, pedir cita o escribirte por WhatsApp sin rodeos.',
     'p2.desc2': 'Planifico también los idiomas (ES/EN/DE/FR/AR), los alérgenos en hostelería y la conexión con el mundo físico: códigos QR de mesa, carteles exteriores, tarjetas o vinilos de flota.',
-    'p3.title': 'DISEÑO & CÓDIGO',
-    'p3.desc1': 'Diseño la identidad visual y programo tu web desde cero con código limpio y moderno (HTML5, TypeScript, Tailwind, Supabase y Cloudflare). Cero plantillas pesadas ni plugins que frenen tu móvil.',
+    'p3.title': 'DISEÑO & CREACIÓN',
+    'p3.desc1': 'Diseño la identidad visual y construyo tu web desde cero, rápida, clara y pensada para convertir visitas en clientes. Cero plantillas lentas ni ataduras.',
     'p3.desc2': 'Cuido cada transición, el contraste Día/Noche, la lectura en iPhone y Android y las herramientas a medida que necesites: desde apps para editar tu carta hasta sistemas propios de reservas.',
     'p4.title': 'DESPEGUE',
-    'p4.desc1': 'Publico tu web en producción con dominio propio, certificado SSL, velocidad Cloudflare Edge, SEO local y vinculación a tu ficha de Google Maps y reseñas.',
-    'p4.desc2': 'El 100% del código y los activos son tuyos desde el primer día. Y después no desaparezco: sigo a un mensaje de WhatsApp para cambios, nuevos QR o mejoras futuras.',
+    'p4.desc1': 'Publico tu web lista para recibir clientes con dominio propio, conexión segura, carga ultrarrápida, presencia en Google Maps y reseñas verificadas.',
+    'p4.desc2': 'El 100% de tu web y tus archivos son tuyos desde el primer día. Y después no desaparezco: sigo disponible por videollamada o correo para cambios, nuevos QR o mejoras futuras.',
     'pricingCta.kicker': '◊◊ TARIFAS EN PÁGINA APARTE',
     'pricingCta.title': '¿QUIERES VER LOS PLANES Y PRECIOS AL DETALLE?',
     'pricingCta.btn': 'VER PLANES Y PRECIOS ↗',
@@ -72,8 +72,8 @@ const i18n = {
     'reviews.title': 'LO QUE DICEN LOS NEGOCIOS QUE YA CONFÍAN EN MYNEXT',
     'reviews.cta': 'VER EN GOOGLE MAPS',
     'footer.tagline': 'HABLEMOS DE TU PROYECTO.<br />SIN COMPROMISO.',
-    'footer.waBtn': 'WHATSAPP DIRECTO',
-    'footer.formLead': 'Cuéntame brevemente qué necesitas y te respondo en menos de 24h directamente por correo o WhatsApp.',
+    'footer.waBtn': 'RESERVAR LLAMADA',
+    'footer.formLead': 'Cuéntame brevemente qué necesitas o reserva tu primera consulta en el calendario y te respondo en menos de 24h.',
     'footer.accept': 'Acepto recibir respuesta sobre mi solicitud (<span class="is-accent-text">sin spam</span>)',
     'footer.submit': 'ENVIAR MENSAJE',
     'heroModal.eyebrow': '◊◊ SHOWCASE MYNEXT 2026',
@@ -82,7 +82,7 @@ const i18n = {
     'err.name': 'Indica tu nombre o negocio.',
     'err.message': 'Describe brevemente tu proyecto (mín. 10 caracteres).',
     'err.accept': 'Debes aceptar la casilla para enviar.',
-    'form.success': '¡Mensaje listo! Puedes enviarlo en tu correo o abrir WhatsApp directamente.',
+    'form.success': '¡Mensaje listo! Puedes enviarlo por correo o reservar tu consulta en el calendario.',
   },
   en: {
     skip: 'Skip to main content',
@@ -92,7 +92,7 @@ const i18n = {
     'nav.process': 'HOW I WORK',
     'nav.pricing': 'PRICING ↗',
     'nav.contact': 'CONTACT',
-    'nav.cta': 'GET IN TOUCH',
+    'nav.cta': 'BOOK A CALL',
     'hero.playHint': 'VIEW SHOWCASE →',
     'about.badge': 'ABOUT ME · PALMA DE MALLORCA',
     'about.title': 'MEMORABLE WEBSITES & CUSTOM DIGITAL SYSTEMS',
@@ -123,12 +123,12 @@ const i18n = {
     'p2.title': 'ARCHITECTURE',
     'p2.desc1': 'I organize every section so visitors understand what you offer in 3 seconds and know right where to tap to book or message you on WhatsApp.',
     'p2.desc2': 'I also plan languages (ES/EN/DE/FR/AR), hospitality allergen clarity, and physical touchpoints: table QRs, storefront posters, cards, and fleet wraps.',
-    'p3.title': 'DESIGN & CODE',
-    'p3.desc1': 'I design the interface and code it from scratch with clean modern tech (HTML5, TypeScript, Tailwind, Supabase & Cloudflare). Zero bloated templates.',
+    'p3.title': 'DESIGN & CRAFT',
+    'p3.desc1': 'I design the visual identity and craft your website from scratch—fast, clear, and built to turn visitors into real clients. Zero bloated templates or lock-in.',
     'p3.desc2': 'Every transition, Day/Night contrast pair, mobile layout, and custom tool (like private menu-editor apps or direct booking flows) is crafted with care.',
     'p4.title': 'LAUNCH',
-    'p4.desc1': 'I launch with custom domain, SSL, Cloudflare Edge speed, local SEO, and Google Maps review integration ready to go.',
-    'p4.desc2': 'You own 100% of the code and assets from day one—and I stay one WhatsApp message away for updates, new QRs, or future growth.',
+    'p4.desc1': 'I launch your website ready for customers with custom domain, secure connection, instant loading, Google visibility, and verified reviews.',
+    'p4.desc2': 'You own 100% of your website and assets from day one—and I stay a call or email away for updates, new QRs, or future growth.',
     'pricingCta.kicker': '◊◊ DEDICATED PRICING PAGE',
     'pricingCta.title': 'WANT TO SEE PLANS & PRICING IN DETAIL?',
     'pricingCta.btn': 'VIEW PLANS & PRICING ↗',
@@ -137,8 +137,8 @@ const i18n = {
     'reviews.title': 'WHAT BUSINESSES WHO TRUST MYNEXT SAY',
     'reviews.cta': 'VIEW ON GOOGLE MAPS',
     'footer.tagline': 'LET’S TALK ABOUT YOUR PROJECT.<br />NO OBLIGATION.',
-    'footer.waBtn': 'DIRECT WHATSAPP',
-    'footer.formLead': 'Tell me briefly what you need and I will reply in under 24 hours directly by email or WhatsApp.',
+    'footer.waBtn': 'BOOK A CALL',
+    'footer.formLead': 'Tell me briefly what you need or book your first consultation directly in the calendar.',
     'footer.accept': 'I agree to receive a reply to my request (<span class="is-accent-text">no spam</span>)',
     'footer.submit': 'SEND MESSAGE',
     'heroModal.eyebrow': '◊◊ MYNEXT SHOWCASE 2026',
@@ -147,7 +147,7 @@ const i18n = {
     'err.name': 'Please enter your name or business.',
     'err.message': 'Briefly describe your project (min. 10 chars).',
     'err.accept': 'Please check the box to submit.',
-    'form.success': 'Message ready! Send it via email or open WhatsApp directly.',
+    'form.success': 'Message ready! Send it via email or book your consultation on the calendar.',
   },
 };
 
@@ -157,16 +157,16 @@ const processLists = {
     en: ['Direct 1:1 kickoff', 'Google Maps audit', 'Goals & target audience', 'Local competitor review', 'Clear scope & timeline', 'Zero middlemen'],
   },
   p2: {
-    es: ['Mapa de secciones', 'Flujo WhatsApp / Reservas', 'Idiomas y alérgenos', 'Materiales físicos QR', 'SEO local base', 'Enfoque Mobile-First'],
-    en: ['Section blueprint', 'WhatsApp / Booking flow', 'Languages & allergens', 'Physical QR touchpoints', 'Local SEO base', 'Mobile-first layout'],
+    es: ['Mapa de secciones', 'Flujo de reservas', 'Idiomas y alérgenos', 'Materiales físicos QR', 'SEO local base', 'Enfoque Mobile-First'],
+    en: ['Section blueprint', 'Direct booking flow', 'Languages & allergens', 'Physical QR touchpoints', 'Local SEO base', 'Mobile-first layout'],
   },
   p3: {
     es: ['Diseño exclusivo cero', 'Código limpio rápido', 'Modo Día / Noche', 'Apps de gestión propias', 'Seguridad y cabeceras', 'Pruebas en móvil real'],
     en: ['Bespoke UI design', 'Clean fast codebase', 'Day / Night themes', 'Custom admin apps', 'Security headers', 'Real mobile testing'],
   },
   p4: {
-    es: ['Dominio y SSL activo', 'Cloudflare Edge global', 'Alta Google Maps', 'Propiedad 100% código', 'Guía rápida de uso', 'Soporte post-entrega'],
-    en: ['Domain & SSL live', 'Global Cloudflare Edge', 'Google Maps synced', '100% code ownership', 'Quick handover guide', 'Post-launch support'],
+    es: ['Dominio propio activo', 'Carga ultrarrápida', 'Alta Google Maps', 'Propiedad 100% tuya', 'Guía rápida de uso', 'Soporte post-entrega'],
+    en: ['Custom domain live', 'Ultra-fast loading', 'Google Maps synced', '100% yours from day one', 'Quick handover guide', 'Post-launch support'],
   },
 };
 
@@ -372,10 +372,9 @@ function initForm() {
     const service = $('#cf-service').value;
     const body = `Hola Musa,\n\nNombre/Negocio: ${nameEl.value.trim()}\nEmail: ${emailEl.value.trim()}\nProyecto: ${service}\n\nMensaje:\n${msgEl.value.trim()}`;
     const mailUrl = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Nuevo Proyecto (${service}) | MYNEXT`)}&body=${encodeURIComponent(body)}`;
-    const waUrl = `https://wa.me/${CONTACT.phone}?text=${encodeURIComponent(body)}`;
-
+    
     feedback.className = 'mc-feedback is-success';
-    feedback.innerHTML = `${dict['form.success']}<br><a href="${mailUrl}" style="text-decoration:underline;margin-right:16px;">Abrir Email →</a><a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Enviar por WhatsApp →</a>`;
+    feedback.innerHTML = `${dict['form.success']}<br><a href="${mailUrl}" style="text-decoration:underline;margin-right:16px;">Abrir Email →</a><a href="./reservar.html" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Reservar llamada →</a>`;
     form.reset();
   });
 }

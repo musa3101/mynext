@@ -11,6 +11,7 @@ export default defineConfig({
         main: resolveHtml('./index.html'),
         proyecto: resolveHtml('./proyecto.html'),
         planes: resolveHtml('./planes.html'),
+        reservar: resolveHtml('./reservar.html'),
       },
     },
   },

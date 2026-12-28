@@ -25,7 +25,7 @@ const uiCopy = {
     'back.projects': '← PROYECTOS',
     'back.all': '← TODOS LOS PROYECTOS',
     'btn.visit': 'VISITAR WEB EN VIVO',
-    'btn.similar': 'QUIERO ALGO SIMILAR (WHATSAPP) →',
+    'btn.similar': 'RESERVAR CONSULTA SIMILAR →',
     'btn.pricing': 'VER PLANES Y PRECIOS ↗',
     'story.challengeLabel': '01 · EL RETO',
     'story.challengeTitle': '¿Qué necesitaba el negocio?',
@@ -33,7 +33,7 @@ const uiCopy = {
     'story.solutionTitle': 'Cómo lo resolvimos en MYNEXT',
     'deliv.kicker': '◊◊ TRABAJO REALIZADO',
     'deliv.title': 'TODO LO QUE SE HA HECHO EN ESTE PROYECTO',
-    'tech.label': 'STACK & HERRAMIENTAS:',
+    'tech.label': 'ÁREAS TRABAJADAS:',
     'related.kicker': '◊◊ SIGUE EXPLORANDO',
     'related.title': 'OTROS PROYECTOS REALES',
     'related.all': 'VER TODOS (10) →',
@@ -50,7 +50,7 @@ const uiCopy = {
     'back.projects': '← PROJECTS',
     'back.all': '← ALL PROJECTS',
     'btn.visit': 'VISIT LIVE SITE',
-    'btn.similar': 'I WANT SOMETHING SIMILAR (WHATSAPP) →',
+    'btn.similar': 'BOOK A SIMILAR PROJECT →',
     'btn.pricing': 'VIEW PLANS & PRICING ↗',
     'story.challengeLabel': '01 · THE CHALLENGE',
     'story.challengeTitle': 'What did the business need?',
@@ -58,7 +58,7 @@ const uiCopy = {
     'story.solutionTitle': 'How we built it at MYNEXT',
     'deliv.kicker': '◊◊ REAL DELIVERABLES',
     'deliv.title': 'EVERYTHING BUILT FOR THIS PROJECT',
-    'tech.label': 'STACK & TOOLS:',
+    'tech.label': 'WHAT WE BUILT:',
     'related.kicker': '◊◊ KEEP EXPLORING',
     'related.title': 'OTHER REAL PROJECTS',
     'related.all': 'VIEW ALL (10) →',
@@ -88,11 +88,7 @@ function render() {
   $('#cp-summary').textContent = project.summary[lang];
 
   $('#cp-live-btn').href = project.url;
-  const waMsg =
-    lang === 'es'
-      ? `¡Hola Musa! He visto el caso de ${project.title} y me gustaría hacer algo similar para mi negocio.`
-      : `Hi Musa! I saw the ${project.title} case study and would love something similar for my business.`;
-  $('#cp-wa-btn').href = `https://wa.me/${CONTACT.phone}?text=${encodeURIComponent(waMsg)}`;
+  $('#cp-wa-btn').href = `./reservar.html?proyecto=${encodeURIComponent(project.slug)}`;
 
   const cover = $('#cp-cover-img');
   cover.src = project.image;

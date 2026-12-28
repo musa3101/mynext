@@ -6,7 +6,11 @@
 export const CONTACT = {
   phone: '34673109486',
   phoneDisplay: '+34 673 109 486',
-  email: 'mynextbymusa@gmail.com',
+  email: 'hola@mynextbymusa.com',
+  consultaEmail: 'consulta@mynextbymusa.com',
+  bookingUrl: './reservar.html',
+  calLink: 'mynextbymusa/primera-consulta-mynext',
+  calUrl: 'https://cal.com/mynextbymusa/primera-consulta-mynext',
   mapsUrl: 'https://maps.app.goo.gl/VE5ZqxShZFKaAs8M6',
   location: {
     es: 'Palma de Mallorca · CP 07001',
@@ -45,8 +49,8 @@ export const PROJECTS = [
       en: 'Bar Luna Llena only had a basic menu and wanted their own identity in Santa Catalina—easy to browse for locals and tourists, with clear allergen information and zero third-party commissions.',
     },
     solution: {
-      es: 'Diseñamos la identidad digital completa desde cero: nueva carta digital interactiva con tarjetas giratorias ("Girar plato"), leyenda de alérgenos completa, traducción a varios idiomas y versión pensada para móvil. Además creamos los códigos QR físicos para colocar en cada mesa (acceso a la carta y captación de reseñas en Google Maps) e integramos el sistema de reservas Bavoli con confirmación instantánea por SMS y correo.',
-      en: 'We engineered the full digital experience from scratch: an interactive menu with flip-to-view dish cards, full allergen legend, multi-language support, mobile-first speed, physical QR codes for tables and Google Maps reviews, and instant Bavoli table reservations with SMS/email confirmation.',
+      es: 'Diseñamos la identidad digital completa desde cero: nueva carta digital interactiva con tarjetas giratorias ("Girar plato"), leyenda de alérgenos completa, traducción a varios idiomas y versión pensada para móvil. Además creamos los códigos QR físicos para colocar en cada mesa (acceso a la carta y captación de reseñas en Google Maps) e integramos el sistema de reservas directas con confirmación instantánea por SMS y correo.',
+      en: 'We engineered the full digital experience from scratch: an interactive menu with flip-to-view dish cards, full allergen legend, multi-language support, mobile-first speed, physical QR codes for tables and Google Maps reviews, and instant commission-free table reservations with SMS/email confirmation.',
     },
     deliverables: {
       es: [
@@ -56,7 +60,7 @@ export const PROJECTS = [
         'Tarjetas interactivas de platos ("Girar plato") y sección de terraza Pet Friendly',
         'Diseño de códigos QR físicos para las mesas (carta digital)',
         'Diseño de códigos QR físicos para captación de reseñas en Google Maps (4.8★)',
-        'Integración de reservas online gratuitas (Bavoli) con confirmación SMS/email',
+        'Reservas online directas y gratuitas con confirmación SMS/email',
         'Preguntas frecuentes (take-away, pagos, ubicación en C/ Cotoner 16) y cookies RGPD',
       ],
       en: [
@@ -66,11 +70,11 @@ export const PROJECTS = [
         'Interactive dish cards and Pet Friendly terrace highlights',
         'Physical table QR code designs for instant menu access',
         'Physical QR code designs to capture Google Maps reviews (4.8★)',
-        'Commission-free online booking integration (Bavoli) with SMS/email confirmation',
+        'Commission-free direct online bookings with SMS/email confirmation',
         'Quick FAQ section (take-away, payments, location) & GDPR cookie consent',
       ],
     },
-    tech: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Bavoli Booking', 'QR Print Design', 'SEO Local'],
+    tech: ['Carta Digital 3 Idiomas', 'Guía de Alérgenos', 'Reservas Directas', 'QR Mesa e Impresos', 'Visibilidad Local'],
     testimonial: {
       name: 'Samira',
       role: { es: 'Dueña · Bar Cafetería Luna Llena', en: 'Owner · Bar Cafetería Luna Llena' },
@@ -115,7 +119,7 @@ export const PROJECTS = [
         'Aplicación propia de gestión de carta para cambios al instante desde móvil o PC',
         'Carta de comida, especialidades de horno y bodega de vinos diferenciadas',
         'Destacado visual del Calzone artesanal y platos sin gluten / vegetarianos',
-        'Sistema de reservas personalizado integrado (Av. Mateo Bosch 24 + Bavoli)',
+        'Sistema de reservas personalizado integrado sin intermediarios',
         'Integración de +240 reseñas verificadas de Google Maps con fotos de clientes',
         'SEO local enfocado a Port d’Andratx y suroeste de Mallorca (ES/EN/DE)',
       ],
@@ -124,12 +128,12 @@ export const PROJECTS = [
         'Custom private menu-editor app for instant updates on phone or desktop',
         'Dedicated food menu, wood-fired specialties, and wine cellar sections',
         'Signature handmade Calzone showcase & gluten-free / vegetarian flags',
-        'Personalized commission-free reservation flow (Bavoli + phone)',
+        'Personalized commission-free reservation flow (online + phone)',
         '240+ verified Google Maps reviews integrated with diner photos',
         'Local SEO tailored for Port d’Andratx and Southwest Mallorca',
       ],
     },
-    tech: ['Editorial UI', 'App Gestión Carta', 'Bavoli', 'ES / EN / DE', 'Cloudflare', 'SEO Local'],
+    tech: ['Web Editorial Trilingüe', 'App Propia de Carta', 'Reservas sin Cuotas', 'Carga Ultrarrápida', 'Visibilidad Local'],
     testimonial: {
       name: 'Gurpreet Singh (Gary)',
       role: { es: 'Restaurante Buon Appetito', en: 'Restaurante Buon Appetito' },
@@ -151,28 +155,28 @@ export const PROJECTS = [
     url: 'https://blessedstudio.pages.dev/',
     result: { es: 'Web + Cartel QR Exterior + Expositor Reseñas', en: 'Site + Exterior Booking QR + Review Stand' },
     summary: {
-      es: 'Web interactiva conectada a Booksy y WhatsApp, más cartel exterior de horarios con QR de cita directa y expositor físico para reseñas de Google.',
-      en: 'Interactive site connected to Booksy & WhatsApp, plus exterior booking QR poster and physical Google Maps review stand.',
+      es: 'Web interactiva con cita online directa, cartel exterior de horarios con QR y expositor físico para reseñas en Google.',
+      en: 'Interactive site with direct online booking, exterior booking QR poster and physical Google Maps review stand.',
     },
     stats: [
-      { value: '359+', label: { es: 'Reseñas Booksy (4.85/5)', en: 'Booksy reviews (4.85/5)' } },
-      { value: '2 Vías', label: { es: 'Reserva Booksy + WhatsApp', en: 'Booksy + WhatsApp booking' } },
+      { value: '359+', label: { es: 'Reseñas verificadas (4.85/5)', en: 'Verified reviews (4.85/5)' } },
+      { value: '2 Vías', label: { es: 'Cita online + contacto directo', en: 'Online booking + direct chat' } },
       { value: '2 Soportes', label: { es: 'Cartel exterior + QR reseñas', en: 'Exterior poster + review QR' } },
-      { value: 'Mobile 1st', label: { es: 'Optimizado para iPhone/Android', en: 'Optimized for mobile' } },
+      { value: 'Móvil 100%', label: { es: 'Optimizado para iPhone y Android', en: 'Optimized for mobile' } },
     ],
     challenge: {
       es: 'Un estudio con 359 reseñas excelentes (4.85/5) necesitaba trasladar esa vibra urbana y premium a internet y facilitar las citas tanto a quienes pasan por la puerta como a quienes llegan desde Instagram o Google.',
       en: 'A studio with 359 top reviews (4.85/5) needed to bring its urban premium vibe online and turn walk-by and Google traffic into instant bookings.',
     },
     solution: {
-      es: 'Combinamos lo digital con el local físico: web con carta clara de servicios (precios y minutos por corte, barba, mechas), galería de estilos reales y doble reserva (calendario Booksy en tiempo real o WhatsApp directo con Gustavo). Para la calle diseñamos un cartel de horarios exterior con QR directo a cita y un expositor físico de reseñas para el mostrador.',
-      en: 'We merged digital and in-shop touchpoints: a fast website with full service menu (pricing & duration), real haircut gallery, dual booking (real-time Booksy calendar or direct WhatsApp with Gustavo), plus an exterior hours QR booking poster and countertop Google review stand.',
+      es: 'Combinamos lo digital con el local físico: web con carta clara de servicios (precios y minutos por corte, barba, mechas), galería de estilos reales y doble vía de reserva (calendario de citas en tiempo real y contacto directo con el estudio). Para la calle diseñamos un cartel de horarios exterior con QR directo a cita y un expositor físico de reseñas para el mostrador.',
+      en: 'We merged digital and in-shop touchpoints: a fast website with full service menu (pricing & duration), real haircut gallery, dual booking (real-time appointment calendar or direct message with the studio), plus an exterior hours QR booking poster and countertop Google review stand.',
     },
     deliverables: {
       es: [
         'Web premium con estética urbana, historia del estudio y galería de cortes reales',
         'Carta de servicios completa con precios y duración estimada (fades, barba, color)',
-        'Integración de doble reserva: Booksy en tiempo real + WhatsApp directo',
+        'Sistema de citas en tiempo real y atención directa desde móvil',
         'Integración de 359 reseñas verificadas (4.85/5) y mapa en C/ Miquel Marquès 12',
         'Diseño de cartel exterior de horarios con código QR de reserva directa',
         'Diseño de expositor físico con código QR para reseñas en Google Maps',
@@ -180,17 +184,17 @@ export const PROJECTS = [
       en: [
         'Premium urban-style website with studio story and real haircut gallery',
         'Complete service menu with pricing and durations (fades, beard, color)',
-        'Dual booking flow: live Booksy calendar + direct WhatsApp chat',
-        '359 verified Booksy reviews (4.85/5) and Google Maps directions',
+        'Dual booking flow: live appointment calendar + direct chat',
+        '359 verified client reviews (4.85/5) and Google Maps directions',
         'Print design for exterior business-hours poster with direct booking QR',
         'Print design for countertop Google Maps review QR display stand',
       ],
     },
-    tech: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Booksy API/Link', 'WhatsApp', 'Diseño Impreso QR'],
+    tech: ['Diseño a Medida', 'Citas en Tiempo Real', 'Cartel QR Exterior', 'Expositor Reseñas', 'Adaptado a Móvil'],
     galleryTitle: { es: 'MATERIALES FÍSICOS & EXPERIENCIA EN LOCAL', en: 'PHYSICAL MATERIALS & IN-SHOP EXPERIENCE' },
     gallerySub: { es: 'Cartel exterior con QR de reserva y expositor de reseñas para mostrador', en: 'Exterior QR booking poster & countertop Google review stand' },
     gallery: [
-      { url: '/assets/img/portfolio/blessed-horario.webp', caption: { es: 'Cartel de horarios exterior con QR de reserva directa (Booksy & WhatsApp)', en: 'Exterior hours display with direct booking QR code' } },
+      { url: '/assets/img/portfolio/blessed-horario.webp', caption: { es: 'Cartel de horarios exterior con QR de reserva directa', en: 'Exterior hours display with direct booking QR code' } },
       { url: '/assets/img/portfolio/blessed-resena.webp', caption: { es: 'Expositor físico con QR para reseñas en Google Maps', en: 'Physical Google Maps review QR stand' } },
     ],
     testimonial: {
@@ -251,7 +255,7 @@ export const PROJECTS = [
         'FAQ section covering timelines and full-island Mallorca coverage',
       ],
     },
-    tech: ['Identidad Visual', 'HTML5', 'Tailwind CSS', 'ES / EN / DE', 'Antes/Después UI', 'Flota QR'],
+    tech: ['Identidad Visual', 'Web en 3 Idiomas', 'Galería Antes/Después', 'Tarjetas con QR', 'Vinilado de Flota QR'],
     galleryTitle: { es: 'MATERIALES IMPRESOS, TARJETAS & FLOTA QR', en: 'PRINT MATERIALS, CARDS & FLEET QR' },
     gallerySub: { es: 'Tarjetas de visita corporativas y vinilado publicitario para furgonetas', en: 'Corporate business cards & fleet van QR vinyl wrap' },
     gallery: [
@@ -316,7 +320,7 @@ export const PROJECTS = [
         'In-store Google Maps review QR stand designs',
       ],
     },
-    tech: ['HTML5', 'Tailwind CSS', 'ES / EN / FR', 'WhatsApp Booking', 'QR Mesas Impreso', 'SEO Local'],
+    tech: ['Web Multi-Sede', 'Carta en 3 Idiomas', 'Reservas con Alérgenos', 'QR Mesas Impresos', 'Visibilidad Local'],
     galleryTitle: { es: 'MATERIALES FÍSICOS & EXPOSITORES QR', en: 'PHYSICAL MATERIALS & QR DISPLAYS' },
     gallerySub: { es: 'Menú QR en mesas y expositores interactivos de reseñas en sala', en: 'Table QR menus & in-store review displays' },
     gallery: [
@@ -371,7 +375,7 @@ export const PROJECTS = [
         'Seamless navigation back to the main Tacos Marrakech hub',
       ],
     },
-    tech: ['HTML5', 'Tailwind CSS', 'Mobile First', 'QR Sala', 'ES / EN / FR', 'Cloudflare'],
+    tech: ['Carta Digital Rápida', 'Optimizada para Móvil', 'QR en Sala', '3 Idiomas', 'Localización Directa'],
   },
   {
     id: 7,
@@ -420,7 +424,7 @@ export const PROJECTS = [
         'FAQ covering halal, vegetarian options, families & take-away',
       ],
     },
-    tech: ['HTML5', 'Tailwind CSS', 'ES / EN / AR', 'WhatsApp Booking', 'Video Modal', 'SEO Local'],
+    tech: ['Web Trilingüe (ES/EN/AR)', 'Carta Digital', 'Reservas con Alérgenos', 'Galería & Prensa TV', 'Visibilidad Local'],
   },
   {
     id: 8,
@@ -467,7 +471,7 @@ export const PROJECTS = [
         'Real dish photography gallery & 4.9/5 rating (222+ reviews)',
       ],
     },
-    tech: ['HTML5', 'Tailwind CSS', 'EN / ES', 'Booking Assistant', 'PDF Menu', 'Cloudflare'],
+    tech: ['Web Internacional (EN/ES)', 'Asistente de Reservas', 'Carta Descargable', 'Carga Ultrarrápida'],
   },
   {
     id: 9,
@@ -479,14 +483,14 @@ export const PROJECTS = [
     year: '2026',
     image: '/assets/img/portfolio/porfolio6.webp',
     url: 'https://mezquita-arrahma.pages.dev',
-    result: { es: '6 Idiomas + Mawaqit en Vivo + Donación', en: '6 Languages + Live Mawaqit + Charity' },
+    result: { es: '6 Idiomas + Horarios en Vivo + Donación', en: '6 Languages + Live Prayer Times + Charity' },
     summary: {
-      es: 'Proyecto solidario diseñado y donado 100% por MYNEXT: portal en 6 idiomas, horarios sincronizados con Mawaqit, Suras del Corán, Jutbas y consulta al Imán.',
-      en: '100% solidary donated project: 6-language community portal with live Mawaqit prayer times, Quran Surahs, Friday sermons, and confidential Imam Q&A.',
+      es: 'Proyecto solidario diseñado y donado 100% por MYNEXT: portal en 6 idiomas, horarios de oración en vivo, Suras del Corán, Jutbas y consulta confidencial al Imán.',
+      en: '100% solidary donated project: 6-language community portal with live prayer times, Quran Surahs, Friday sermons, and confidential Imam Q&A.',
     },
     stats: [
       { value: '6 Idiomas', label: { es: 'ES · AR · FR · EN · BN · UR', en: 'ES · AR · FR · EN · BN · UR' } },
-      { value: 'Mawaqit', label: { es: 'Horarios en tiempo real', en: 'Live prayer times' } },
+      { value: 'En vivo', label: { es: 'Horarios en tiempo real', en: 'Live prayer times' } },
       { value: 'Solidario', label: { es: '100% donado por MYNEXT', en: '100% donated work' } },
       { value: 'Accesible', label: { es: 'Suras, Jutbas e Imán', en: 'Surahs, sermons & Imam' } },
     ],
@@ -495,13 +499,13 @@ export const PROJECTS = [
       en: 'Arrahma Mosque serves a multicultural community in Palma speaking six languages and needed an accessible, always-updated hub for prayer schedules, sermons, and confidential Imam guidance.',
     },
     solution: {
-      es: 'Diseñamos y donamos de forma benéfica un portal comunitario completo disponible en 6 idiomas (Español, Árabe, Francés, Inglés, Bengalí y Urdu). Integra horarios sincronizados con Mawaqit con cuenta atrás a la próxima oración, descarga de horario mensual, biblioteca filtrable de Suras del Corán, lector modal de Jutbas del viernes, clases de fin de semana, formulario confidencial de Consulta al Imán y modal de donaciones.',
-      en: 'We designed and donated a full community platform in 6 languages (Spanish, Arabic, French, English, Bengali & Urdu), featuring live Mawaqit prayer sync with countdown, downloadable monthly schedules, filterable Quran Surahs, Friday Khutbah reader modal, weekend classes, confidential Imam inquiry form, and donations info.',
+      es: 'Diseñamos y donamos de forma benéfica un portal comunitario completo disponible en 6 idiomas (Español, Árabe, Francés, Inglés, Bengalí y Urdu). Integra horarios actualizados automáticamente con cuenta atrás a la próxima oración, descarga de horario mensual, biblioteca filtrable de Suras del Corán, lector modal de Jutbas del viernes, clases de fin de semana, formulario confidencial de Consulta al Imán y modal de donaciones.',
+      en: 'We designed and donated a full community platform in 6 languages (Spanish, Arabic, French, English, Bengali & Urdu), featuring live prayer-time sync with countdown, downloadable monthly schedules, filterable Quran Surahs, Friday Khutbah reader modal, weekend classes, confidential Imam inquiry form, and donations info.',
     },
     deliverables: {
       es: [
         'Portal comunitario solidario en 6 idiomas (ES, AR, FR, EN, BN, UR)',
-        'Horarios de oración sincronizados con Mawaqit + horario mensual descargable',
+        'Horarios de oración actualizados en vivo + calendario mensual descargable',
         'Biblioteca interactiva y filtrable de Suras esenciales del Corán',
         'Sección de Jutba del Viernes con lector modal de enseñanzas completas',
         'Formulario confidencial de Consulta al Imán (Fatwa, consejería, dudas)',
@@ -509,14 +513,14 @@ export const PROJECTS = [
       ],
       en: [
         'Donated community portal available in 6 languages (ES, AR, FR, EN, BN, UR)',
-        'Live Mawaqit prayer schedule sync + downloadable monthly calendar',
+        'Live prayer schedule sync + downloadable monthly calendar',
         'Interactive filterable library of essential Quran Surahs',
         'Friday Khutbah section with full-screen reader modal',
         'Confidential Imam inquiry form (guidance, counseling, questions)',
         'Weekend class schedule & donation methods modal',
       ],
     },
-    tech: ['6 Idiomas', 'Mawaqit Sync', 'HTML5', 'Tailwind CSS', 'Accesibilidad', 'Proyecto Solidario'],
+    tech: ['Portal en 6 Idiomas', 'Horarios en Vivo', 'Biblioteca y Sermones', 'Accesibilidad Total', 'Proyecto Solidario'],
   },
   {
     id: 10,
@@ -550,18 +554,18 @@ export const PROJECTS = [
     deliverables: {
       es: [
         'Diseño UI editorial minimalista orientado a marcas de moda y lifestyle',
-        'Arquitectura frontend ligera sin dependencias pesadas de Shopify/WooCommerce',
+        'Experiencia de compra rápida y ligera, sin plataformas pesadas ni comisiones',
         'Flujo visual de catálogo y ficha de producto limpio en móvil',
         'Referencia visual reutilizable para marcas que dan el salto a e-commerce',
       ],
       en: [
         'Minimalist editorial UI crafted for fashion and lifestyle brands',
-        'Lightweight frontend architecture free of bloated store plugins',
+        'Fast, lightweight shopping flow free of bloated store platforms',
         'Clean mobile-first catalog and product-detail flow',
         'Reusable showcase blueprint for emerging online brands',
       ],
     },
-    tech: ['HTML5', 'Tailwind CSS', 'E-Commerce UI', 'High Performance', 'Mobile First'],
+    tech: ['Diseño E-Commerce', 'Catálogo Visual', 'Rendimiento Rápido', 'Adaptado a Móvil'],
     testimonial: {
       name: 'Jhon Soliz',
       role: { es: 'Creador · Teen G / Next Era', en: 'Creator · Teen G / Next Era' },
@@ -584,23 +588,23 @@ export const PLANS = [
     note: { es: '50€ por modificación posterior', en: '€50 per future edit' },
     ideal: { es: 'Ideal para lanzar rápido tu presencia profesional local.', en: 'Ideal to launch your local professional presence fast.' },
     desc: {
-      es: 'Web diseñada a tu medida para que tus clientes te encuentren en Google, te conozcan y te escriban por WhatsApp en un clic.',
-      en: 'Custom website so local clients find you on Google, trust your brand, and reach out on WhatsApp in one tap.',
+      es: 'Web diseñada a tu medida para que tus clientes te encuentren en Google, confíen en tu marca y reserven contigo fácilmente.',
+      en: 'Custom website so local clients find you on Google, trust your brand, and book with you easily.',
     },
     features: {
       es: [
         'Web diseñada a tu medida (2–3 secciones)',
         'Vinculación directa con Google Maps',
-        'Dominio & Hosting básico incluido (*1)',
-        'Posicionamiento local en Google (SEO básico)',
-        'Código fuente y propiedad 100% tuyos',
+        'Dominio y puesta en marcha incluidos (*1)',
+        'Presencia local en Google',
+        'Propiedad 100% tuya desde el primer día',
       ],
       en: [
         'Custom-designed website (2–3 sections)',
         'Direct Google Maps integration',
-        'Domain & basic hosting included (*1)',
-        'Local Google positioning (Basic SEO)',
-        '100% code & asset ownership',
+        'Domain & launch setup included (*1)',
+        'Local Google visibility',
+        '100% ownership from day one',
       ],
     },
     cta: { es: 'ELEGIR PLAN BÁSICO', en: 'CHOOSE BASIC PLAN' },
@@ -683,23 +687,23 @@ export const PLANS = [
     note: { es: 'Sin permanencia obligatoria', en: 'No lock-in contracts' },
     ideal: { es: 'Ideal para negocios que quieren mejorar cada mes en Google.', en: 'Ideal for businesses growing steadily on Google.' },
     desc: {
-      es: 'Acompañamiento técnico tras el lanzamiento: optimización de Google Business Profile, velocidad y actualizaciones reales.',
-      en: 'Post-launch care covering Google Business Profile optimization, speed tuning, and continuous content updates.',
+      es: 'Acompañamiento continuo tras el lanzamiento: presencia en Google, actualizaciones de contenido y mejoras constantes.',
+      en: 'Ongoing post-launch care covering Google presence, content updates, and steady improvements.',
     },
     features: {
       es: [
-        'Optimización técnica y Google Business Profile',
+        'Optimización de ficha de Google y visibilidad local',
         'Monitorización de velocidad y disponibilidad 24/7',
         'Cambios de contenido, fotos y nuevas secciones',
         'Identidad impresa opcional (tarjetas y vinilos QR)',
-        'Atención directa 1:1 con Musa por WhatsApp',
+        'Acompañamiento directo 1:1 con Musa',
       ],
       en: [
-        'Technical SEO & Google Business Profile setup',
+        'Google Business Profile & local visibility setup',
         '24/7 uptime & speed monitoring',
         'Content updates, photos & new sections',
         'Optional print identity (QR cards & van wraps)',
-        'Direct 1:1 WhatsApp support with Musa',
+        'Direct 1:1 support with Musa',
       ],
     },
     cta: { es: 'CONSULTAR SOPORTE', en: 'ASK ABOUT CARE' },
@@ -713,8 +717,8 @@ export const PLAN_NOTES = [
     mark: '*1',
     title: { es: 'GESTIÓN DEL DOMINIO', en: 'DOMAIN MANAGEMENT' },
     text: {
-      es: 'El registro y renovación anual del dominio los abona el cliente a su propio nombre. Yo me encargo de toda la configuración técnica para que no tengas que tocar un botón.',
-      en: 'Domain registration and annual renewal are paid directly by the client in their own name. I handle all technical setup so you never touch a setting.',
+      es: 'El registro y renovación anual del dominio van siempre a tu nombre. Yo me encargo de toda la puesta en marcha para que no tengas que preocuparte de nada.',
+      en: 'Domain registration and annual renewal stay in your own name. I handle all setup so you never have to worry about a thing.',
     },
   },
   {
@@ -809,8 +813,8 @@ export const FAQS = [
   {
     q: { es: '¿Por qué elegir MyNext frente a una agencia tradicional?', en: 'Why choose MyNext over a traditional agency?' },
     a: {
-      es: 'Porque hablas directamente conmigo, la persona que diseña y programa tu proyecto. Sin intermediarios, sin cadenas de correos y con decisiones rápidas y precios claros.',
-      en: 'Because you speak directly with the person designing and coding your site. No middlemen, no endless email chains, fast decisions, and transparent pricing.',
+      es: 'Porque hablas directamente conmigo, la persona que diseña y construye tu proyecto. Sin intermediarios, sin cadenas de correos y con decisiones rápidas y precios claros.',
+      en: 'Because you speak directly with the person designing and building your project. No middlemen, no endless email chains, fast decisions, and transparent pricing.',
     },
   },
   {
@@ -823,22 +827,22 @@ export const FAQS = [
   {
     q: { es: '¿Trabajas únicamente en Mallorca?', en: 'Do you only work in Mallorca?' },
     a: {
-      es: 'No. Aunque tengo base en Palma de Mallorca, trabajo con negocios de cualquier ciudad o país (como Rajbari Kitchen en Birmingham, UK) por videollamada y WhatsApp.',
+      es: 'No. Aunque tengo base en Palma de Mallorca, trabajo con negocios de cualquier ciudad o país (como Rajbari Kitchen en Birmingham, UK) por videollamada o correo directo.',
       en: 'No. While based in Palma de Mallorca, I collaborate with clients anywhere in Spain and internationally (such as Rajbari Kitchen in Birmingham, UK).',
     },
   },
   {
     q: { es: '¿La página web será completamente mía al terminar?', en: 'Will I fully own my website once finished?' },
     a: {
-      es: 'Sí, al 100%. Una vez entregado el proyecto, el código fuente, el contenido, el dominio y todos los activos te pertenecen. Sin ataduras ni permanencias.',
-      en: 'Yes, 100%. Once delivered, the source code, content, domain, and assets belong completely to you with zero lock-in.',
+      es: 'Sí, al 100%. Una vez entregado el proyecto, la web, el contenido, el dominio y todos los archivos te pertenecen. Sin ataduras ni permanencias.',
+      en: 'Yes, 100%. Once delivered, the website, content, domain, and all assets belong completely to you with zero lock-in.',
     },
   },
   {
     q: { es: '¿Qué ocurre una vez entregada la web?', en: 'What happens after launch?' },
     a: {
-      es: 'Sigo a un mensaje de WhatsApp si necesitas actualizar precios, añadir fotos, crear nuevas secciones o imprimir nuevos soportes QR conforme crezca tu negocio.',
-      en: 'I remain one WhatsApp message away whenever you need to update pricing, add photos, launch new sections, or design print QR materials.',
+      es: 'Sigo disponible por videollamada o correo si necesitas actualizar precios, añadir fotos, crear nuevas secciones o imprimir nuevos soportes QR conforme crezca tu negocio.',
+      en: 'I remain a call or email away whenever you need to update pricing, add photos, launch new sections, or design print QR materials.',
     },
   },
 ];
