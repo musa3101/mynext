@@ -797,91 +797,72 @@ textarea {
 }
 
 /* ==========================================================================
-   2. HERO CUTOUT BANNER
+   2. HERO STUDIO & MANIFESTO (Limpio, editorial, con Wordmark oficial)
    ========================================================================== */
-.hero-cutout {
-  padding-top: 92px;
+.hero-studio {
+  position: relative;
+  padding-top: clamp(112px, 13vw, 152px);
+  padding-bottom: 76px;
   width: 100%;
-  overflow: hidden;
   background:
-    radial-gradient(ellipse 68% 60% at 76% 18%, var(--hero-glow-1), transparent 68%),
-    radial-gradient(ellipse 46% 44% at 16% 85%, var(--hero-glow-2), transparent 65%),
+    radial-gradient(ellipse 68% 58% at 78% 12%, var(--hero-glow-1), transparent 66%),
+    radial-gradient(ellipse 46% 44% at 14% 82%, var(--hero-glow-2), transparent 64%),
     var(--bg);
+}
+
+.hero-wordmark-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  padding-bottom: clamp(28px, 4vw, 44px);
+  margin-bottom: clamp(28px, 4vw, 44px);
   border-bottom: 1px solid var(--line);
 }
 
-.hero-cutout__btn {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  margin: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  overflow: hidden;
+.hero-wordmark-svg {
+  width: clamp(190px, 32vw, 340px);
+  height: auto;
+  flex-shrink: 0;
 }
 
-.hero-cutout__svg {
-  display: block;
-  width: 100%;
-  height: clamp(210px, 38vw, 510px);
-  filter: saturate(24%) contrast(1.14) hue-rotate(-8deg);
-  transition: filter 0.45s ease;
-}
-
-.hero-cutout__btn:hover .hero-cutout__svg {
-  filter: saturate(65%) contrast(1.12);
-}
-
-.hero-mask-track {
-  animation: heroMaskScroll 38s linear infinite;
-}
-
-.hero-photo-track {
-  animation: heroPhotoScroll 28s linear infinite alternate;
-}
-
-@keyframes heroMaskScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-3600px); }
-}
-
-@keyframes heroPhotoScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-1800px); }
-}
-
-.hero-play-hint {
-  position: absolute;
-  bottom: 18px;
-  right: 24px;
-  padding: 9px 18px;
+.hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
   border-radius: 999px;
-  background: var(--pill-bg);
-  color: var(--pill-ink);
   border: 1px solid var(--line-strong);
-  box-shadow: 0 14px 32px -10px rgba(7, 4, 20, 0.55);
+  background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--body-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.hero-cutout__btn:hover .hero-play-hint,
-.hero-cutout__btn:focus-visible .hero-play-hint {
-  opacity: 1;
-  transform: translateY(0);
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-showcase-btn {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
 }
 
 /* ==========================================================================
    3. MANIFESTO SPLIT (55% / 45% + ARCHITECTURAL STUDIO SEAL)
    ========================================================================== */
 .manifesto-section {
-  padding: 52px 0 76px;
+  padding-bottom: 76px;
 }
 
 .manifesto-grid {
@@ -1054,33 +1035,53 @@ html[data-theme="light"] .manifesto-watermark {
 }
 
 /* ==========================================================================
-   4. MARQUEE TICKER
+   4. MARQUEE BRAND RIBBON (Clickable back-to-top logo bar)
    ========================================================================== */
 .mc-marquee {
   width: 100%;
-  height: 62px;
+  height: 64px;
   overflow: hidden;
   display: flex;
   align-items: center;
+  cursor: pointer;
   background-color: var(--marquee-bg);
   color: var(--marquee-ink);
-  transition: background-color 0.35s ease, color 0.35s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, filter 0.25s ease;
+}
+
+.mc-marquee:hover {
+  filter: brightness(1.08);
+}
+
+.mc-marquee:hover .mc-marquee__track {
+  animation-play-state: paused;
 }
 
 .mc-marquee__track {
   display: flex;
+  align-items: center;
   width: max-content;
   white-space: nowrap;
   animation: mcMarquee 42s linear infinite;
 }
 
-.mc-marquee__track span {
+.mc-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
   font-family: var(--font-display);
-  font-size: clamp(1.08rem, 1.85vw, 1.48rem);
+  font-size: clamp(1.02rem, 1.8vw, 1.42rem);
   font-weight: 700;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  padding-right: 36px;
+  padding-right: 40px;
+}
+
+.mc-marquee__icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 @keyframes mcMarquee {
@@ -2709,12 +2710,13 @@ html[data-theme="light"] .tdnn__star {
     height: 78px;
   }
 
-  .hero-cutout {
-    padding-top: 78px;
+  .hero-studio {
+    padding-top: 98px;
+    padding-bottom: 52px;
   }
 
-  .hero-cutout__svg {
-    height: clamp(210px, 56vw, 250px);
+  .hero-wordmark-svg {
+    width: clamp(175px, 52vw, 240px);
   }
 
   /* Keep Marco Creativo sticky stacking ACTIVE on Mobile (iOS Safari + Android) */
@@ -2817,8 +2819,21 @@ html[data-theme="light"] .tdnn__star {
   }
 
   .tdnn {
-    bottom: 20px;
+    width: 72px;
+    height: 34px;
+    padding: 3px;
+    bottom: 18px;
     right: 14px;
+  }
+
+  .tdnn__orb {
+    width: 24px;
+    height: 24px;
+    transform: translateX(38px);
+  }
+
+  html[data-theme="light"] .tdnn__orb {
+    transform: translateX(0);
   }
 }
 
@@ -2830,8 +2845,6 @@ html[data-theme="light"] .tdnn__star {
     scroll-behavior: auto;
   }
 
-  .hero-mask-track,
-  .hero-photo-track,
   .mc-marquee__track,
   .reviews-carousel__track {
     animation: none;

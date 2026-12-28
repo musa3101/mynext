@@ -105,94 +105,70 @@
   </dialog>
 
   <main id="main-content">
-    <!-- 2. HERO CUTOUT BANNER (Máscara tipográfica gigante MYNEXT BY MUSA sobre portfolio B&N animado) -->
-    <section id="inicio" class="hero-cutout" aria-label="MyNext by Musa Showcase">
-      <h1 class="sr-only">MyNext by Musa — Diseño y Desarrollo Web en Palma de Mallorca</h1>
-
-      <button type="button" id="hero-lightbox-trigger" class="hero-cutout__btn" aria-label="Ver showcase completo de proyectos MyNext">
-        <svg class="hero-cutout__svg" viewBox="0 0 1600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <mask id="mnx-word-mask">
-              <rect x="0" y="0" width="1600" height="480" fill="black" />
-              <g class="hero-mask-track">
-                <text x="0" y="395" fill="white" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="410" letter-spacing="-14">MYNEXT BY MUSA · MYNEXT BY MUSA · </text>
-                <text x="7200" y="395" fill="white" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="410" letter-spacing="-14">MYNEXT BY MUSA · MYNEXT BY MUSA · </text>
-              </g>
-            </mask>
-          </defs>
-
-          <g mask="url(#mnx-word-mask)">
-            <g class="hero-photo-track">
-              <image href="/assets/img/portfolio/porfolio1.webp" x="0" y="0" width="640" height="480" preserveAspectRatio="xMidYMid slice" />
-              <image href="/assets/img/portfolio/porfolio2-v3.webp" x="640" y="0" width="640" height="480" preserveAspectRatio="xMidYMid slice" />
-              <image href="/assets/img/portfolio/porfolio3.webp" x="1280" y="0" width="640" height="480" preserveAspectRatio="xMidYMid slice" />
-              <image href="/assets/img/portfolio/porfolio10.webp" x="1920" y="0" width="640" height="480" preserveAspectRatio="xMidYMid slice" />
-              <image href="/assets/img/portfolio/porfolio7.webp" x="2560" y="0" width="640" height="480" preserveAspectRatio="xMidYMid slice" />
-              <image href="/assets/img/portfolio/porfolio8.webp" x="3200" y="0" width="640" height="480" preserveAspectRatio="xMidYMid slice" />
-              <image href="/assets/img/portfolio/porfolio1.webp" x="3840" y="0" width="640" height="480" preserveAspectRatio="xMidYMid slice" />
-              <image href="/assets/img/portfolio/porfolio2-v3.webp" x="4480" y="0" width="640" height="480" preserveAspectRatio="xMidYMid slice" />
-            </g>
-          </g>
-        </svg>
-
-        <span class="hero-play-hint" data-i18n="hero.playHint">VER SHOWCASE →</span>
-      </button>
-    </section>
-
-    <!-- 3. MANIFIESTO SPLIT (55% / 45% + PROOF & GUARANTEES STRIP) -->
-    <section class="manifesto-section">
-      <div class="mc-container manifesto-grid">
-        <div class="manifesto-left">
-          <div class="brand-badge-pill">
+    <!-- 2. HERO EDITORIAL & MANIFIESTO (Limpio, directo, con Wordmark oficial + métricas reales) -->
+    <section id="inicio" class="hero-studio manifesto-section" aria-label="MyNext by Musa — Inicio">
+      <div class="mc-container">
+        <div class="hero-wordmark-bar">
+          <img src="/brand/logos/Solo_Wordmark_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="hero-wordmark-svg logo-for-dark" width="380" height="95" />
+          <img src="/brand/logos/Solo_Wordmark_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="hero-wordmark-svg logo-for-light" width="380" height="95" />
+          <span class="hero-status-pill">
             <span class="eco-dot eco-dot--orange" aria-hidden="true"></span>
             <span data-i18n="manifesto.badge">DISEÑO &amp; DESARROLLO WEB · PALMA DE MALLORCA</span>
-          </div>
-          <h2 class="display-h2 manifesto-title" data-i18n="manifesto.title">
-            WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA
-          </h2>
-          <a href="#proceso" class="mc-pill">
-            <span class="mc-pill__label" data-i18n="manifesto.cta">PROCESO CREATIVO</span>
-            <span class="mc-pill__arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 5l7 7-7 7" />
-              </svg>
-            </span>
-          </a>
+          </span>
         </div>
 
-        <div class="manifesto-right">
-          <div class="manifesto-watermark" aria-hidden="true">
-            <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="logo-for-dark" width="180" height="180" />
-            <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="" class="logo-for-light" width="180" height="180" />
-          </div>
-          <div class="manifesto-lead-box">
-            <p class="eyebrow-lead" data-i18n="manifesto.lead">
-              Diseñamos webs como nos gustaría que nos las hicieran a nosotros: rápidas, limpias, memorables y sin dejar nada al azar.
-            </p>
-          </div>
-          <div class="manifesto-body-box">
-            <p class="body-copy" data-i18n="manifesto.p1">
-              Soy <strong>Musa</strong>, creador de <strong>MyNext by Musa</strong> en Palma de Mallorca. Ayudo a negocios locales y empresas a construir una presencia digital sólida, trabajando directamente contigo desde la primera idea hasta el lanzamiento.
-            </p>
-            <p class="body-copy" data-i18n="manifesto.p2">
-              Sin plantillas lentas, sin intermediarios y sin sobrecostes de agencia. El 100% del código, el dominio y los activos son tuyos desde el primer día.
-            </p>
-          </div>
-          <div class="manifesto-seal">
-            <div class="manifesto-seal__mark" aria-hidden="true">
-              <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="logo-for-dark" width="28" height="28" />
-              <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="" class="logo-for-light" width="28" height="28" />
+        <div class="manifesto-grid">
+          <div class="manifesto-left">
+            <h1 class="display-h2 manifesto-title" data-i18n="manifesto.title">
+              WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA
+            </h1>
+            <div class="hero-cta-group">
+              <a href="#proceso" class="mc-pill">
+                <span class="mc-pill__label" data-i18n="manifesto.cta">PROCESO CREATIVO</span>
+                <span class="mc-pill__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </a>
+              <button type="button" id="hero-lightbox-trigger" class="filter-chip hero-showcase-btn" data-i18n="hero.playHint">
+                VER SHOWCASE →
+              </button>
             </div>
-            <div class="manifesto-seal__meta">
-              <span class="manifesto-seal__code" data-i18n="manifesto.sealCode">MNX-V2.0 · ESTUDIO INDEPENDIENTE</span>
-              <span class="manifesto-seal__loc">PALMA DE MALLORCA · 39.5696° N, 2.6502° E</span>
+          </div>
+
+          <div class="manifesto-right">
+            <div class="manifesto-watermark" aria-hidden="true">
+              <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="logo-for-dark" width="180" height="180" />
+              <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="" class="logo-for-light" width="180" height="180" />
+            </div>
+            <div class="manifesto-lead-box">
+              <p class="eyebrow-lead" data-i18n="manifesto.lead">
+                Diseñamos webs como nos gustaría que nos las hicieran a nosotros: rápidas, limpias, memorables y sin dejar nada al azar.
+              </p>
+            </div>
+            <div class="manifesto-body-box">
+              <p class="body-copy" data-i18n="manifesto.p1">
+                Soy <strong>Musa</strong>, creador de <strong>MyNext by Musa</strong> en Palma de Mallorca. Ayudo a negocios locales y empresas a construir una presencia digital sólida, trabajando directamente contigo desde la primera idea hasta el lanzamiento.
+              </p>
+              <p class="body-copy" data-i18n="manifesto.p2">
+                Sin plantillas lentas, sin intermediarios y sin sobrecostes de agencia. El 100% del código, el dominio y los activos son tuyos desde el primer día.
+              </p>
+            </div>
+            <div class="manifesto-seal">
+              <div class="manifesto-seal__mark" aria-hidden="true">
+                <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="logo-for-dark" width="28" height="28" />
+                <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="" class="logo-for-light" width="28" height="28" />
+              </div>
+              <div class="manifesto-seal__meta">
+                <span class="manifesto-seal__code" data-i18n="manifesto.sealCode">MNX-V2.0 · ESTUDIO INDEPENDIENTE</span>
+                <span class="manifesto-seal__loc">PALMA DE MALLORCA · 39.5696° N, 2.6502° E</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Proof & Guarantees 4-Column Hairline Strip -->
-      <div class="mc-container">
+        <!-- Proof & Guarantees 4-Column Hairline Strip -->
         <div class="metrics-strip" aria-label="Indicadores y garantías MyNext">
           <div class="metric-item">
             <span class="metric-item__val">10+</span>
@@ -218,15 +194,15 @@
       </div>
     </section>
 
-    <!-- 4. MARQUEE TICKER #1 -->
-    <div class="mc-marquee" role="region" aria-label="Propuesta de valor">
+    <!-- 3. MARQUEE BRAND RIBBON #1 (Clickable: actúa como logo y vuelve al inicio) -->
+    <a href="#inicio" class="mc-marquee" data-back-top aria-label="Volver al inicio — MyNext by Musa">
       <div class="mc-marquee__track">
-        <span>MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · </span>
-        <span aria-hidden="true">MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · </span>
-        <span aria-hidden="true">MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · </span>
-        <span aria-hidden="true">MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · </span>
+        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
       </div>
-    </div>
+    </a>
 
     <!-- 5. 4-COLUMN ECOSYSTEM SOLUTION CARDS (#servicios) -->
     <section id="servicios" class="services-section">
@@ -405,15 +381,15 @@
       </div>
     </section>
 
-    <!-- 6. MARQUEE TICKER #2 -->
-    <div class="mc-marquee" aria-hidden="true">
+    <!-- 6. MARQUEE BRAND RIBBON #2 (Clickable: vuelve al inicio) -->
+    <a href="#inicio" class="mc-marquee" data-back-top aria-label="Volver al inicio — MyNext by Musa">
       <div class="mc-marquee__track">
-        <span>MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · </span>
-        <span>MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · </span>
-        <span>MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · </span>
-        <span>MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · </span>
+        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
       </div>
-    </div>
+    </a>
 
     <!-- 7. PORTFOLIO / CASOS REALES (#portfolio) -->
     <section id="portfolio" class="portfolio-section">
@@ -549,15 +525,15 @@
       </article>
     </section>
 
-    <!-- 9. MARQUEE TICKER #3 -->
-    <div class="mc-marquee" aria-hidden="true">
+    <!-- 9. MARQUEE BRAND RIBBON #3 (Clickable: vuelve al inicio) -->
+    <a href="#inicio" class="mc-marquee" data-back-top aria-label="Volver al inicio — MyNext by Musa">
       <div class="mc-marquee__track">
-        <span>MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · </span>
-        <span>MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · </span>
-        <span>MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · </span>
-        <span>MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · </span>
+        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
       </div>
-    </div>
+    </a>
 
     <!-- 9.5. PREGUNTAS FRECUENTES REALES DE MYNEXT (#faq) -->
     <section id="faq" class="faq-section" aria-labelledby="faq-heading">

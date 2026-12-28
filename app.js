@@ -1074,6 +1074,15 @@ function initScrollSpy() {
   sections.forEach((sec) => observer.observe(sec));
 }
 
+function initBackToTopMarquees() {
+  $$('[data-back-top]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const handleLangToggle = () => {
     state.lang = state.lang === 'es' ? 'en' : 'es';
@@ -1086,6 +1095,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmartHeader();
   initProcessStackMotion();
   initScrollSpy();
+  initBackToTopMarquees();
   initDialogs();
   initFiltersAndPlans();
   initForm();
