@@ -863,17 +863,17 @@ export function setSavedLang(lang) {
 
 export function initThemeToggle() {
   const btn = $('#theme-toggle');
-  const saved = localStorage.getItem('mynext-v2-theme');
-  const initial = saved === 'light' ? 'light' : 'dark';
+  const saved = localStorage.getItem('mynext-v3-theme');
+  const initial = saved === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', initial);
   if (btn) {
-    btn.setAttribute('aria-pressed', String(initial === 'light'));
+    btn.setAttribute('aria-pressed', String(initial === 'dark'));
     btn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = current === 'dark' ? 'light' : 'dark';
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);
-      btn.setAttribute('aria-pressed', String(next === 'light'));
-      localStorage.setItem('mynext-v2-theme', next);
+      btn.setAttribute('aria-pressed', String(next === 'dark'));
+      localStorage.setItem('mynext-v3-theme', next);
     });
   }
 }

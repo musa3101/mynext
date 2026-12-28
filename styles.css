@@ -1,10 +1,12 @@
 /* ==========================================================================
    MyNext by Musa — Dual Editorial Color System (MNX-V2.0)
-   - Modo Noche (default, logo VIOLETA): Pomelo (#F6B4AA) / Deep Imperial Violet (#1C0D2E)
-                                         Official Violet (#7C3AED / #8B5CF6 / AA #5B21B6)
-   - Modo Día (light, logo NARANJA):     Cielo Mediterráneo (#CBE1F7) / Deep Petroleum (#112636)
-                                         Official Impact Orange (#F15B21 / AA #B83A0A)
-   - Typography:                         Space Grotesk + Plus Jakarta Sans + JetBrains Mono
+   - Modo Día (default, data-theme="light", logo NARANJA):
+       Azul Oscuro Marino (#061B2E) / Surfaces (#0D263E, #13314E)
+       Official Impact Orange (#F15B21 / Bright #FF703B) / Ice-White (#F4F8FC)
+   - Modo Noche (data-theme="dark", logo VIOLETA):
+       Pomelo tirando a Rosa (#F5B2C0) / Surfaces (#FAD0DA, #FDE2E8)
+       Deep Imperial Violet-Ink (#1B0D2E) / Official Violet (#7C3AED / AA #5B21B6)
+   - Typography: Space Grotesk + Plus Jakarta Sans + JetBrains Mono
    ========================================================================== */
 
 @font-face {
@@ -38,73 +40,73 @@
   --mnx-lavender-deep: #7C3AED;
   --mnx-cobalt: #2563EB;
   --mnx-orange: #F15B21;
-  --mnx-orange-aa: #B83A0A;
+  --mnx-orange-aa: #C84310;
 
   /* Easing Tokens (Emil Kowalski physics) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* Active Theme: Modo Noche — Logo VIOLETA + Fondo POMELO (#F6B4AA) */
-  --bg: #F6B4AA;
-  --surface: #FAD1CB;
-  --surface-elevated: #FCE2DE;
-  --display-ink: #1C0D2E;
-  --body-ink: #381F4E;
+  /* Modo Noche (data-theme="dark") — Logo VIOLETA + POMELO TIRANDO A ROSA (#F5B2C0) */
+  --bg: #F5B2C0;
+  --surface: #FAD0DA;
+  --surface-elevated: #FDE2E8;
+  --display-ink: #1B0D2E;
+  --body-ink: #3B1F54;
   --accent: #7C3AED;
   --accent-bright: #8B5CF6;
   --accent-text: #5B21B6;
   --accent-spark: #F15B21;
   --accent-glow: rgba(124, 58, 237, 0.36);
   --accent-ring: rgba(124, 58, 237, 0.16);
-  --line: rgba(28, 13, 46, 0.14);
-  --line-strong: rgba(28, 13, 46, 0.28);
-  --header-glass: rgba(246, 180, 170, 0.94);
+  --line: rgba(27, 13, 46, 0.14);
+  --line-strong: rgba(27, 13, 46, 0.28);
+  --header-glass: rgba(245, 178, 192, 0.94);
 
-  /* Tactile Depth & Double-Bezel Shadows (Pomelo) */
-  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 18px 40px -18px rgba(28, 13, 46, 0.16);
-  --shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.62), 0 26px 52px -18px rgba(28, 13, 46, 0.24), 0 0 0 1px rgba(124, 58, 237, 0.28);
-  --shadow-dialog: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 32px 84px -16px rgba(28, 13, 46, 0.36);
+  /* Tactile Depth & Double-Bezel Shadows (Pomelo-Rosa) */
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 18px 40px -18px rgba(27, 13, 46, 0.16);
+  --shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 26px 52px -18px rgba(27, 13, 46, 0.24), 0 0 0 1px rgba(124, 58, 237, 0.28);
+  --shadow-dialog: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 32px 84px -16px rgba(27, 13, 46, 0.36);
 
   /* Inverted Sections (Process & Reviews: Deep Imperial Violet) */
-  --inv-bg: #1C0D2E;
+  --inv-bg: #1B0D2E;
   --inv-surface: #271540;
-  --inv-ink: #FDF4F2;
-  --inv-muted: #D8C5E8;
-  --inv-line: rgba(246, 180, 170, 0.18);
+  --inv-ink: #FDF2F5;
+  --inv-muted: #DEC8EC;
+  --inv-line: rgba(245, 178, 192, 0.20);
   --inv-accent: #C4B5FD;
   --inv-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 42px -18px rgba(12, 4, 24, 0.56);
 
   /* Marquee Ticker */
-  --marquee-bg: #1C0D2E;
-  --marquee-ink: #F6B4AA;
+  --marquee-bg: #1B0D2E;
+  --marquee-ink: #F5B2C0;
 
-  /* Expanding Pill CTA (Primary on Pomelo: Deep Violet -> Violet Fill) */
-  --pill-bg: #1C0D2E;
-  --pill-ink: #FDF4F2;
-  --pill-border: #1C0D2E;
+  /* Expanding Pill CTA (Primary on Pomelo-Rosa: Deep Violet -> Violet Fill) */
+  --pill-bg: #1B0D2E;
+  --pill-ink: #FDF2F5;
+  --pill-border: #1B0D2E;
   --pill-circle-bg: #8B5CF6;
-  --pill-circle-ink: #FDF4F2;
+  --pill-circle-ink: #FDF2F5;
   --pill-hover-ink: #FFFFFF;
 
-  /* Expanding Pill CTA (Inside Inverted Dark Violet Sections: Pomelo -> Deep Violet) */
-  --pill-inv-bg: #F6B4AA;
-  --pill-inv-ink: #1C0D2E;
-  --pill-inv-border: #F6B4AA;
-  --pill-inv-circle-bg: #1C0D2E;
-  --pill-inv-circle-ink: #F6B4AA;
-  --pill-inv-hover-ink: #FDF4F2;
+  /* Expanding Pill CTA (Inside Inverted Dark Violet Sections: Pomelo-Rosa -> Deep Violet) */
+  --pill-inv-bg: #F5B2C0;
+  --pill-inv-ink: #1B0D2E;
+  --pill-inv-border: #F5B2C0;
+  --pill-inv-circle-bg: #1B0D2E;
+  --pill-inv-circle-ink: #F5B2C0;
+  --pill-inv-hover-ink: #FDF2F5;
 
   /* Inputs */
-  --input-bg: #FCE2DE;
-  --input-border: rgba(28, 13, 46, 0.24);
-  --input-ink: #1C0D2E;
+  --input-bg: #FDE2E8;
+  --input-border: rgba(27, 13, 46, 0.24);
+  --input-ink: #1B0D2E;
 
   /* Hero Atmosphere */
-  --hero-glow-1: rgba(124, 58, 237, 0.16);
+  --hero-glow-1: rgba(124, 58, 237, 0.15);
   --hero-glow-2: rgba(242, 84, 91, 0.18);
 
   /* Backdrop */
-  --backdrop-color: rgba(28, 13, 46, 0.56);
+  --backdrop-color: rgba(27, 13, 46, 0.56);
 
   /* Official Typography */
   --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -115,67 +117,67 @@
 }
 
 html[data-theme="light"] {
-  /* Modo Día — Logo NARANJA + Fondo CIELO MEDITERRÁNEO (#CBE1F7) */
-  --bg: #CBE1F7;
-  --surface: #DFEEFC;
-  --surface-elevated: #EFF6FE;
-  --display-ink: #112636;
-  --body-ink: #25445A;
+  /* Modo Día (DEFAULT) — Logo NARANJA + AZUL OSCURO MARINO (#061B2E) */
+  --bg: #061B2E;
+  --surface: #0D263E;
+  --surface-elevated: #13314E;
+  --display-ink: #F4F8FC;
+  --body-ink: #C4D4E4;
   --accent: #F15B21;
-  --accent-bright: #FF7338;
-  --accent-text: #B83A0A;
+  --accent-bright: #FF703B;
+  --accent-text: #FF703B;
   --accent-spark: #F15B21;
-  --accent-glow: rgba(241, 91, 33, 0.36);
-  --accent-ring: rgba(241, 91, 33, 0.16);
-  --line: rgba(17, 38, 54, 0.14);
-  --line-strong: rgba(17, 38, 54, 0.28);
-  --header-glass: rgba(203, 225, 247, 0.94);
+  --accent-glow: rgba(241, 91, 33, 0.44);
+  --accent-ring: rgba(241, 91, 33, 0.22);
+  --line: rgba(232, 241, 250, 0.14);
+  --line-strong: rgba(255, 112, 59, 0.36);
+  --header-glass: rgba(6, 27, 46, 0.94);
 
-  /* Tactile Depth & Double-Bezel Shadows (Sky Day) */
-  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.58), 0 18px 40px -18px rgba(17, 38, 54, 0.16);
-  --shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 26px 52px -18px rgba(17, 38, 54, 0.24), 0 0 0 1px rgba(241, 91, 33, 0.32);
-  --shadow-dialog: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 32px 84px -16px rgba(17, 38, 54, 0.36);
+  /* Tactile Depth & Double-Bezel Shadows (Midnight Navy) */
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 20px 44px -18px rgba(2, 10, 18, 0.65);
+  --shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 28px 56px -18px rgba(2, 10, 18, 0.78), 0 0 0 1px rgba(241, 91, 33, 0.36);
+  --shadow-dialog: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 36px 96px -16px rgba(2, 10, 18, 0.85);
 
-  /* Inverted Sections (Process & Reviews: Deep Mediterranean Petroleum) */
-  --inv-bg: #132A3A;
-  --inv-surface: #1C394E;
-  --inv-ink: #F2F8FE;
-  --inv-muted: #BDD3E4;
-  --inv-line: rgba(203, 225, 247, 0.18);
-  --inv-accent: #FF7A45;
-  --inv-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 42px -18px rgba(8, 19, 28, 0.56);
+  /* Inverted Sections (Process & Reviews: Crisp Ice Mist #EEF4FA) */
+  --inv-bg: #EEF4FA;
+  --inv-surface: #FFFFFF;
+  --inv-ink: #061B2E;
+  --inv-muted: #314B63;
+  --inv-line: rgba(6, 27, 46, 0.14);
+  --inv-accent: #C84310;
+  --inv-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 36px -18px rgba(6, 27, 46, 0.14);
 
   /* Marquee Ticker */
-  --marquee-bg: #132A3A;
-  --marquee-ink: #FF8A5B;
+  --marquee-bg: #F15B21;
+  --marquee-ink: #061B2E;
 
-  /* Expanding Pill CTA (Day Primary on Sky: Petroleum -> Impact Orange) */
-  --pill-bg: #132A3A;
-  --pill-ink: #F2F8FE;
-  --pill-border: #132A3A;
-  --pill-circle-bg: #F15B21;
-  --pill-circle-ink: #132A3A;
-  --pill-hover-ink: #132A3A;
+  /* Expanding Pill CTA (Day Primary on Navy: Electrifying Orange -> Deep Navy) */
+  --pill-bg: #F15B21;
+  --pill-ink: #061B2E;
+  --pill-border: #F15B21;
+  --pill-circle-bg: #061B2E;
+  --pill-circle-ink: #FF703B;
+  --pill-hover-ink: #F4F8FC;
 
-  /* Expanding Pill CTA (Inside Inverted Petroleum Sections: Orange -> Petroleum) */
-  --pill-inv-bg: #F15B21;
-  --pill-inv-ink: #132A3A;
-  --pill-inv-border: #F15B21;
-  --pill-inv-circle-bg: #132A3A;
-  --pill-inv-circle-ink: #FF8A5B;
-  --pill-inv-hover-ink: #F2F8FE;
+  /* Expanding Pill CTA (Inside Inverted Ice Sections: Deep Navy -> Orange) */
+  --pill-inv-bg: #061B2E;
+  --pill-inv-ink: #F4F8FC;
+  --pill-inv-border: #061B2E;
+  --pill-inv-circle-bg: #F15B21;
+  --pill-inv-circle-ink: #061B2E;
+  --pill-inv-hover-ink: #061B2E;
 
   /* Inputs */
-  --input-bg: #EFF6FE;
-  --input-border: rgba(17, 38, 54, 0.22);
-  --input-ink: #112636;
+  --input-bg: #0D263E;
+  --input-border: rgba(232, 241, 250, 0.22);
+  --input-ink: #F4F8FC;
 
   /* Hero Atmosphere */
-  --hero-glow-1: rgba(241, 91, 33, 0.14);
-  --hero-glow-2: rgba(37, 99, 235, 0.12);
+  --hero-glow-1: rgba(241, 91, 33, 0.16);
+  --hero-glow-2: rgba(56, 189, 248, 0.10);
 
   /* Backdrop */
-  --backdrop-color: rgba(17, 38, 54, 0.56);
+  --backdrop-color: rgba(3, 12, 22, 0.72);
 }
 
 /* ==========================================================================
@@ -926,19 +928,19 @@ html:has(dialog[open]) {
 }
 
 .hero-photo-track image {
-  filter: brightness(1.08) contrast(1.12) saturate(25%);
-  opacity: 0.84;
+  filter: brightness(1.06) contrast(1.12) saturate(25%);
+  opacity: 0.85;
   transition: filter 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
 }
 
 html[data-theme="light"] .hero-photo-track image {
-  filter: brightness(1.08) contrast(1.12) saturate(28%);
-  opacity: 0.85;
+  filter: brightness(1.36) contrast(1.08) saturate(35%);
+  opacity: 0.76;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hero-cutout__btn:hover .hero-photo-track image {
-    filter: brightness(1.22) contrast(1.12) saturate(68%);
+    filter: brightness(1.3) contrast(1.12) saturate(68%);
     opacity: 0.92;
   }
 }
@@ -959,11 +961,11 @@ html[data-theme="light"] .hero-tint--light {
 }
 
 .hero-outline-layer text {
-  stroke: rgba(28, 13, 46, 0.34);
+  stroke: rgba(27, 13, 46, 0.36);
 }
 
 html[data-theme="light"] .hero-outline-layer text {
-  stroke: rgba(17, 38, 54, 0.30);
+  stroke: rgba(255, 122, 69, 0.52);
 }
 
 .hero-mask-track {
@@ -1075,6 +1077,19 @@ html[data-theme="light"] .manifesto-watermark {
 .manifesto-lead-box {
   padding-bottom: 26px;
   border-bottom: 1px solid var(--line);
+}
+
+html[data-theme="light"] .manifesto-title,
+html[data-theme="light"] .manifesto-lead-box .eyebrow-lead {
+  color: var(--accent-bright);
+}
+
+html[data-theme="light"] .manifesto-lead-box {
+  border-bottom-color: rgba(255, 112, 59, 0.36);
+}
+
+html[data-theme="light"] .manifesto-body-box .body-copy {
+  color: #D5E2EE;
 }
 
 .manifesto-body-box {
@@ -1301,14 +1316,14 @@ html[data-theme="light"] .manifesto-watermark {
 .solution-card--flagship {
   --card-bg: #5B21B6;
   --card-grad: linear-gradient(155deg, #6D28D9 0%, #5B21B6 55%, #4C1D95 100%);
-  --card-border: rgba(246, 180, 170, 0.36);
-  --card-text: #FDF4F2;
-  --card-accent: #F6B4AA;
-  --card-cta-bg: #F6B4AA;
-  --card-cta-ink: #1C0D2E;
-  --card-cta-circle-bg: #1C0D2E;
-  --card-cta-circle-ink: #F6B4AA;
-  --card-cta-hover-ink: #FDF4F2;
+  --card-border: rgba(245, 178, 192, 0.36);
+  --card-text: #FDF2F5;
+  --card-accent: #F5B2C0;
+  --card-cta-bg: #F5B2C0;
+  --card-cta-ink: #1B0D2E;
+  --card-cta-circle-bg: #1B0D2E;
+  --card-cta-circle-ink: #F5B2C0;
+  --card-cta-hover-ink: #FDF2F5;
   --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 24px 54px -18px rgba(76, 29, 149, 0.48);
 }
 
@@ -1317,7 +1332,7 @@ html[data-theme="light"] .manifesto-watermark {
   padding: 0;
   border-radius: 0;
   background: transparent;
-  color: #F6B4AA;
+  color: #F5B2C0;
 }
 
 .solution-card--flagship .solution-card__price {
@@ -1330,22 +1345,22 @@ html[data-theme="light"] .manifesto-watermark {
 }
 
 .solution-card--flagship .solution-card__list li::before {
-  color: #F6B4AA;
+  color: #F5B2C0;
 }
 
-/* Day Mode Flagship Card Harmony: Official Impact Orange (#F15B21) + Deep Petroleum (#112636) */
+/* Day Mode (Azul Oscuro) Flagship Card: Official Impact Orange (#F15B21) + Deep Navy (#061B2E) */
 html[data-theme="light"] .solution-card--flagship {
   --card-bg: #F15B21;
-  --card-grad: linear-gradient(155deg, #FF7338 0%, #F15B21 52%, #D44711 100%);
-  --card-border: rgba(255, 255, 255, 0.4);
-  --card-text: #112636;
-  --card-accent: #112636;
-  --card-cta-bg: #132A3A;
-  --card-cta-ink: #F2F8FE;
-  --card-cta-circle-bg: #F2F8FE;
-  --card-cta-circle-ink: #132A3A;
-  --card-cta-hover-ink: #132A3A;
-  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 24px 54px -18px rgba(241, 91, 33, 0.42);
+  --card-grad: linear-gradient(155deg, #FF703B 0%, #F15B21 52%, #D44711 100%);
+  --card-border: rgba(255, 255, 255, 0.36);
+  --card-text: #061B2E;
+  --card-accent: #061B2E;
+  --card-cta-bg: #061B2E;
+  --card-cta-ink: #F4F8FC;
+  --card-cta-circle-bg: #F4F8FC;
+  --card-cta-circle-ink: #061B2E;
+  --card-cta-hover-ink: #061B2E;
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 24px 54px -18px rgba(241, 91, 33, 0.45);
 }
 
 html[data-theme="light"] .solution-card--flagship .solution-card__tier,
@@ -1353,7 +1368,7 @@ html[data-theme="light"] .solution-card--flagship .solution-card__desc,
 html[data-theme="light"] .solution-card--flagship .solution-card__ideal,
 html[data-theme="light"] .solution-card--flagship .solution-card__price,
 html[data-theme="light"] .solution-card--flagship .solution-card__list li::before {
-  color: #112636;
+  color: #061B2E;
 }
 
 /* Card 3: Cartas Digitales & QR (Nextool) — Deep Cobalt */
@@ -1374,33 +1389,33 @@ html[data-theme="light"] .solution-card--flagship .solution-card__list li::befor
   color: #FFFFFF;
 }
 
-/* Card 4: SEO Local & Evolución (MyNext Spark) — Deep Clay/Ember */
+/* Card 4: SEO Local & Evolución (MyNext Spark) — Deep Violet/Navy Ember */
 .solution-card--spark,
 .solution-card--ember {
-  --card-bg: #1C0D2E;
+  --card-bg: #1B0D2E;
   --card-grad: linear-gradient(165deg, rgba(241, 91, 33, 0.14) 0%, transparent 55%);
   --card-border: rgba(251, 146, 60, 0.42);
   --card-text: #FFF7ED;
   --card-accent: #FB923C;
   --card-cta-bg: #F15B21;
-  --card-cta-ink: #1C0D2E;
-  --card-cta-circle-bg: #1C0D2E;
+  --card-cta-ink: #1B0D2E;
+  --card-cta-circle-bg: #1B0D2E;
   --card-cta-circle-ink: #FDBA74;
   --card-cta-hover-ink: #FFF7ED;
 }
 
 html[data-theme="light"] .solution-card--spark,
 html[data-theme="light"] .solution-card--ember {
-  --card-bg: #132A3A;
-  --card-grad: linear-gradient(165deg, rgba(241, 91, 33, 0.18) 0%, rgba(19, 42, 58, 0) 60%);
-  --card-border: rgba(203, 225, 247, 0.28);
-  --card-text: #F2F8FE;
-  --card-accent: #FF9466;
+  --card-bg: #0D263E;
+  --card-grad: linear-gradient(165deg, rgba(241, 91, 33, 0.18) 0%, rgba(13, 38, 62, 0) 60%);
+  --card-border: rgba(255, 112, 59, 0.36);
+  --card-text: #F4F8FC;
+  --card-accent: #FF8A5B;
   --card-cta-bg: #F15B21;
-  --card-cta-ink: #112636;
-  --card-cta-circle-bg: #19323C;
-  --card-cta-circle-ink: #FF9466;
-  --card-cta-hover-ink: #F3F7F0;
+  --card-cta-ink: #061B2E;
+  --card-cta-circle-bg: #061B2E;
+  --card-cta-circle-ink: #FF8A5B;
+  --card-cta-hover-ink: #F4F8FC;
 }
 
 .solution-card__art {
@@ -2376,6 +2391,11 @@ a.footer-contact-item__v:hover {
   gap: 14px;
 }
 
+.mc-form .mc-pill {
+  align-self: flex-start;
+  min-width: 232px;
+}
+
 .mc-form-row-2 {
   display: grid;
   grid-template-columns: 1fr;
@@ -2509,19 +2529,19 @@ a.footer-contact-item__v:hover {
   height: 40px;
   border-radius: 40px;
   border: 1.5px solid rgba(196, 181, 253, 0.36);
-  background: #1C0D2E;
+  background: #1B0D2E;
   padding: 4px;
   cursor: pointer;
   display: flex;
   align-items: center;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 32px -8px rgba(28, 13, 46, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 32px -8px rgba(27, 13, 46, 0.45);
   transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.2s var(--ease-out);
 }
 
 html[data-theme="light"] .tdnn {
-  background: #132A3A;
-  border-color: rgba(203, 225, 247, 0.34);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 32px -8px rgba(17, 38, 54, 0.45);
+  background: #0D263E;
+  border-color: rgba(255, 112, 59, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 32px -8px rgba(2, 10, 18, 0.55);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2549,13 +2569,13 @@ html[data-theme="light"] .tdnn {
 html[data-theme="light"] .tdnn__orb {
   transform: translateX(0);
   background: #F15B21;
-  box-shadow: 0 0 12px rgba(241, 91, 33, 0.55);
+  box-shadow: 0 0 14px rgba(241, 91, 33, 0.62);
 }
 
 .tdnn__star {
   position: absolute;
   border-radius: 50%;
-  background: #F6B4AA;
+  background: #F5B2C0;
   opacity: 0.92;
   transition: opacity 0.3s ease;
 }
@@ -3667,16 +3687,16 @@ html[data-theme="light"] .tdnn__star {
    ========================================================================== */
 .booking-page {
   min-height: 100svh;
-  padding: 98px 0 72px;
+  padding: 108px 0 84px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 38px;
 }
 
 .booking-hero {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 .booking-hero__top {
@@ -3708,6 +3728,7 @@ html[data-theme="light"] .tdnn__star {
 
 .booking-shell {
   width: 100%;
+  margin-top: 28px;
   border-radius: 24px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
@@ -3798,6 +3819,7 @@ html[data-theme="light"] .tdnn__star {
 
 /* Booking Thank-You State */
 .booking-success {
+  margin-top: 28px;
   padding: clamp(36px, 6vw, 72px) clamp(24px, 4vw, 56px);
   border-radius: 24px;
   border: 1.5px solid var(--accent);
