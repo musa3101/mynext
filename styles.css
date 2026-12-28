@@ -1995,9 +1995,10 @@ html[data-theme="light"] .solution-card--flagship .solution-card__ideal {
 
 .review-tile__top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px 10px;
 }
 
 .review-tile__stars {
@@ -3334,16 +3335,18 @@ html[data-theme="light"] .tdnn__star {
 .review-result-chip {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--inv-line);
   background: var(--inv-bg);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
   color: var(--inv-accent);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .review-avatar {
