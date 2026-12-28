@@ -123,8 +123,8 @@ function showThankYou(detailsText = '') {
 }
 
 function currentCalTheme() {
-  // Both Pomelo (#F6B4AA) and Cielo (#CBE1F7) are luminous light-value canvases
-  return 'light';
+  // data-theme="light" is Azul Oscuro (#061B2E) -> dark Cal UI; data-theme="dark" is Pomelo-Rosa (#F5B2C0) -> light Cal UI
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
 }
 
 function currentCalBrandColor() {
@@ -256,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#lang-toggle-mobile')?.addEventListener('click', toggleLang);
   $('#manual-confirm-btn')?.addEventListener('click', () => showThankYou());
 
-  // Sync Cal.com accent color smoothly whenever the floating toggle flips Violet/Orange
+  // Sync Cal.com theme & accent color smoothly whenever the floating toggle flips Navy/Pomelo-Rosa
   $('#theme-toggle')?.addEventListener('click', () => {
     if (bookingCompleted) return;
     setTimeout(() => {
@@ -269,9 +269,19 @@ document.addEventListener('DOMContentLoaded', () => {
           styles: { branding: { brandColor } },
         });
       }
-      const fallback = $('#my-cal-inline iframe.cal-fallback-iframe');
-      if (fallback) {
-        fallback.src = `${CONTACT.calUrl}?embed=true&theme=${theme}&layout=month_view`;
+      const iframe = $('#my-cal-inline iframe');
+      if (iframe && iframe.src) {
+        try {
+          const url = new URL(iframe.src);
+          if (url.searchParams.get('theme') !== theme) {
+            url.searchParams.set('theme', theme);
+            iframe.src = url.toString();
+          }
+        } catch {
+          if (iframe.classList.contains('cal-fallback-iframe')) {
+            iframe.src = `${CONTACT.calUrl}?embed=true&theme=${theme}&layout=month_view`;
+          }
+        }
       }
     }, 60);
   });
