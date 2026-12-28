@@ -10,6 +10,7 @@ import {
   initSmartHeader,
   initBackToTopMarquees,
   initDialogsAndDrawer,
+  initScrollReveals,
   syncLangBadges,
 } from './data.js';
 
@@ -276,39 +277,75 @@ function initProcessStackMotion() {
   const panels = $$('.process-panel');
   if (!panels.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  let ticking = false;
-  const update = () => {
-    ticking = false;
+  const stateItems = panels.map((panel, i) => ({
+    panel,
+    inner: panel.querySelector('.process-panel__inner'),
+    img: panel.querySelector('.process-panel__right img'),
+    next: panels[i + 1] || null,
+    currScale: 1,
+    currOpacity: 1,
+    currImgY: 0,
+  }));
+
+  let rafId = null;
+  const LERP = 0.14;
+
+  const step = () => {
     const vh = window.innerHeight || 1;
-    panels.forEach((panel, i) => {
-      const inner = panel.querySelector('.process-panel__inner');
-      if (!inner) return;
-      const next = panels[i + 1];
-      if (!next) {
-        inner.style.transform = '';
-        inner.style.opacity = '';
-        return;
+    let active = false;
+
+    stateItems.forEach((item) => {
+      if (!item.inner) return;
+      let targetScale = 1;
+      let targetOpacity = 1;
+      let targetImgY = 0;
+
+      if (item.next) {
+        const nextTop = item.next.getBoundingClientRect().top;
+        const progress = Math.max(0, Math.min(1, (vh - nextTop) / vh));
+        targetScale = 1 - progress * 0.06;
+        targetOpacity = 1 - progress * 0.38;
+        targetImgY = -progress * 18;
       }
-      const nextTop = next.getBoundingClientRect().top;
-      const progress = Math.max(0, Math.min(1, (vh - nextTop) / vh));
-      const scale = 1 - progress * 0.06;
-      const opacity = 1 - progress * 0.45;
-      inner.style.transform = `scale(${scale.toFixed(4)})`;
-      inner.style.opacity = opacity.toFixed(3);
+
+      const dS = targetScale - item.currScale;
+      const dO = targetOpacity - item.currOpacity;
+      const dY = targetImgY - item.currImgY;
+
+      if (Math.abs(dS) > 0.0005 || Math.abs(dO) > 0.0005 || Math.abs(dY) > 0.05) {
+        item.currScale += dS * LERP;
+        item.currOpacity += dO * LERP;
+        item.currImgY += dY * LERP;
+        active = true;
+      } else {
+        item.currScale = targetScale;
+        item.currOpacity = targetOpacity;
+        item.currImgY = targetImgY;
+      }
+
+      item.inner.style.transform = `scale(${item.currScale.toFixed(4)})`;
+      item.inner.style.opacity = item.currOpacity.toFixed(3);
+      if (item.img) {
+        item.img.style.transform = `translate3d(0, ${item.currImgY.toFixed(1)}px, 0)`;
+      }
     });
+
+    if (active) {
+      rafId = window.requestAnimationFrame(step);
+    } else {
+      rafId = null;
+    }
   };
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
-      }
-    },
-    { passive: true },
-  );
-  update();
+  const kick = () => {
+    if (rafId === null) {
+      rafId = window.requestAnimationFrame(step);
+    }
+  };
+
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick, { passive: true });
+  step();
 }
 
 function initScrollSpy() {
@@ -395,6 +432,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollSpy();
   initBackToTopMarquees();
   initDialogsAndDrawer();
+  initScrollReveals();
   initFilters();
   initForm();
   applyTranslations();

@@ -13,6 +13,7 @@ import {
   initThemeToggle,
   initSmartHeader,
   initDialogsAndDrawer,
+  initScrollReveals,
 } from './data.js';
 
 let lang = getSavedLang();
@@ -26,7 +27,7 @@ const I18N = {
     'nav.process': 'CÓMO TRABAJO',
     'nav.pricing': 'PRECIOS ↗',
     'nav.contact': 'CONTACTO',
-    'nav.back': '← VOLVER A LA WEB',
+    'nav.back': 'VOLVER A LA WEB',
     'bk.kicker': '◊◊ PRIMERA CONSULTA GRATUITA',
     'bk.title': 'RESERVA TU CITA CON MUSA',
     'bk.lead': 'Elige el día y la hora que mejor te venga para hablar directamente sobre tu negocio, sin compromiso y sin salir de nuestra web.',
@@ -50,7 +51,7 @@ const I18N = {
     'nav.process': 'HOW I WORK',
     'nav.pricing': 'PRICING ↗',
     'nav.contact': 'CONTACT',
-    'nav.back': '← BACK TO SITE',
+    'nav.back': 'BACK TO SITE',
     'bk.kicker': '◊◊ FREE FIRST CONSULTATION',
     'bk.title': 'BOOK YOUR CALL WITH MUSA',
     'bk.lead': 'Pick the day and time that works best to talk directly about your business—no commitment and right inside our site.',
@@ -122,7 +123,12 @@ function showThankYou(detailsText = '') {
 }
 
 function currentCalTheme() {
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  // Both Pomelo (#F6B4AA) and Cielo (#CBE1F7) are luminous light-value canvases
+  return 'light';
+}
+
+function currentCalBrandColor() {
+  return document.documentElement.getAttribute('data-theme') === 'light' ? '#F15B21' : '#7C3AED';
 }
 
 function mountCalIframeFallback() {
@@ -135,6 +141,7 @@ function mountCalIframeFallback() {
 
 function mountCalEmbed() {
   const theme = currentCalTheme();
+  const brandColor = currentCalBrandColor();
   const host = $('#my-cal-inline');
   if (!host) return;
   host.innerHTML = '';
@@ -182,7 +189,7 @@ function mountCalEmbed() {
     window.Cal.ns[nsName]('ui', {
       theme,
       styles: {
-        branding: { brandColor: theme === 'light' ? '#F15B21' : '#8B5CF6' },
+        branding: { brandColor },
       },
       hideEventTypeDetails: false,
       layout: 'month_view',
@@ -243,21 +250,23 @@ document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
   initSmartHeader();
   initDialogsAndDrawer();
+  initScrollReveals();
 
   $('#lang-toggle')?.addEventListener('click', toggleLang);
   $('#lang-toggle-mobile')?.addEventListener('click', toggleLang);
   $('#manual-confirm-btn')?.addEventListener('click', () => showThankYou());
 
-  // Sync Cal.com theme smoothly whenever the floating toggle flips Day/Night
+  // Sync Cal.com accent color smoothly whenever the floating toggle flips Violet/Orange
   $('#theme-toggle')?.addEventListener('click', () => {
     if (bookingCompleted) return;
     setTimeout(() => {
       const theme = currentCalTheme();
+      const brandColor = currentCalBrandColor();
       const ns = window.Cal?.ns?.['primera-consulta-mynext'];
       if (ns) {
         ns('ui', {
           theme,
-          styles: { branding: { brandColor: theme === 'light' ? '#F15B21' : '#8B5CF6' } },
+          styles: { branding: { brandColor } },
         });
       }
       const fallback = $('#my-cal-inline iframe.cal-fallback-iframe');

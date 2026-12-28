@@ -23,12 +23,10 @@
   <header class="site-header header-revelador" id="site-header">
     <div class="header-inner">
       <a href="#inicio" class="brand-logo-link" aria-label="MyNext by Musa — Inicio">
-        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-dark" width="196" height="44" />
+        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-dark" width="196" height="44" />
         <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-light" width="196" height="44" />
-        <img src="/brand/logos/Avatar_Circular_Negro_Lavanda.svg" alt="MyNext by Musa" class="logo-mobile logo-for-dark" width="40" height="40" />
-        <span class="logo-mobile logo-mobile-frame logo-for-light" aria-hidden="true">
-          <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="MyNext by Musa" width="24" height="24" />
-        </span>
+        <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="logo-mobile logo-for-dark" width="34" height="34" />
+        <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="logo-mobile logo-for-light" width="34" height="34" />
       </a>
 
       <nav class="nav-desktop" aria-label="Navegación principal">
@@ -47,7 +45,7 @@
           <span data-lang-badge="en">EN</span>
         </button>
 
-        <button type="button" id="mobile-menu-open" class="mobile-burger" aria-label="Abrir menú" aria-controls="mobile-nav-dialog">
+        <button type="button" id="mobile-menu-open" class="mobile-burger" aria-label="Abrir menú" aria-controls="mobile-nav-dialog" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
 
@@ -66,8 +64,9 @@
   <!-- Mobile Drawer -->
   <dialog id="mobile-nav-dialog" class="mobile-drawer" aria-label="Menú de navegación">
     <div class="mobile-drawer__panel">
+      <img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mobile-drawer__watermark" aria-hidden="true" width="220" height="220" />
       <div class="mobile-drawer__top">
-        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="150" height="34" />
+        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="150" height="34" />
         <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="150" height="34" />
         <div class="mobile-drawer__top-actions">
           <button type="button" id="lang-toggle-mobile" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
@@ -75,7 +74,7 @@
             <span class="lang-sep">/</span>
             <span data-lang-badge="en">EN</span>
           </button>
-          <button type="button" id="mobile-menu-close" class="drawer-close" aria-label="Cerrar menú">✕</button>
+          <button type="button" id="mobile-menu-close" class="drawer-close" aria-label="Cerrar menú" autofocus>✕</button>
         </div>
       </div>
       <nav class="mobile-drawer__links">
@@ -94,25 +93,25 @@
         </div>
         <p>Palma de Mallorca · +34 673 109 486</p>
         <p>hola@mynextbymusa.com</p>
-      <p>consulta@mynextbymusa.com</p>
+        <p>consulta@mynextbymusa.com</p>
       </div>
     </div>
   </dialog>
 
   <main id="main-content">
-    <!-- 1. INICIO — Máscara tipográfica gigante MYNEXT BY MUSA con base luminosa -->
+    <!-- 1. INICIO — Máscara tipográfica gigante MYNEXT BY MUSA con base de contraste -->
     <section id="inicio" class="hero-cutout" aria-label="MyNext by Musa Showcase">
       <button type="button" id="hero-lightbox-trigger" class="hero-cutout__btn" aria-label="Ver showcase completo de proyectos MyNext">
         <svg class="hero-cutout__svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="mnx-letter-backing-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#3B2A7A" />
-              <stop offset="50%" stop-color="#6D4AFF" />
-              <stop offset="100%" stop-color="#9A7BFF" />
+              <stop offset="0%" stop-color="#1C0D2E" />
+              <stop offset="52%" stop-color="#4C1D95" />
+              <stop offset="100%" stop-color="#7C3AED" />
             </linearGradient>
             <linearGradient id="mnx-letter-backing-light" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#19323C" />
-              <stop offset="52%" stop-color="#8C5E58" />
+              <stop offset="0%" stop-color="#112636" />
+              <stop offset="52%" stop-color="#1E4460" />
               <stop offset="100%" stop-color="#F15B21" />
             </linearGradient>
             <mask id="mnx-word-mask">
@@ -137,8 +136,8 @@
               <image href="/assets/img/portfolio/porfolio3.webp" x="3600" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice" />
               <image href="/assets/img/portfolio/porfolio10.webp" x="4200" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice" />
             </g>
-            <rect class="hero-tint hero-tint--dark" x="0" y="0" width="1600" height="420" fill="#8B5CF6" fill-opacity="0.22" />
-            <rect class="hero-tint hero-tint--light" x="0" y="0" width="1600" height="420" fill="#F15B21" fill-opacity="0.14" />
+            <rect class="hero-tint hero-tint--dark" x="0" y="0" width="1600" height="420" fill="#7C3AED" fill-opacity="0.18" />
+            <rect class="hero-tint hero-tint--light" x="0" y="0" width="1600" height="420" fill="#F15B21" fill-opacity="0.12" />
           </g>
 
           <g class="hero-mask-track hero-outline-layer" aria-hidden="true">
@@ -151,15 +150,11 @@
       </button>
     </section>
 
-    <!-- 2. SOBRE MÍ (Historia personal de Musa + métricas reales) -->
+    <!-- 2. SOBRE MÍ (Historia personal de Musa + métricas reales, sin píldora superior) -->
     <section id="sobre-mi" class="manifesto-section" aria-label="Sobre mí — Musa">
       <div class="mc-container">
-        <div class="manifesto-grid">
+        <div class="manifesto-grid" data-reveal>
           <div class="manifesto-left">
-            <div class="brand-badge-pill">
-              <span class="eco-dot eco-dot--orange" aria-hidden="true"></span>
-              <span data-i18n="about.badge">SOBRE MÍ · PALMA DE MALLORCA</span>
-            </div>
             <h1 class="display-h2 manifesto-title" data-i18n="about.title">
               WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA
             </h1>
@@ -175,8 +170,7 @@
 
           <div class="manifesto-right">
             <div class="manifesto-watermark" aria-hidden="true">
-              <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="logo-for-dark" width="180" height="180" />
-              <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="" class="logo-for-light" width="180" height="180" />
+              <img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" width="340" height="340" />
             </div>
             <div class="manifesto-lead-box">
               <p class="eyebrow-lead" data-i18n="about.lead">
@@ -193,7 +187,7 @@
             </div>
             <div class="manifesto-seal">
               <div class="manifesto-seal__mark" aria-hidden="true">
-                <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="logo-for-dark" width="28" height="28" />
+                <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoClaro.svg" alt="" class="logo-for-dark" width="28" height="28" />
                 <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="" class="logo-for-light" width="28" height="28" />
               </div>
               <div class="manifesto-seal__meta">
@@ -232,17 +226,18 @@
     <!-- MARQUEE #1 (Clickable: actúa como logo y vuelve al inicio) -->
     <a href="#inicio" class="mc-marquee" data-back-top aria-label="Volver al inicio — MyNext by Musa">
       <div class="mc-marquee__track">
-        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
       </div>
     </a>
 
     <!-- 3. MIS PROYECTOS (Cada tarjeta abre proyecto.html?slug=... en nueva ventana) -->
     <section id="proyectos" class="portfolio-section">
+      <img src="/brand/logos/Solo_Wordmark_Mono_Negro.svg" alt="" class="section-watermark section-watermark--portfolio" aria-hidden="true" width="760" height="190" />
       <div class="mc-container">
-        <div class="portfolio-head">
+        <div class="portfolio-head" data-reveal>
           <p class="eyebrow-lead is-mono-kicker" data-i18n="projects.eyebrow">◊◊ MIS PROYECTOS · CASOS REALES</p>
           <h2 class="display-h2" data-i18n="projects.title">QUÉ HAY DETRÁS DE CADA TRABAJO</h2>
           <div class="portfolio-head__row">
@@ -265,16 +260,17 @@
     <!-- MARQUEE #2 (Clickable: vuelve al inicio) -->
     <a href="#inicio" class="mc-marquee" data-back-top aria-label="Volver al inicio — MyNext by Musa">
       <div class="mc-marquee__track">
-        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
       </div>
     </a>
 
     <!-- 4. CÓMO SUELO TRABAJAR (4 Tarjetas Sticky 100svh) -->
     <section id="proceso" class="process-stack" aria-label="Cómo suelo trabajar">
       <article class="process-panel process-panel--1">
+        <img src="/brand/logos/Isotipo_P03C_Mono_Blanco.svg" alt="" class="section-watermark section-watermark--process" aria-hidden="true" width="340" height="340" />
         <div class="mc-container process-panel__inner">
           <div class="process-panel__head">
             <span class="process-panel__num">01</span>
@@ -296,6 +292,7 @@
       </article>
 
       <article class="process-panel process-panel--2">
+        <img src="/brand/logos/Isotipo_P03C_Mono_Blanco.svg" alt="" class="section-watermark section-watermark--process" aria-hidden="true" width="340" height="340" />
         <div class="mc-container process-panel__inner">
           <div class="process-panel__head">
             <span class="process-panel__num">02</span>
@@ -317,6 +314,7 @@
       </article>
 
       <article class="process-panel process-panel--3">
+        <img src="/brand/logos/Isotipo_P03C_Mono_Blanco.svg" alt="" class="section-watermark section-watermark--process" aria-hidden="true" width="340" height="340" />
         <div class="mc-container process-panel__inner">
           <div class="process-panel__head">
             <span class="process-panel__num">03</span>
@@ -338,6 +336,7 @@
       </article>
 
       <article class="process-panel process-panel--4">
+        <img src="/brand/logos/Isotipo_P03C_Mono_Blanco.svg" alt="" class="section-watermark section-watermark--process" aria-hidden="true" width="340" height="340" />
         <div class="mc-container process-panel__inner">
           <div class="process-panel__head">
             <span class="process-panel__num">04</span>
@@ -362,16 +361,17 @@
     <!-- MARQUEE #3 (Clickable: vuelve al inicio) -->
     <a href="#inicio" class="mc-marquee" data-back-top aria-label="Volver al inicio — MyNext by Musa">
       <div class="mc-marquee__track">
-        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
       </div>
     </a>
 
     <!-- CALLOUT PLANES Y PRECIOS (Cero precios en portada: abre planes.html en ventana nueva) -->
     <section class="advisory-section" aria-label="Ver planes y precios">
-      <div class="mc-container">
+      <img src="/brand/logos/Logo_Vertical_Mono_Negro.svg" alt="" class="section-watermark section-watermark--advisory" aria-hidden="true" width="240" height="240" />
+      <div class="mc-container" data-reveal>
         <p class="eyebrow-lead is-mono-kicker" data-i18n="pricingCta.kicker">◊◊ TARIFAS EN PÁGINA APARTE</p>
         <h2 class="display-h2 advisory-title" data-i18n="pricingCta.title">
           ¿QUIERES VER LOS PLANES Y PRECIOS AL DETALLE?
@@ -394,7 +394,7 @@
 
     <!-- RESEÑAS VERIFICADAS (Compacto sobre fondo invertido) -->
     <section id="resenas" class="reviews-section">
-      <div class="mc-container reviews-head">
+      <div class="mc-container reviews-head" data-reveal>
         <p class="eyebrow-lead is-mono-kicker" data-i18n="reviews.eyebrow">◇◇ 5.0 ESTRELLAS EN GOOGLE MAPS</p>
         <h2 class="display-h2 reviews-title" data-i18n="reviews.title">
           LO QUE DICEN LOS NEGOCIOS QUE YA CONFÍAN EN MYNEXT
@@ -417,8 +417,8 @@
 
   <!-- 5. CÓMO SE ME CONTACTA (Footer Bento + Wordmark oficial + formulario) -->
   <footer id="contacto" class="site-footer">
-    <div class="mc-container footer-wordmark-wrap">
-      <img src="/brand/logos/Solo_Wordmark_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="footer-brand-svg logo-for-dark" width="760" height="190" />
+    <div class="mc-container footer-wordmark-wrap" data-reveal>
+      <img src="/brand/logos/Solo_Wordmark_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="footer-brand-svg logo-for-dark" width="760" height="190" />
       <img src="/brand/logos/Solo_Wordmark_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="footer-brand-svg logo-for-light" width="760" height="190" />
     </div>
 
@@ -431,8 +431,8 @@
             <a href="mailto:hola@mynextbymusa.com" class="social-pill" aria-label="Email">@</a>
           </div>
           <div class="footer-iso-seal" title="MyNext by Musa · MNX-V2.0">
-            <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="Isotipo MyNext" class="logo-for-dark" width="28" height="28" />
-            <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="Isotipo MyNext" class="logo-for-light" width="28" height="28" />
+            <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoClaro.svg" alt="Isotipo MyNext" class="logo-for-dark" width="34" height="34" />
+            <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="Isotipo MyNext" class="logo-for-light" width="34" height="34" />
           </div>
         </div>
 
@@ -536,7 +536,7 @@
   </footer>
 
   <!-- INTERRUPTOR FLOTANTE DUAL-THEME (.tdnn) -->
-  <button type="button" id="theme-toggle" class="tdnn" aria-label="Cambiar entre modo Noche Violeta y modo Día Pomada" aria-pressed="false">
+  <button type="button" id="theme-toggle" class="tdnn" aria-label="Cambiar entre modo Noche Violeta (Pomelo) y modo Día Naranja (Cielo)" aria-pressed="false">
     <span class="tdnn__orb" aria-hidden="true">
       <span class="tdnn__star tdnn__star--1"></span>
       <span class="tdnn__star tdnn__star--2"></span>

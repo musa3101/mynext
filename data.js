@@ -882,16 +882,20 @@ export function initSmartHeader() {
   const header = $('#site-header');
   if (!header) return;
   let lastY = window.scrollY;
+  const DEADZONE = 8;
   window.addEventListener(
     'scroll',
     () => {
-      const y = window.scrollY;
+      const y = Math.max(0, window.scrollY);
       header.classList.toggle('is-sticky', y > 36);
-      if (y > 160 && y > lastY) {
-        header.classList.add('is-hidden');
-      } else {
+      const delta = y - lastY;
+      if (y <= 140) {
         header.classList.remove('is-hidden');
+        lastY = y;
+        return;
       }
+      if (Math.abs(delta) < DEADZONE) return;
+      header.classList.toggle('is-hidden', delta > 0);
       lastY = y;
     },
     { passive: true },
@@ -907,22 +911,179 @@ export function initBackToTopMarquees() {
   });
 }
 
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+}
+
+export async function closeDialogAnimated(dialog, onClosed) {
+  if (!dialog || !dialog.open || dialog.hasAttribute('data-closing')) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute('data-closing', '');
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 420)),
+      ]);
+    }
+    if (!dialog.hasAttribute('data-closing')) return;
+    dialog.removeAttribute('data-closing');
+  }
+  dialog.style.transform = '';
+  dialog.classList.remove('is-dragging');
+  dialog.close();
+  onClosed?.();
+}
+
 export function initDialogsAndDrawer() {
+  const mobileDrawer = $('#mobile-nav-dialog');
+  const openBtn = $('#mobile-menu-open');
+  const setExpanded = (val) => openBtn?.setAttribute('aria-expanded', String(val));
+
   $$('dialog').forEach((d) => {
+    const isDrawer = d === mobileDrawer;
     d.addEventListener('click', (e) => {
-      if (e.target === d) d.close();
+      if (e.target === d) closeDialogAnimated(d, () => isDrawer && setExpanded(false));
+    });
+    d.addEventListener('cancel', (e) => {
+      if (e.cancelable) {
+        e.preventDefault();
+        closeDialogAnimated(d, () => isDrawer && setExpanded(false));
+      }
+    });
+    d.addEventListener('close', () => {
+      d.removeAttribute('data-closing');
+      d.style.transform = '';
+      d.classList.remove('is-dragging');
+      if (isDrawer) setExpanded(false);
     });
     d.querySelectorAll('[data-close-dialog]').forEach((btn) => {
-      btn.addEventListener('click', () => d.close());
+      btn.addEventListener('click', () => closeDialogAnimated(d, () => isDrawer && setExpanded(false)));
     });
   });
 
-  const mobileDrawer = $('#mobile-nav-dialog');
-  $('#mobile-menu-open')?.addEventListener('click', () => mobileDrawer?.showModal());
-  $('#mobile-menu-close')?.addEventListener('click', () => mobileDrawer?.close());
-  $$('[data-mobile-link]').forEach((a) => {
-    a.addEventListener('click', () => mobileDrawer?.close());
-  });
+  if (mobileDrawer) {
+    openBtn?.addEventListener('click', () => {
+      mobileDrawer.removeAttribute('data-closing');
+      mobileDrawer.showModal();
+      setExpanded(true);
+    });
+    $('#mobile-menu-close')?.addEventListener('click', () => {
+      closeDialogAnimated(mobileDrawer, () => setExpanded(false));
+    });
+    $$('[data-mobile-link]').forEach((a) => {
+      a.addEventListener('click', () => {
+        closeDialogAnimated(mobileDrawer, () => setExpanded(false));
+      });
+    });
+
+    // Touch swipe-right-to-dismiss with momentum velocity tracking
+    const panel = mobileDrawer.querySelector('.mobile-drawer__panel');
+    if (panel) {
+      let startX = 0;
+      let startY = 0;
+      let startTime = 0;
+      let deltaX = 0;
+      let tracking = false;
+      let horizontalLock = false;
+
+      panel.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length !== 1 || !mobileDrawer.open) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          startTime = Date.now();
+          deltaX = 0;
+          tracking = true;
+          horizontalLock = false;
+        },
+        { passive: true },
+      );
+
+      panel.addEventListener(
+        'touchmove',
+        (e) => {
+          if (!tracking || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (!horizontalLock) {
+            if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+              tracking = false;
+              return;
+            }
+            if (dx > 8) {
+              horizontalLock = true;
+              mobileDrawer.classList.add('is-dragging');
+            }
+          }
+          if (horizontalLock && dx > 0) {
+            deltaX = dx;
+            mobileDrawer.style.transform = `translateX(${dx.toFixed(1)}px)`;
+          }
+        },
+        { passive: true },
+      );
+
+      const finishSwipe = () => {
+        if (!tracking) return;
+        tracking = false;
+        mobileDrawer.classList.remove('is-dragging');
+        if (!horizontalLock) return;
+        const elapsed = Math.max(1, Date.now() - startTime);
+        const velocity = deltaX / elapsed;
+        if (deltaX >= 72 || velocity > 0.11) {
+          closeDialogAnimated(mobileDrawer, () => setExpanded(false));
+        } else {
+          mobileDrawer.style.transform = '';
+        }
+      };
+
+      panel.addEventListener('touchend', finishSwipe, { passive: true });
+      panel.addEventListener('touchcancel', finishSwipe, { passive: true });
+    }
+  }
+}
+
+export function initScrollReveals() {
+  const targets = $$('[data-reveal]');
+  if (!targets.length) return;
+  const nativeSupported =
+    window.CSS?.supports?.('(animation-timeline: view()) and (animation-range: entry)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (nativeSupported || reduced || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-revealed'));
+    return;
+  }
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+  );
+  targets.forEach((el) => io.observe(el));
 }
 
 export function syncLangBadges(lang) {
