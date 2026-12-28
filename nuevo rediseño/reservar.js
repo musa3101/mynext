@@ -187,15 +187,20 @@ function mountCalEmbed() {
       hideEventTypeDetails: false,
       layout: 'month_view',
     });
+    const handleBookingSuccess = (e) => {
+      const data = e?.detail?.data;
+      const title = data?.title || '';
+      const date = data?.date || data?.startTime || '';
+      const formatted = [title, date].filter(Boolean).join(' · ');
+      showThankYou(formatted);
+    };
     window.Cal.ns[nsName]('on', {
       action: 'bookingSuccessful',
-      callback: (e) => {
-        const data = e?.detail?.data;
-        const title = data?.title || '';
-        const date = data?.date || data?.startTime || '';
-        const formatted = [title, date].filter(Boolean).join(' · ');
-        showThankYou(formatted);
-      },
+      callback: handleBookingSuccess,
+    });
+    window.Cal.ns[nsName]('on', {
+      action: 'bookingSuccessfulV2',
+      callback: handleBookingSuccess,
     });
   } catch {
     mountCalIframeFallback();
@@ -217,7 +222,9 @@ window.addEventListener('message', (event) => {
   const type = payload?.type || payload?.action || '';
   if (
     type === 'bookingSuccessful' ||
+    type === 'bookingSuccessfulV2' ||
     type === 'CAL:bookingSuccessful' ||
+    type === 'CAL:bookingSuccessfulV2' ||
     type === 'bookingConfirmed'
   ) {
     const title = payload?.data?.title || '';
