@@ -1746,12 +1746,7 @@ html[data-theme="light"] .tdnn__star {
 
 /* RESPONSIVE BREAKPOINTS */
 @media (min-width: 768px) {
-  .logo-desktop { display: block; }
-  .logo-mobile { display: none; }
-  html[data-theme="light"] .logo-desktop.logo-for-dark { display: none; }
-  html[data-theme="light"] .logo-desktop.logo-for-light { display: block; }
-  html[data-theme="dark"] .logo-desktop.logo-for-light { display: none; }
-  html[data-theme="dark"] .logo-desktop.logo-for-dark { display: block; }
+  .logo-mobile { display: none !important; }
 
   .services-subgrid {
     grid-template-columns: repeat(2, 1fr);
@@ -1839,6 +1834,8 @@ html[data-theme="light"] .tdnn__star {
 }
 
 @media (max-width: 767px) {
+  .logo-desktop { display: none !important; }
+
   .process-panel {
     position: relative;
     min-height: auto;
