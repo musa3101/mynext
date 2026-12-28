@@ -756,6 +756,33 @@ function initForm() {
   });
 }
 
+function initScrollSpy() {
+  const navLinks = $$('.nav-desktop .nav-link');
+  if (!navLinks.length || !('IntersectionObserver' in window)) return;
+
+  const sections = navLinks
+    .map((link) => {
+      const id = link.getAttribute('href')?.replace('#', '');
+      return id ? document.getElementById(id) : null;
+    })
+    .filter(Boolean);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const activeId = `#${entry.target.id}`;
+        navLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('href') === activeId);
+        });
+      });
+    },
+    { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
+  );
+
+  sections.forEach((sec) => observer.observe(sec));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const handleLangToggle = () => {
     state.lang = state.lang === 'es' ? 'en' : 'es';
@@ -766,6 +793,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initThemeToggle();
   initSmartHeader();
+  initScrollSpy();
   initDialogs();
   initFiltersAndPlans();
   initForm();

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MyNext by Musa — Avatar_Circular_Negro_Lavanda">
+  <title>MyNext by Musa — Avatar_Circular_Negro_Lavanda</title>
+  <circle cx="256" cy="256" r="250" fill="#0A0A0A"/>
+  
+  <g transform="translate(82, 82) scale(1.36)">
+    <path fill="#FFFFFF" d="M 30 208 V 93 A 45 45 0 0 1 120 93 V 154 L 98 176 V 93 A 23 23 0 0 0 52 93 V 208 Z M 170 134 L 192 112 V 208 H 170 Z"/>
+    <path fill="#8B5CF6" d="M 136 154 V 93 A 45 45 0 0 1 226 93 V 208 H 204 V 93 A 23 23 0 0 0 158 93 V 176 Z M 64 112 L 86 134 V 208 H 64 Z"/>
+  </g>
+</svg>

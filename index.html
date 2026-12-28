@@ -20,16 +20,18 @@
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skip">Saltar al contenido principal</a>
 
-  <!-- 1. HEADER (.header-revelador, 95px, ocultar al bajar / revelar con blur al subir) -->
+  <!-- 1. HEADER (.header-revelador, 92px, ocultar al bajar / revelar con blur al subir) -->
   <header class="site-header header-revelador" id="site-header">
     <div class="header-inner">
       <a href="#inicio" class="brand-logo-link" aria-label="MyNext by Musa — Inicio">
-        <!-- Desktop Horizontal Official Logos (Dark & Light) -->
-        <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoOscuro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-dark" width="196" height="44" />
-        <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-light" width="196" height="44" />
-        <!-- Mobile Compact Official Isotipo P03-C (Dark & Light) -->
-        <img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="MyNext by Musa" class="logo-mobile logo-for-dark" width="38" height="38" />
-        <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="logo-mobile logo-for-light" width="38" height="38" />
+        <!-- Desktop Horizontal Official Lavender Logos (Dark & Light) -->
+        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-dark" width="206" height="46" />
+        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-light" width="206" height="46" />
+        <!-- Mobile Compact Official Logos: Circular Avatar (Night) & Framed Isotipo P03-C (Day) -->
+        <img src="/brand/logos/Avatar_Circular_Negro_Lavanda.svg" alt="MyNext by Musa" class="logo-mobile logo-for-dark logo-mobile-avatar" width="40" height="40" />
+        <span class="logo-mobile logo-for-light logo-mobile-frame">
+          <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoClaro.svg" alt="MyNext by Musa" width="24" height="24" />
+        </span>
       </a>
 
       <nav class="nav-desktop" aria-label="Navegación principal">
@@ -69,8 +71,8 @@
   <dialog id="mobile-nav-dialog" class="mobile-drawer" aria-label="Menú de navegación">
     <div class="mobile-drawer__panel">
       <div class="mobile-drawer__top">
-        <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="150" height="34" />
-        <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="150" height="34" />
+        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="160" height="36" />
+        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="160" height="36" />
         <div class="mobile-drawer__top-actions">
           <button type="button" id="lang-toggle-mobile" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
             <span data-lang-badge="es" class="is-current">ES</span>
@@ -157,6 +159,10 @@
         </div>
 
         <div class="manifesto-right">
+          <div class="manifesto-watermark" aria-hidden="true">
+            <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="logo-for-dark" width="180" height="180" />
+            <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoClaro.svg" alt="" class="logo-for-light" width="180" height="180" />
+          </div>
           <div class="manifesto-lead-box">
             <p class="eyebrow-lead" data-i18n="manifesto.lead">
               Diseñamos webs como nos gustaría que nos las hicieran a nosotros: rápidas, limpias, memorables y sin dejar nada al azar.
@@ -169,6 +175,16 @@
             <p class="body-copy" data-i18n="manifesto.p2">
               Sin plantillas lentas, sin intermediarios y sin sobrecostes de agencia. El 100% del código, el dominio y los activos son tuyos desde el primer día.
             </p>
+          </div>
+          <div class="manifesto-seal">
+            <div class="manifesto-seal__mark" aria-hidden="true">
+              <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="logo-for-dark" width="28" height="28" />
+              <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoClaro.svg" alt="" class="logo-for-light" width="28" height="28" />
+            </div>
+            <div class="manifesto-seal__meta">
+              <span class="manifesto-seal__code">MNX-V2.0 · ESTUDIO INDEPENDIENTE</span>
+              <span class="manifesto-seal__loc">PALMA DE MALLORCA · 39.5696° N, 2.6502° E</span>
+            </div>
           </div>
         </div>
       </div>
@@ -236,13 +252,13 @@
             </button>
           </article>
 
-          <!-- Card 2: Flagship Naranja Impacto (#F15B21) — Recomendado -->
+          <!-- Card 2: Vibrant Violet Flagship (#8B5CF6) — Recomendado -->
           <article class="solution-card solution-card--flagship">
             <div class="solution-card__top">
               <div class="solution-card__art" aria-hidden="true">
                 <svg viewBox="0 0 260 140" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="24" y="18" width="144" height="104" rx="12" />
-                  <rect x="148" y="42" width="88" height="80" rx="12" fill="#F15B21" />
+                  <rect x="148" y="42" width="88" height="80" rx="12" fill="var(--card-bg)" />
                   <line x1="42" y1="48" x2="128" y2="48" />
                   <line x1="42" y1="68" x2="112" y2="68" />
                   <rect x="42" y="84" width="66" height="20" rx="10" />
@@ -268,7 +284,7 @@
             </button>
           </article>
 
-          <!-- Card 3: Nextool Cobalto Agencia (#2563EB) -->
+          <!-- Card 3: Nextool Deep Cobalt (#0E1730 / #60A5FA) -->
           <article class="solution-card solution-card--cobalt">
             <div class="solution-card__top">
               <div class="solution-card__art" aria-hidden="true">
@@ -300,20 +316,20 @@
             </button>
           </article>
 
-          <!-- Card 4: Lavanda Digital (#8B5CF6) -->
-          <article class="solution-card solution-card--lavender">
+          <!-- Card 4: Deep Ember — MyNext Spark (#1E120E / #FB923C & #F15B21) -->
+          <article class="solution-card solution-card--spark">
             <div class="solution-card__top">
               <div class="solution-card__art" aria-hidden="true">
                 <svg viewBox="0 0 260 140" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M36 112L86 78l44 18 52-52 42-16" stroke-linecap="round" stroke-linejoin="round" />
-                  <circle cx="86" cy="78" r="6" fill="#181229" />
-                  <circle cx="130" cy="96" r="6" fill="#181229" />
-                  <circle cx="182" cy="44" r="6" fill="#181229" />
+                  <circle cx="86" cy="78" r="6" fill="var(--card-bg)" />
+                  <circle cx="130" cy="96" r="6" fill="var(--card-bg)" />
+                  <circle cx="182" cy="44" r="6" fill="var(--card-bg)" />
                   <circle cx="224" cy="28" r="7" fill="currentColor" />
                   <line x1="36" y1="118" x2="226" y2="118" stroke-opacity="0.4" />
                 </svg>
               </div>
-              <span class="solution-card__tier">04 · APPS &amp; SEO</span>
+              <span class="solution-card__tier">04 · MYNEXT SPARK</span>
               <h3 class="solution-card__title" data-i18n="card4.title">SEO Local &amp; Evolución Continua</h3>
               <p class="solution-card__price" data-i18n="card4.price">Continuo</p>
               <p class="solution-card__desc" data-i18n="card4.desc">
@@ -509,11 +525,11 @@
     </section>
   </main>
 
-  <!-- 12. FOOTER BENTO CON WORDMARK OFICIAL MYNEXT BY MUSA Y BORDES 4px -->
+  <!-- 12. FOOTER BENTO CON WORDMARK MONUMENTAL MYNEXT BY MUSA -->
   <footer id="contacto" class="site-footer">
     <div class="mc-container footer-wordmark-wrap">
-      <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoOscuro.svg" alt="MyNext by Musa" class="footer-brand-svg logo-for-dark" />
-      <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="footer-brand-svg logo-for-light" />
+      <img src="/brand/logos/Solo_Wordmark_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="footer-brand-svg logo-for-dark" />
+      <img src="/brand/logos/Solo_Wordmark_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="footer-brand-svg logo-for-light" />
     </div>
 
     <div class="mc-container footer-bento">
@@ -524,10 +540,16 @@
             <a href="https://maps.app.goo.gl/VE5ZqxShZFKaAs8M6" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Google Maps">GM</a>
             <a href="mailto:mynextbymusa@gmail.com" class="social-pill" aria-label="Email">@</a>
           </div>
-          <div class="eco-dots" title="Ecosistema MyNext · Nextool · Apps">
-            <span class="eco-dot eco-dot--orange"></span>
-            <span class="eco-dot eco-dot--cobalt"></span>
-            <span class="eco-dot eco-dot--lavender"></span>
+          <div class="footer-seal-group">
+            <div class="eco-dots" title="Ecosistema MyNext · Nextool · Apps">
+              <span class="eco-dot eco-dot--lavender"></span>
+              <span class="eco-dot eco-dot--cobalt"></span>
+              <span class="eco-dot eco-dot--orange"></span>
+            </div>
+            <div class="footer-isotipo-seal" aria-hidden="true">
+              <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="logo-for-dark" width="26" height="26" />
+              <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoClaro.svg" alt="" class="logo-for-light" width="26" height="26" />
+            </div>
           </div>
         </div>
 
