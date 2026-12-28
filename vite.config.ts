@@ -9,6 +9,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolveHtml('./index.html'),
+        proyecto: resolveHtml('./proyecto.html'),
+        planes: resolveHtml('./planes.html'),
       },
     },
   },

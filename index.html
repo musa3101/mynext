@@ -2,12 +2,11 @@
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MyNext by Musa — Diseño y Desarrollo Web en Palma de Mallorca</title>
-  <meta name="description" content="Webs memorables y sistemas digitales a medida para negocios locales. Estudio digital independiente fundado por Musa en Palma de Mallorca." />
+  <meta name="description" content="Estudio digital independiente fundado por Musa en Palma de Mallorca. Webs memorables, cartas digitales QR con alérgenos, reservas sin comisiones y trato directo." />
 
-  <!-- Official MNX-V2.0 Favicons & Open Graph -->
   <link rel="icon" type="image/svg+xml" href="/brand/favicon/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="/brand/favicon/favicon.ico" />
   <link rel="apple-touch-icon" href="/brand/favicon/apple-touch-icon.png" />
@@ -20,27 +19,25 @@
 <body>
   <a href="#main-content" class="skip-link" data-i18n="skip">Saltar al contenido principal</a>
 
-  <!-- 1. HEADER (.header-revelador, 92px, ocultar al bajar / revelar con blur al subir) -->
+  <!-- HEADER (.header-revelador) -->
   <header class="site-header header-revelador" id="site-header">
     <div class="header-inner">
       <a href="#inicio" class="brand-logo-link" aria-label="MyNext by Musa — Inicio">
-        <!-- Desktop Horizontal Official Logos: Lavender (Night) / Impact Orange (Day) -->
-        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-dark" width="206" height="46" />
-        <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-light" width="206" height="46" />
-        <!-- Mobile Compact Official Logos: Circular Avatar Lavender (Night) / Framed Isotipo Orange (Day) -->
-        <img src="/brand/logos/Avatar_Circular_Negro_Lavanda.svg" alt="MyNext by Musa" class="logo-mobile logo-for-dark logo-mobile-avatar" width="40" height="40" />
-        <span class="logo-mobile logo-for-light logo-mobile-frame">
+        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-dark" width="196" height="44" />
+        <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-light" width="196" height="44" />
+        <img src="/brand/logos/Avatar_Circular_Negro_Lavanda.svg" alt="MyNext by Musa" class="logo-mobile logo-for-dark" width="40" height="40" />
+        <span class="logo-mobile logo-mobile-frame logo-for-light" aria-hidden="true">
           <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="MyNext by Musa" width="24" height="24" />
         </span>
       </a>
 
       <nav class="nav-desktop" aria-label="Navegación principal">
         <a href="#inicio" class="nav-link is-active" data-i18n="nav.home">INICIO</a>
-        <a href="#servicios" class="nav-link" data-i18n="nav.services">SERVICIOS</a>
-        <a href="#portfolio" class="nav-link" data-i18n="nav.projects">PROYECTOS</a>
-        <a href="#proceso" class="nav-link" data-i18n="nav.process">PROCESO</a>
-        <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
-        <a href="#resenas" class="nav-link" data-i18n="nav.reviews">RESEÑAS</a>
+        <a href="#sobre-mi" class="nav-link" data-i18n="nav.about">SOBRE MÍ</a>
+        <a href="#proyectos" class="nav-link" data-i18n="nav.projects">MIS PROYECTOS</a>
+        <a href="#proceso" class="nav-link" data-i18n="nav.process">CÓMO TRABAJO</a>
+        <a href="./planes.html" target="_blank" rel="noopener noreferrer" class="nav-link" data-i18n="nav.pricing">PRECIOS ↗</a>
+        <a href="#contacto" class="nav-link" data-i18n="nav.contact">CONTACTO</a>
       </nav>
 
       <div class="header-actions">
@@ -51,13 +48,11 @@
         </button>
 
         <button type="button" id="mobile-menu-open" class="mobile-burger" aria-label="Abrir menú" aria-controls="mobile-nav-dialog">
-          <span></span>
-          <span></span>
-          <span></span>
+          <span></span><span></span><span></span>
         </button>
 
         <a href="#contacto" class="mc-pill mc-pill--header">
-          <span class="mc-pill__label" data-i18n="nav.cta">SOLICITAR PRESUPUESTO</span>
+          <span class="mc-pill__label" data-i18n="nav.cta">CONTACTAR</span>
           <span class="mc-pill__arrow" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M13 5l7 7-7 7" />
@@ -68,12 +63,12 @@
     </div>
   </header>
 
-  <!-- Drawer móvil nativo (<dialog>) -->
+  <!-- Mobile Drawer -->
   <dialog id="mobile-nav-dialog" class="mobile-drawer" aria-label="Menú de navegación">
     <div class="mobile-drawer__panel">
       <div class="mobile-drawer__top">
-        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="160" height="36" />
-        <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="160" height="36" />
+        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="150" height="34" />
+        <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="150" height="34" />
         <div class="mobile-drawer__top-actions">
           <button type="button" id="lang-toggle-mobile" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
             <span data-lang-badge="es" class="is-current">ES</span>
@@ -85,18 +80,17 @@
       </div>
       <nav class="mobile-drawer__links">
         <a href="#inicio" data-mobile-link data-i18n="nav.home">INICIO</a>
-        <a href="#servicios" data-mobile-link data-i18n="nav.services">SERVICIOS</a>
-        <a href="#portfolio" data-mobile-link data-i18n="nav.projects">PROYECTOS</a>
-        <a href="#proceso" data-mobile-link data-i18n="nav.process">PROCESO</a>
-        <a href="#faq" data-mobile-link data-i18n="nav.faq">FAQ</a>
-        <a href="#resenas" data-mobile-link data-i18n="nav.reviews">RESEÑAS</a>
-        <a href="#contacto" data-mobile-link class="is-accent" data-i18n="nav.cta">SOLICITAR PRESUPUESTO</a>
+        <a href="#sobre-mi" data-mobile-link data-i18n="nav.about">SOBRE MÍ</a>
+        <a href="#proyectos" data-mobile-link data-i18n="nav.projects">MIS PROYECTOS</a>
+        <a href="#proceso" data-mobile-link data-i18n="nav.process">CÓMO TRABAJO</a>
+        <a href="./planes.html" target="_blank" rel="noopener noreferrer" data-mobile-link data-i18n="nav.pricing">PRECIOS ↗</a>
+        <a href="#contacto" data-mobile-link class="is-accent" data-i18n="nav.contact">CONTACTO</a>
       </nav>
       <div class="mobile-drawer__footer">
         <div class="eco-dots" aria-hidden="true">
+          <span class="eco-dot eco-dot--lavender"></span>
           <span class="eco-dot eco-dot--orange"></span>
           <span class="eco-dot eco-dot--cobalt"></span>
-          <span class="eco-dot eco-dot--lavender"></span>
         </div>
         <p>Palma de Mallorca · +34 673 109 486</p>
         <p>mynextbymusa@gmail.com</p>
@@ -105,7 +99,7 @@
   </dialog>
 
   <main id="main-content">
-    <!-- 2. HERO CUTOUT BANNER (Máscara tipográfica gigante MYNEXT BY MUSA con alto contraste en Día y Noche) -->
+    <!-- 1. INICIO — Máscara tipográfica gigante MYNEXT BY MUSA con base luminosa -->
     <section id="inicio" class="hero-cutout" aria-label="MyNext by Musa Showcase">
       <button type="button" id="hero-lightbox-trigger" class="hero-cutout__btn" aria-label="Ver showcase completo de proyectos MyNext">
         <svg class="hero-cutout__svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -129,7 +123,6 @@
             </mask>
           </defs>
 
-          <!-- Base luminosa dentro de las letras para que nunca se pierdan sobre fondo oscuro -->
           <g mask="url(#mnx-word-mask)">
             <rect class="hero-backing hero-backing--dark" x="0" y="0" width="1600" height="420" fill="url(#mnx-letter-backing-dark)" />
             <rect class="hero-backing hero-backing--light" x="0" y="0" width="1600" height="420" fill="url(#mnx-letter-backing-light)" />
@@ -143,12 +136,10 @@
               <image href="/assets/img/portfolio/porfolio3.webp" x="3600" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice" />
               <image href="/assets/img/portfolio/porfolio10.webp" x="4200" y="0" width="600" height="420" preserveAspectRatio="xMidYMid slice" />
             </g>
-            <!-- Velo sutil tintado para armonizar con el color de marca -->
             <rect class="hero-tint hero-tint--dark" x="0" y="0" width="1600" height="420" fill="#8B5CF6" fill-opacity="0.22" />
             <rect class="hero-tint hero-tint--light" x="0" y="0" width="1600" height="420" fill="#F15B21" fill-opacity="0.14" />
           </g>
 
-          <!-- Contorno fino para legibilidad cristalina en cada letra -->
           <g class="hero-mask-track hero-outline-layer" aria-hidden="true">
             <text x="0" y="348" fill="none" stroke-width="2.5" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="360" letter-spacing="-12">MYNEXT BY MUSA · MYNEXT BY MUSA · </text>
             <text x="6350" y="348" fill="none" stroke-width="2.5" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="360" letter-spacing="-12">MYNEXT BY MUSA · MYNEXT BY MUSA · </text>
@@ -159,20 +150,20 @@
       </button>
     </section>
 
-    <!-- 3. MANIFIESTO SPLIT (55% / 45% + PROOF & GUARANTEES STRIP) -->
-    <section class="manifesto-section" aria-label="MyNext by Musa — Presentación">
+    <!-- 2. SOBRE MÍ (Historia personal de Musa + métricas reales) -->
+    <section id="sobre-mi" class="manifesto-section" aria-label="Sobre mí — Musa">
       <div class="mc-container">
         <div class="manifesto-grid">
           <div class="manifesto-left">
             <div class="brand-badge-pill">
               <span class="eco-dot eco-dot--orange" aria-hidden="true"></span>
-              <span data-i18n="manifesto.badge">DISEÑO &amp; DESARROLLO WEB · PALMA DE MALLORCA</span>
+              <span data-i18n="about.badge">SOBRE MÍ · PALMA DE MALLORCA</span>
             </div>
-            <h1 class="display-h2 manifesto-title" data-i18n="manifesto.title">
+            <h1 class="display-h2 manifesto-title" data-i18n="about.title">
               WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA
             </h1>
-            <a href="#proceso" class="mc-pill">
-              <span class="mc-pill__label" data-i18n="manifesto.cta">PROCESO CREATIVO</span>
+            <a href="#proyectos" class="mc-pill">
+              <span class="mc-pill__label" data-i18n="about.cta">VER MIS PROYECTOS</span>
               <span class="mc-pill__arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 12h14M13 5l7 7-7 7" />
@@ -187,16 +178,16 @@
               <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="" class="logo-for-light" width="180" height="180" />
             </div>
             <div class="manifesto-lead-box">
-              <p class="eyebrow-lead" data-i18n="manifesto.lead">
-                Diseñamos webs como nos gustaría que nos las hicieran a nosotros: rápidas, limpias, memorables y sin dejar nada al azar.
+              <p class="eyebrow-lead" data-i18n="about.lead">
+                Soy Musa. Diseño y programo cada proyecto desde cero para que tu negocio destaque de verdad en internet y en la calle.
               </p>
             </div>
             <div class="manifesto-body-box">
-              <p class="body-copy" data-i18n="manifesto.p1">
-                Soy <strong>Musa</strong>, creador de <strong>MyNext by Musa</strong> en Palma de Mallorca. Ayudo a negocios locales y empresas a construir una presencia digital sólida, trabajando directamente contigo desde la primera idea hasta el lanzamiento.
+              <p class="body-copy" data-i18n="about.p1">
+                No soy una agencia llena de intermediarios ni trabajo con plantillas lentas. Hablas directamente conmigo desde la primera idea hasta el día en que tu web, tu carta QR o tus reservas empiezan a traer clientes reales.
               </p>
-              <p class="body-copy" data-i18n="manifesto.p2">
-                Sin plantillas lentas, sin intermediarios y sin sobrecostes de agencia. El 100% del código, el dominio y los activos son tuyos desde el primer día.
+              <p class="body-copy" data-i18n="about.p2">
+                Me encargo del entorno digital completo: web, cartas interactivas con alérgenos e idiomas, códigos QR físicos para mesas y furgonetas, posicionamiento en Google Maps y propiedad 100% del código para ti.
               </p>
             </div>
             <div class="manifesto-seal">
@@ -205,14 +196,13 @@
                 <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="" class="logo-for-light" width="28" height="28" />
               </div>
               <div class="manifesto-seal__meta">
-                <span class="manifesto-seal__code" data-i18n="manifesto.sealCode">MNX-V2.0 · ESTUDIO INDEPENDIENTE</span>
+                <span class="manifesto-seal__code" data-i18n="about.sealCode">MNX-V2.0 · ESTUDIO INDEPENDIENTE</span>
                 <span class="manifesto-seal__loc">PALMA DE MALLORCA · 39.5696° N, 2.6502° E</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Proof & Guarantees 4-Column Hairline Strip -->
         <div class="metrics-strip" aria-label="Indicadores y garantías MyNext">
           <div class="metric-item">
             <span class="metric-item__val">10+</span>
@@ -222,234 +212,47 @@
           <div class="metric-item">
             <span class="metric-item__val">5.0 ★</span>
             <strong class="metric-item__label" data-i18n="metrics.m2.label">Valoración en Google Maps</strong>
-            <span class="metric-item__sub" data-i18n="metrics.m2.sub">9 reseñas reales verificadas</span>
+            <span class="metric-item__sub" data-i18n="metrics.m2.sub">Reseñas reales verificadas</span>
           </div>
           <div class="metric-item">
             <span class="metric-item__val">0€</span>
             <strong class="metric-item__label" data-i18n="metrics.m3.label">Comisiones en reservas</strong>
-            <span class="metric-item__sub" data-i18n="metrics.m3.sub">Sistemas propios sin cuotas de plataformas</span>
+            <span class="metric-item__sub" data-i18n="metrics.m3.sub">Sistemas propios sin cuotas mensuales</span>
           </div>
           <div class="metric-item">
             <span class="metric-item__val">100%</span>
             <strong class="metric-item__label" data-i18n="metrics.m4.label">Propiedad total</strong>
-            <span class="metric-item__sub" data-i18n="metrics.m4.sub">Código fuente, dominio y activos a tu nombre</span>
+            <span class="metric-item__sub" data-i18n="metrics.m4.sub">Código fuente, dominio y activos tuyos</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. MARQUEE BRAND RIBBON #1 (Clickable: actúa como logo y vuelve al inicio) -->
+    <!-- MARQUEE #1 (Clickable: actúa como logo y vuelve al inicio) -->
     <a href="#inicio" class="mc-marquee" data-back-top aria-label="Volver al inicio — MyNext by Musa">
       <div class="mc-marquee__track">
-        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
+        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
       </div>
     </a>
 
-    <!-- 5. 4-COLUMN ECOSYSTEM SOLUTION CARDS (#servicios) -->
-    <section id="servicios" class="services-section">
-      <div class="mc-container">
-        <div class="services-head">
-          <p class="eyebrow-lead is-mono-kicker" data-i18n="services.eyebrow">◊◊ ECOSISTEMA DIGITAL MYNEXT BY MUSA</p>
-          <h2 class="display-h2 services-title" data-i18n="services.title">
-            DEJA DE USAR PLANTILLAS LENTAS, TU NEGOCIO MERECE MÁS
-          </h2>
-          <div class="services-subgrid">
-            <p class="body-copy" data-i18n="services.p1">
-              ¿Y si tu página web cargara al instante, se viera impecable en cualquier móvil y trajera clientes reales cada semana desde Google y WhatsApp?
-            </p>
-            <p class="body-copy" data-i18n="services.p2">
-              Cuatro soluciones claras alineadas con el ecosistema MyNext, Nextool y Apps. Sin letra pequeña ni sorpresas.
-            </p>
-          </div>
-        </div>
-
-        <div class="services-cards-grid">
-          <!-- Card 1: Plan Básico (280€) -->
-          <article class="solution-card solution-card--mynext">
-            <div class="solution-card__top">
-              <div class="solution-card__art" aria-hidden="true">
-                <svg viewBox="0 0 260 140" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="28" y="20" width="204" height="100" rx="14" />
-                  <line x1="28" y1="46" x2="232" y2="46" />
-                  <circle cx="48" cy="33" r="4" />
-                  <circle cx="62" cy="33" r="4" />
-                  <rect x="48" y="64" width="90" height="38" rx="6" />
-                  <line x1="154" y1="70" x2="212" y2="70" />
-                  <line x1="154" y1="84" x2="198" y2="84" />
-                  <line x1="154" y1="98" x2="206" y2="98" />
-                </svg>
-              </div>
-              <div class="solution-card__badges">
-                <span class="solution-card__tier">01 · MYNEXT</span>
-                <span class="solution-card__scope" data-i18n="card1.scope">Entrega 5–7 días</span>
-              </div>
-              <h3 class="solution-card__title" data-i18n="card1.title">Plan Básico: Web de Impacto</h3>
-              <p class="solution-card__ideal" data-i18n="card1.ideal">Ideal para autónomos, barberías y comercios que necesitan presencia profesional ya.</p>
-              <p class="solution-card__price">280€</p>
-              <p class="solution-card__desc" data-i18n="card1.desc">
-                Presencia profesional rápida, clara y enfocada en que tus clientes locales te encuentren y contacten en un clic.
-              </p>
-              <ul class="solution-card__list" id="card1-list"></ul>
-            </div>
-            <button type="button" class="mc-pill mc-pill--card plan-select-btn" data-plan="Plan Básico (280€)">
-              <span class="mc-pill__label" data-i18n="card1.cta">LO QUIERO</span>
-              <span class="mc-pill__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </span>
-            </button>
-          </article>
-
-          <!-- Card 2: Plan Business (380€ — Más elegido) -->
-          <article class="solution-card solution-card--flagship">
-            <div class="solution-card__top">
-              <div class="solution-card__art" aria-hidden="true">
-                <svg viewBox="0 0 260 140" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="24" y="18" width="144" height="104" rx="12" />
-                  <rect x="148" y="42" width="88" height="80" rx="12" fill="var(--card-bg)" />
-                  <line x1="42" y1="48" x2="128" y2="48" />
-                  <line x1="42" y1="68" x2="112" y2="68" />
-                  <rect x="42" y="84" width="66" height="20" rx="10" />
-                  <circle cx="192" cy="74" r="16" />
-                  <path d="M174 106c4-10 32-10 36 0" />
-                </svg>
-              </div>
-              <div class="solution-card__badges">
-                <span class="solution-card__tier">02 · RECOMENDADO</span>
-                <span class="solution-card__scope" data-i18n="card2.scope">Más elegido</span>
-              </div>
-              <h3 class="solution-card__title" data-i18n="card2.title">Plan Business: Web Completa</h3>
-              <p class="solution-card__ideal" data-i18n="card2.ideal">Ideal para negocios consolidados que buscan destacar y captar clientes a diario.</p>
-              <p class="solution-card__price">380€</p>
-              <p class="solution-card__desc" data-i18n="card2.desc">
-                La opción recomendada para negocios que quieren multipágina, estrategia de marca, reseñas Google y soporte prioritario.
-              </p>
-              <ul class="solution-card__list" id="card2-list"></ul>
-            </div>
-            <button type="button" class="mc-pill mc-pill--card plan-select-btn" data-plan="Plan Business (380€)">
-              <span class="mc-pill__label" data-i18n="card2.cta">LO QUIERO</span>
-              <span class="mc-pill__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </span>
-            </button>
-          </article>
-
-          <!-- Card 3: Cartas Digitales & QR (Nextool) -->
-          <article class="solution-card solution-card--cobalt">
-            <div class="solution-card__top">
-              <div class="solution-card__art" aria-hidden="true">
-                <svg viewBox="0 0 260 140" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="76" y="16" width="108" height="108" rx="14" />
-                  <rect x="94" y="34" width="28" height="28" rx="4" />
-                  <rect x="138" y="34" width="28" height="28" rx="4" />
-                  <rect x="94" y="78" width="28" height="28" rx="4" />
-                  <path d="M138 78h12v12h-12zM154 78h12v12M138 94h28v12h-12" />
-                  <line x1="34" y1="70" x2="62" y2="70" />
-                  <line x1="198" y1="70" x2="226" y2="70" />
-                </svg>
-              </div>
-              <div class="solution-card__badges">
-                <span class="solution-card__tier">03 · NEXTOOL &amp; QR</span>
-                <span class="solution-card__scope" data-i18n="card3.scope">Hostelería &amp; Locales</span>
-              </div>
-              <h3 class="solution-card__title" data-i18n="card3.title">Cartas Digitales &amp; Sistemas QR</h3>
-              <p class="solution-card__ideal" data-i18n="card3.ideal">Ideal para restaurantes, cafeterías y locales que quieren 0% comisiones.</p>
-              <p class="solution-card__price" data-i18n="card3.price">A medida</p>
-              <p class="solution-card__desc" data-i18n="card3.desc">
-                Menús interactivos multiidioma, apps propias de gestión y carteles QR para mesas, fachadas y reseñas Google.
-              </p>
-              <ul class="solution-card__list" id="card3-list"></ul>
-            </div>
-            <button type="button" class="mc-pill mc-pill--card plan-select-btn" data-plan="Cartas Digitales QR (A medida)">
-              <span class="mc-pill__label" data-i18n="card3.cta">CONSULTAR</span>
-              <span class="mc-pill__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </span>
-            </button>
-          </article>
-
-          <!-- Card 4: SEO Local & Evolución (MyNext Spark) -->
-          <article class="solution-card solution-card--spark">
-            <div class="solution-card__top">
-              <div class="solution-card__art" aria-hidden="true">
-                <svg viewBox="0 0 260 140" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M36 112L86 78l44 18 52-52 42-16" stroke-linecap="round" stroke-linejoin="round" />
-                  <circle cx="86" cy="78" r="6" fill="var(--card-bg)" />
-                  <circle cx="130" cy="96" r="6" fill="var(--card-bg)" />
-                  <circle cx="182" cy="44" r="6" fill="var(--card-bg)" />
-                  <circle cx="224" cy="28" r="7" fill="currentColor" />
-                  <line x1="36" y1="118" x2="226" y2="118" stroke-opacity="0.4" />
-                </svg>
-              </div>
-              <div class="solution-card__badges">
-                <span class="solution-card__tier">04 · MYNEXT SPARK</span>
-                <span class="solution-card__scope" data-i18n="card4.scope">Soporte continuo</span>
-              </div>
-              <h3 class="solution-card__title" data-i18n="card4.title">SEO Local &amp; Evolución Continua</h3>
-              <p class="solution-card__ideal" data-i18n="card4.ideal">Ideal para escalar en Google Maps y mantener tu web siempre actualizada.</p>
-              <p class="solution-card__price" data-i18n="card4.price">Continuo</p>
-              <p class="solution-card__desc" data-i18n="card4.desc">
-                Posicionamiento en Google Maps, monitorización 24/7, cambios de contenido y mejoras constantes sin intermediarios.
-              </p>
-              <ul class="solution-card__list" id="card4-list"></ul>
-            </div>
-            <button type="button" class="mc-pill mc-pill--card plan-select-btn" data-plan="SEO Local & Mantenimiento">
-              <span class="mc-pill__label" data-i18n="card4.cta">CONSULTAR</span>
-              <span class="mc-pill__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M13 5l7 7-7 7" />
-                </svg>
-              </span>
-            </button>
-          </article>
-        </div>
-
-        <!-- Included in Every MYNEXT Project Guarantee Strip -->
-        <div class="guarantees-strip" aria-label="Incluido en cualquier proyecto MYNEXT">
-          <span class="guarantees-strip__title" data-i18n="services.includedTitle">INCLUIDO EN CUALQUIER PROYECTO MYNEXT</span>
-          <div class="guarantees-strip__items">
-            <span class="guarantee-pill" data-i18n="services.inc1">Diseño 100% desde cero</span>
-            <span class="guarantee-pill" data-i18n="services.inc2">Velocidad Cloudflare Edge</span>
-            <span class="guarantee-pill" data-i18n="services.inc3">Mobile-First iOS / Android</span>
-            <span class="guarantee-pill" data-i18n="services.inc4">Trato directo 1:1 con Musa</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. MARQUEE BRAND RIBBON #2 (Clickable: vuelve al inicio) -->
-    <a href="#inicio" class="mc-marquee" data-back-top aria-label="Volver al inicio — MyNext by Musa">
-      <div class="mc-marquee__track">
-        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
-      </div>
-    </a>
-
-    <!-- 7. PORTFOLIO / CASOS REALES (#portfolio) -->
-    <section id="portfolio" class="portfolio-section">
+    <!-- 3. MIS PROYECTOS (Cada tarjeta abre proyecto.html?slug=... en nueva ventana) -->
+    <section id="proyectos" class="portfolio-section">
       <div class="mc-container">
         <div class="portfolio-head">
-          <p class="eyebrow-lead is-mono-kicker" data-i18n="portfolio.eyebrow">◊◊ CASOS REALES EN PRODUCCIÓN</p>
-          <h2 class="display-h2" data-i18n="portfolio.title">PROYECTOS QUE YA FUNCIONAN</h2>
+          <p class="eyebrow-lead is-mono-kicker" data-i18n="projects.eyebrow">◊◊ MIS PROYECTOS · CASOS REALES</p>
+          <h2 class="display-h2" data-i18n="projects.title">QUÉ HAY DETRÁS DE CADA TRABAJO</h2>
           <div class="portfolio-head__row">
-            <p class="body-copy portfolio-intro" data-i18n="portfolio.intro">
-              Cada caso es un negocio real con un reto concreto: desde barberías y restaurantes con carta QR hasta identidad corporativa y flotas.
+            <p class="body-copy portfolio-intro" data-i18n="projects.intro">
+              Toca cualquier proyecto para abrir su ficha completa en una nueva ventana: carta digital con alérgenos, códigos QR físicos, reservas, apps propias e identidad.
             </p>
             <div class="filter-bar" role="group" aria-label="Filtrar proyectos">
-              <button type="button" class="filter-chip is-active" data-filter="all" data-i18n="portfolio.fAll">TODOS (10)</button>
-              <button type="button" class="filter-chip" data-filter="hospitality" data-i18n="portfolio.fHosp">RESTAURACIÓN &amp; QR</button>
-              <button type="button" class="filter-chip" data-filter="local" data-i18n="portfolio.fLocal">NEGOCIOS LOCALES</button>
-              <button type="button" class="filter-chip" data-filter="brand" data-i18n="portfolio.fBrand">E-COMMERCE &amp; COMUNIDAD</button>
+              <button type="button" class="filter-chip is-active" data-filter="all" data-i18n="projects.fAll">TODOS (10)</button>
+              <button type="button" class="filter-chip" data-filter="hospitality" data-i18n="projects.fHosp">RESTAURACIÓN &amp; QR</button>
+              <button type="button" class="filter-chip" data-filter="local" data-i18n="projects.fLocal">NEGOCIOS LOCALES</button>
+              <button type="button" class="filter-chip" data-filter="brand" data-i18n="projects.fBrand">E-COMMERCE &amp; COMUNIDAD</button>
             </div>
           </div>
         </div>
@@ -458,243 +261,137 @@
       </div>
     </section>
 
-    <!-- 8. PROCESO EN 4 TARJETAS STICKY 100svh (#proceso, superficie invertida) -->
-    <section id="proceso" class="process-stack" aria-label="Nuestro proceso paso a paso">
-      <article class="process-panel process-panel--1" data-process-step="1">
+    <!-- MARQUEE #2 (Clickable: vuelve al inicio) -->
+    <a href="#inicio" class="mc-marquee" data-back-top aria-label="Volver al inicio — MyNext by Musa">
+      <div class="mc-marquee__track">
+        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+      </div>
+    </a>
+
+    <!-- 4. CÓMO SUELO TRABAJAR (4 Tarjetas Sticky 100svh) -->
+    <section id="proceso" class="process-stack" aria-label="Cómo suelo trabajar">
+      <article class="process-panel process-panel--1">
         <div class="mc-container process-panel__inner">
           <div class="process-panel__head">
-            <div class="process-panel__head-main">
-              <span class="process-panel__num">01</span>
-              <h2 class="display-h2 process-panel__title" data-i18n="p1.title">CONSULTORÍA</h2>
-            </div>
-            <span class="process-step-pill" data-i18n="p1.stepPill">PASO 01 / 04</span>
+            <span class="process-panel__num">01</span>
+            <h2 class="display-h2 process-panel__title" data-i18n="p1.title">CONSULTORÍA</h2>
+            <span class="process-step-pill">PASO 01 / 04</span>
           </div>
           <div class="process-panel__body">
             <div class="process-panel__left">
-              <p class="body-copy" data-i18n="p1.desc">
-                Todo proyecto empieza escuchando sin prisas. Antes de diseñar una sola pantalla, hablo directamente contigo —sin comerciales ni formularios eternos— para entender cómo funciona tu negocio, quién es tu cliente ideal y qué te hace diferente frente a la competencia en Palma de Mallorca o en tu mercado.
-              </p>
-              <p class="body-copy" data-i18n="p1.desc2">
-                Audito tu presencia actual en Google Maps, reseñas y búsquedas locales para detectar oportunidades reales de captación. Salimos de esta primera fase con un alcance cerrado, plazos transparentes y cero letra pequeña.
-              </p>
+              <p class="body-copy" data-i18n="p1.desc1">Todo proyecto empieza escuchando de verdad. Antes de tocar una pantalla, me siento contigo (en persona en Palma o por llamada) para entender cómo funciona tu negocio, quién es tu cliente y qué necesitas resolver: más reservas, una carta QR clara o una imagen que transmita confianza.</p>
+              <p class="body-copy" data-i18n="p1.desc2">Analizo tu ficha de Google Maps y tu competencia local para detectar oportunidades reales y definir un alcance claro y honesto desde el primer día.</p>
               <div class="process-divider"></div>
               <ul class="process-deliverables" id="p1-list"></ul>
             </div>
             <div class="process-panel__right">
-              <img src="/assets/img/portfolio/porfolio1.webp" alt="Consultoría y proyecto Blessed Barber Studio" />
+              <img src="/assets/img/portfolio/porfolio1.webp" alt="Consultoría y proyecto Blessed Barber Studio" loading="lazy" />
             </div>
           </div>
         </div>
       </article>
 
-      <article class="process-panel process-panel--2" data-process-step="2">
+      <article class="process-panel process-panel--2">
         <div class="mc-container process-panel__inner">
           <div class="process-panel__head">
-            <div class="process-panel__head-main">
-              <span class="process-panel__num">02</span>
-              <h2 class="display-h2 process-panel__title" data-i18n="p2.title">ARQUITECTURA</h2>
-            </div>
-            <span class="process-step-pill" data-i18n="p2.stepPill">PASO 02 / 04</span>
+            <span class="process-panel__num">02</span>
+            <h2 class="display-h2 process-panel__title" data-i18n="p2.title">ARQUITECTURA</h2>
+            <span class="process-step-pill">PASO 02 / 04</span>
           </div>
           <div class="process-panel__body">
             <div class="process-panel__left">
-              <p class="body-copy" data-i18n="p2.desc">
-                Una web bonita que no convierte es solo decoración. Estructuro cada sección con intención para que cualquier visitante entienda qué ofreces en menos de 3 segundos y sepa exactamente dónde pulsar para reservar mesa, pedir presupuesto o escribirte por WhatsApp.
-              </p>
-              <p class="body-copy" data-i18n="p2.desc2">
-                Diseño primero el recorrido en móvil —donde llega más del 80% del tráfico local— definiendo jerarquía tipográfica, puntos de prueba social, flujos de reserva directa sin comisiones y estructura SEO pensada para posicionar en tu zona.
-              </p>
+              <p class="body-copy" data-i18n="p2.desc1">Ordeno la estructura para que cualquier persona entienda en 3 segundos qué haces, dónde estás y dónde pulsar para reservar mesa, pedir cita o escribirte por WhatsApp sin rodeos.</p>
+              <p class="body-copy" data-i18n="p2.desc2">Planifico también los idiomas (ES/EN/DE/FR/AR), los alérgenos en hostelería y la conexión con el mundo físico: códigos QR de mesa, carteles exteriores, tarjetas o vinilos de flota.</p>
               <div class="process-divider"></div>
               <ul class="process-deliverables" id="p2-list"></ul>
             </div>
             <div class="process-panel__right">
-              <img src="/assets/img/portfolio/porfolio3.webp" alt="Arquitectura digital y branding Ecuaplac" />
+              <img src="/assets/img/portfolio/porfolio3.webp" alt="Arquitectura digital y branding Ecuaplac" loading="lazy" />
             </div>
           </div>
         </div>
       </article>
 
-      <article class="process-panel process-panel--3" data-process-step="3">
+      <article class="process-panel process-panel--3">
         <div class="mc-container process-panel__inner">
           <div class="process-panel__head">
-            <div class="process-panel__head-main">
-              <span class="process-panel__num">03</span>
-              <h2 class="display-h2 process-panel__title" data-i18n="p3.title">DISEÑO &amp; CÓDIGO</h2>
-            </div>
-            <span class="process-step-pill" data-i18n="p3.stepPill">PASO 03 / 04</span>
+            <span class="process-panel__num">03</span>
+            <h2 class="display-h2 process-panel__title" data-i18n="p3.title">DISEÑO &amp; CÓDIGO</h2>
+            <span class="process-step-pill">PASO 03 / 04</span>
           </div>
           <div class="process-panel__body">
             <div class="process-panel__left">
-              <p class="body-copy" data-i18n="p3.desc">
-                Construyo tu interfaz desde cero con ingeniería moderna y código limpio (HTML5, TypeScript, Tailwind CSS, Supabase y despliegue en Cloudflare Edge). Aquí no hay plantillas pesadas de WordPress ni plugins que ralentizan o rompen tu web.
-              </p>
-              <p class="body-copy" data-i18n="p3.desc2">
-                Cada detalle se prueba en teléfonos iOS y Android reales: velocidad de carga instantánea, animaciones fluidas, cartas QR multiidioma, contraste accesible y una estética editorial que transmite la calidad real de tu local o empresa.
-              </p>
+              <p class="body-copy" data-i18n="p3.desc1">Diseño la identidad visual y programo tu web desde cero con código limpio y moderno (HTML5, TypeScript, Tailwind, Supabase y Cloudflare). Cero plantillas pesadas ni plugins que frenen tu móvil.</p>
+              <p class="body-copy" data-i18n="p3.desc2">Cuido cada transición, el contraste Día/Noche, la lectura en iPhone y Android y las herramientas a medida que necesites: desde apps para editar tu carta hasta sistemas propios de reservas.</p>
               <div class="process-divider"></div>
               <ul class="process-deliverables" id="p3-list"></ul>
             </div>
             <div class="process-panel__right">
-              <img src="/assets/img/portfolio/porfolio10.webp" alt="Diseño web Restaurante Buon Appetito" />
+              <img src="/assets/img/portfolio/porfolio10.webp" alt="Diseño web Restaurante Buon Appetito" loading="lazy" />
             </div>
           </div>
         </div>
       </article>
 
-      <article class="process-panel process-panel--4" data-process-step="4">
+      <article class="process-panel process-panel--4">
         <div class="mc-container process-panel__inner">
           <div class="process-panel__head">
-            <div class="process-panel__head-main">
-              <span class="process-panel__num">04</span>
-              <h2 class="display-h2 process-panel__title" data-i18n="p4.title">DESPEGUE</h2>
-            </div>
-            <span class="process-step-pill" data-i18n="p4.stepPill">PASO 04 / 04</span>
+            <span class="process-panel__num">04</span>
+            <h2 class="display-h2 process-panel__title" data-i18n="p4.title">DESPEGUE</h2>
+            <span class="process-step-pill">PASO 04 / 04</span>
           </div>
           <div class="process-panel__body">
             <div class="process-panel__left">
-              <p class="body-copy" data-i18n="p4.desc">
-                Publico tu proyecto en producción con tu dominio configurado, certificado SSL activo, metadatos SEO locales y vinculación directa con tu ficha de Google Maps y WhatsApp Business para empezar a recibir clientes desde el primer día.
-              </p>
-              <p class="body-copy" data-i18n="p4.desc2">
-                Te entrego el 100% del código fuente, accesos y materiales QR a tu nombre —sin ataduras ni permanencias— y sigo disponible por WhatsApp directo para cualquier mejora, nueva sección o evolución futura de tu negocio.
-              </p>
+              <p class="body-copy" data-i18n="p4.desc1">Publico tu web en producción con dominio propio, certificado SSL, velocidad Cloudflare Edge, SEO local y vinculación a tu ficha de Google Maps y reseñas.</p>
+              <p class="body-copy" data-i18n="p4.desc2">El 100% del código y los activos son tuyos desde el primer día. Y después no desaparezco: sigo a un mensaje de WhatsApp para cambios, nuevos QR o mejoras futuras.</p>
               <div class="process-divider"></div>
               <ul class="process-deliverables" id="p4-list"></ul>
             </div>
             <div class="process-panel__right">
-              <img src="/assets/img/portfolio/porfolio8.webp" alt="Despegue digital y cartas QR Tacos Marrakech" />
+              <img src="/assets/img/portfolio/porfolio8.webp" alt="Despegue digital y cartas QR Tacos Marrakech" loading="lazy" />
             </div>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- 9. MARQUEE BRAND RIBBON #3 (Clickable: vuelve al inicio) -->
+    <!-- MARQUEE #3 (Clickable: vuelve al inicio) -->
     <a href="#inicio" class="mc-marquee" data-back-top aria-label="Volver al inicio — MyNext by Musa">
       <div class="mc-marquee__track">
-        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
-        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA · PALMA DE MALLORCA · 5.0★ GOOGLE MAPS · ↑</span>
+        <span class="mc-marquee__item"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
+        <span class="mc-marquee__item" aria-hidden="true"><img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="mc-marquee__icon logo-for-dark" width="22" height="22" /><img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="" class="mc-marquee__icon logo-for-light" width="22" height="22" />MYNEXT BY MUSA · WEBS, CARTAS QR E IDENTIDAD DIGITAL · PALMA DE MALLORCA · ↑</span>
       </div>
     </a>
 
-    <!-- 9.5. PREGUNTAS FRECUENTES REALES DE MYNEXT (#faq) -->
-    <section id="faq" class="faq-section" aria-labelledby="faq-heading">
-      <div class="mc-container faq-layout">
-        <div class="faq-head">
-          <p class="eyebrow-lead is-mono-kicker" data-i18n="faq.eyebrow">◊◊ TRANSPARENCIA TOTAL</p>
-          <h2 id="faq-heading" class="display-h2 faq-title" data-i18n="faq.title">PREGUNTAS FRECUENTES</h2>
-          <p class="body-copy faq-intro" data-i18n="faq.intro">
-            Todo lo que necesitas saber antes de empezar tu web con MyNext. Sin letra pequeña, sin permanencias y con trato directo 1:1.
-          </p>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary class="faq-item__summary">
-              <span class="faq-item__num">01</span>
-              <span class="faq-item__q" data-i18n="faq.q1">¿Qué es exactamente MyNext?</span>
-              <span class="faq-item__icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-item__body">
-              <p class="body-copy" data-i18n="faq.a1">
-                MyNext es una marca digital independiente especializada en crear páginas web modernas para negocios locales, ecommerce, landing pages y experiencias digitales diseñadas a medida. Cada proyecto se desarrolla desde cero, adaptándose a la identidad, objetivos y necesidades reales de cada negocio.
-              </p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-item__summary">
-              <span class="faq-item__num">02</span>
-              <span class="faq-item__q" data-i18n="faq.q2">¿Por qué elegir MyNext en lugar de una agencia tradicional?</span>
-              <span class="faq-item__icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-item__body">
-              <p class="body-copy" data-i18n="faq.a2">
-                Porque aquí hablas directamente con la persona que diseña y desarrolla tu proyecto. No hay intermediarios, cadenas de correos interminables ni procesos innecesariamente complejos. Esto permite una comunicación más cercana, decisiones más rápidas y un resultado final mucho más alineado con lo que realmente necesitas, manteniendo un nivel de calidad comparable al de las mejores agencias.
-              </p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-item__summary">
-              <span class="faq-item__num">03</span>
-              <span class="faq-item__q" data-i18n="faq.q3">¿Cuánto tiempo tarda una página web en estar lista?</span>
-              <span class="faq-item__icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-item__body">
-              <p class="body-copy" data-i18n="faq.a3">
-                Depende del tipo de proyecto, pero la mayoría de las webs suelen completarse en 5 a 7 días. Cuando facilitas el contenido solicitado desde el principio, el desarrollo avanza de forma ágil y eficiente con revisiones en vivo.
-              </p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-item__summary">
-              <span class="faq-item__num">04</span>
-              <span class="faq-item__q" data-i18n="faq.q4">¿Trabajas únicamente en Mallorca?</span>
-              <span class="faq-item__icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-item__body">
-              <p class="body-copy" data-i18n="faq.a4">
-                No. Aunque MyNext tiene base en Palma de Mallorca, trabajo con clientes de cualquier ciudad o país —incluyendo proyectos activos en Reino Unido. Todo el proceso puede realizarse mediante llamadas, videollamadas y WhatsApp de forma cómoda independientemente de tu ubicación.
-              </p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-item__summary">
-              <span class="faq-item__num">05</span>
-              <span class="faq-item__q" data-i18n="faq.q5">¿La página web será completamente mía al terminar?</span>
-              <span class="faq-item__icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-item__body">
-              <p class="body-copy" data-i18n="faq.a5">
-                Sí. Una vez entregado el proyecto, la web, el código fuente, el dominio y todos los activos asociados pertenecen al 100% al cliente. Mi objetivo es que tengas control total sobre tu negocio digital y libertad absoluta en el futuro.
-              </p>
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-item__summary">
-              <span class="faq-item__num">06</span>
-              <span class="faq-item__q" data-i18n="faq.q6">¿Qué ocurre una vez entregada la web?</span>
-              <span class="faq-item__icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-item__body">
-              <p class="body-copy" data-i18n="faq.a6">
-                La entrega no significa el final del proyecto. Si en el futuro necesitas nuevas funcionalidades, cambios en la carta, mejoras de SEO local o soporte técnico, podrás seguir contando conmigo directamente por WhatsApp para que tu web evolucione junto a tu negocio.
-              </p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. BANNER CTA (#asesoria) -->
-    <section id="asesoria" class="advisory-section">
+    <!-- CALLOUT PLANES Y PRECIOS (Cero precios en portada: abre planes.html en ventana nueva) -->
+    <section class="advisory-section" aria-label="Ver planes y precios">
       <div class="mc-container">
-        <h2 class="display-h2 advisory-title" data-i18n="advisory.title">
-          ¿TU WEB ACTUAL REFLEJA EL VALOR DE TU NEGOCIO?
+        <p class="eyebrow-lead is-mono-kicker" data-i18n="pricingCta.kicker">◊◊ TARIFAS EN PÁGINA APARTE</p>
+        <h2 class="display-h2 advisory-title" data-i18n="pricingCta.title">
+          ¿QUIERES VER LOS PLANES Y PRECIOS AL DETALLE?
         </h2>
         <div class="advisory-row">
-          <a href="https://wa.me/34673109486?text=%C2%A1Hola%20Musa!%20Vengo%20desde%20la%20web%20de%20MYNEXT%20y%20quiero%20mejorar%20la%20web%20de%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="mc-pill">
-            <span class="mc-pill__label" data-i18n="advisory.cta">HABLAR POR WHATSAPP</span>
+          <a href="./planes.html" target="_blank" rel="noopener noreferrer" class="mc-pill">
+            <span class="mc-pill__label" data-i18n="pricingCta.btn">VER PLANES Y PRECIOS ↗</span>
             <span class="mc-pill__arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
             </span>
           </a>
-          <p class="body-copy advisory-desc" data-i18n="advisory.desc">
-            ¿Tienes una web antigua, dependes de comisiones o empiezas de cero? Escríbeme y te doy una propuesta clara y sin compromiso.
+          <p class="body-copy advisory-desc" data-i18n="pricingCta.desc">
+            Para mantener la portada limpia y centrada en el trabajo real, he separado las tarifas y preguntas frecuentes en su propia página.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 11. SECCIÓN INVERTIDA + CARRUSEL INFINITO DE RESEÑAS (#resenas) -->
+    <!-- RESEÑAS VERIFICADAS (Compacto sobre fondo invertido) -->
     <section id="resenas" class="reviews-section">
       <div class="mc-container reviews-head">
         <p class="eyebrow-lead is-mono-kicker" data-i18n="reviews.eyebrow">◇◇ 5.0 ESTRELLAS EN GOOGLE MAPS</p>
@@ -717,32 +414,11 @@
     </section>
   </main>
 
-  <!-- 12. FOOTER BENTO CON WORDMARK MONUMENTAL MYNEXT BY MUSA -->
+  <!-- 5. CÓMO SE ME CONTACTA (Footer Bento + Wordmark oficial + formulario) -->
   <footer id="contacto" class="site-footer">
     <div class="mc-container footer-wordmark-wrap">
-      <img src="/brand/logos/Solo_Wordmark_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="footer-brand-svg logo-for-dark" />
-      <img src="/brand/logos/Solo_Wordmark_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="footer-brand-svg logo-for-light" />
-    </div>
-
-    <div class="mc-container">
-      <div class="footer-contact-strip" aria-label="Datos de contacto directo">
-        <div class="footer-contact-item">
-          <span class="footer-contact-item__k" data-i18n="footer.meta.locK">UBICACIÓN</span>
-          <span class="footer-contact-item__v">Palma de Mallorca · CP 07001</span>
-        </div>
-        <div class="footer-contact-item">
-          <span class="footer-contact-item__k" data-i18n="footer.meta.hoursK">HORARIO</span>
-          <span class="footer-contact-item__v" data-i18n="footer.meta.hoursV">Lun–Vie 09:00–19:00 CET</span>
-        </div>
-        <div class="footer-contact-item">
-          <span class="footer-contact-item__k" data-i18n="footer.meta.phoneK">TELÉFONO / WHATSAPP</span>
-          <a href="tel:+34673109486" class="footer-contact-item__v">+34 673 109 486</a>
-        </div>
-        <div class="footer-contact-item">
-          <span class="footer-contact-item__k">EMAIL DIRECTO</span>
-          <a href="mailto:mynextbymusa@gmail.com" class="footer-contact-item__v">mynextbymusa@gmail.com</a>
-        </div>
-      </div>
+      <img src="/brand/logos/Solo_Wordmark_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="footer-brand-svg logo-for-dark" width="760" height="190" />
+      <img src="/brand/logos/Solo_Wordmark_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="footer-brand-svg logo-for-light" width="760" height="190" />
     </div>
 
     <div class="mc-container footer-bento">
@@ -753,34 +429,31 @@
             <a href="https://maps.app.goo.gl/VE5ZqxShZFKaAs8M6" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Google Maps">GM</a>
             <a href="mailto:mynextbymusa@gmail.com" class="social-pill" aria-label="Email">@</a>
           </div>
-          <div class="footer-seal-group">
-            <div class="eco-dots" title="Ecosistema MyNext · Nextool · Apps">
-              <span class="eco-dot eco-dot--lavender"></span>
-              <span class="eco-dot eco-dot--cobalt"></span>
-              <span class="eco-dot eco-dot--orange"></span>
-            </div>
-            <div class="footer-isotipo-seal" aria-hidden="true">
-              <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="" class="logo-for-dark" width="26" height="26" />
-              <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="" class="logo-for-light" width="26" height="26" />
-            </div>
+          <div class="footer-iso-seal" title="MyNext by Musa · MNX-V2.0">
+            <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoOscuro.svg" alt="Isotipo MyNext" class="logo-for-dark" width="28" height="28" />
+            <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="Isotipo MyNext" class="logo-for-light" width="28" height="28" />
           </div>
         </div>
 
         <h3 class="footer-tagline" data-i18n="footer.tagline">
-          WEBS MEMORABLES Y SISTEMAS DIGITALES A MEDIDA.
+          HABLEMOS DE TU PROYECTO.<br />SIN COMPROMISO.
         </h3>
+
+        <div class="footer-contact-meta">
+          <span>Palma de Mallorca · CP 07001</span>
+          <span>Lun–Vie · 09:00–19:00 CET</span>
+        </div>
 
         <div class="footer-bottom-links">
           <nav class="footer-nav" aria-label="Enlaces de pie de página">
             <a href="#inicio" data-i18n="nav.home">INICIO</a>
-            <a href="#servicios" data-i18n="nav.services">SERVICIOS</a>
-            <a href="#portfolio" data-i18n="nav.projects">PROYECTOS</a>
-            <a href="#proceso" data-i18n="nav.process">PROCESO</a>
-            <a href="#faq" data-i18n="nav.faq">FAQ</a>
-            <a href="#resenas" data-i18n="nav.reviews">RESEÑAS</a>
+            <a href="#sobre-mi" data-i18n="nav.about">SOBRE MÍ</a>
+            <a href="#proyectos" data-i18n="nav.projects">MIS PROYECTOS</a>
+            <a href="#proceso" data-i18n="nav.process">CÓMO TRABAJO</a>
+            <a href="./planes.html" target="_blank" rel="noopener noreferrer" data-i18n="nav.pricing">PRECIOS ↗</a>
           </nav>
 
-          <a href="https://wa.me/34673109486" target="_blank" rel="noopener noreferrer" class="mc-pill">
+          <a href="https://wa.me/34673109486?text=%C2%A1Hola%20Musa!%20Vengo%20desde%20la%20web%20de%20MYNEXT%20y%20me%20gustar%C3%ADa%20hablar%20sobre%20mi%20proyecto." target="_blank" rel="noopener noreferrer" class="mc-pill">
             <span class="mc-pill__label" data-i18n="footer.waBtn">WHATSAPP DIRECTO</span>
             <span class="mc-pill__arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -793,7 +466,7 @@
 
       <div class="footer-right">
         <p class="body-copy footer-form-lead" data-i18n="footer.formLead">
-          Cuéntame brevemente tu proyecto y te respondo en menos de 24h sin compromiso.
+          Cuéntame brevemente qué necesitas y te respondo en menos de 24h directamente por correo o WhatsApp.
         </p>
 
         <form id="contact-form" class="mc-form" novalidate>
@@ -813,12 +486,12 @@
           </div>
 
           <div class="mc-field">
-            <label for="cf-plan" class="sr-only">Plan</label>
-            <select id="cf-plan" name="plan">
-              <option value="Plan Business (380€)">Plan Business (380€)</option>
-              <option value="Plan Básico (280€)">Plan Básico (280€)</option>
-              <option value="Cartas Digitales QR (A medida)">Cartas Digitales QR (A medida)</option>
-              <option value="SEO Local & Mantenimiento">SEO Local &amp; Mantenimiento</option>
+            <label for="cf-service" class="sr-only">Tipo de proyecto</label>
+            <select id="cf-service" name="service">
+              <option value="Web a medida para negocio local">Web a medida para negocio local</option>
+              <option value="Carta digital QR / Hostelería">Carta digital QR / Hostelería</option>
+              <option value="Identidad, tarjetas o vinilos QR">Identidad, tarjetas o vinilos QR</option>
+              <option value="App propia / Proyecto especial">App propia / Proyecto especial</option>
             </select>
           </div>
 
@@ -836,7 +509,7 @@
           <span class="mc-field-err" id="err-accept" aria-live="polite"></span>
 
           <button type="submit" class="mc-pill">
-            <span class="mc-pill__label" data-i18n="footer.submit">ENVIAR PROPUESTA</span>
+            <span class="mc-pill__label" data-i18n="footer.submit">ENVIAR MENSAJE</span>
             <span class="mc-pill__arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M13 5l7 7-7 7" />
@@ -858,7 +531,7 @@
     </div>
   </footer>
 
-  <!-- INTERRUPTOR FLOTANTE DUAL-THEME (.tdnn: Noche Violeta ↔ Día Naranja Impacto) -->
+  <!-- INTERRUPTOR FLOTANTE DUAL-THEME (.tdnn) -->
   <button type="button" id="theme-toggle" class="tdnn" aria-label="Cambiar entre modo Noche Violeta y modo Día Naranja" aria-pressed="false">
     <span class="tdnn__orb" aria-hidden="true">
       <span class="tdnn__star tdnn__star--1"></span>
@@ -883,44 +556,6 @@
     </div>
   </dialog>
 
-  <!-- MODAL: DETALLE DE PROYECTO -->
-  <dialog id="project-dialog" class="mc-dialog" aria-labelledby="pd-title">
-    <div class="mc-dialog__panel">
-      <div class="mc-dialog__head">
-        <div>
-          <p id="pd-category" class="eyebrow-lead is-mono-kicker"></p>
-          <h3 id="pd-title" class="mc-dialog__title"></h3>
-        </div>
-        <button type="button" class="drawer-close" data-close-dialog aria-label="Cerrar caso">✕</button>
-      </div>
-      <div class="mc-dialog__body">
-        <div class="mc-dialog__media">
-          <img id="pd-img" src="" alt="" />
-        </div>
-        <p id="pd-desc" class="body-copy"></p>
-        <div id="pd-tech" class="mc-dialog__tags"></div>
-        <div id="pd-gallery-wrap" class="mc-dialog__gallery-wrap" hidden>
-          <h4 id="pd-gallery-title" class="eyebrow-lead is-mono-kicker"></h4>
-          <p id="pd-gallery-sub" class="body-copy"></p>
-          <div id="pd-gallery" class="mc-dialog__gallery"></div>
-        </div>
-      </div>
-      <div class="mc-dialog__foot">
-        <a id="pd-live" href="#" target="_blank" rel="noopener noreferrer" class="mc-pill">
-          <span class="mc-pill__label" data-i18n="modal.visit">VISITAR WEB EN VIVO</span>
-          <span class="mc-pill__arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14M13 5l7 7-7 7" />
-            </svg>
-          </span>
-        </a>
-        <button type="button" id="pd-contact-cta" class="filter-chip is-active" data-i18n="modal.askSimilar">
-          QUIERO ALGO SIMILAR →
-        </button>
-      </div>
-    </div>
-  </dialog>
-
   <!-- MODAL: RESEÑA COMPLETA -->
   <dialog id="review-dialog" class="mc-dialog mc-dialog--sm" aria-labelledby="rd-name">
     <div class="mc-dialog__panel">
@@ -936,7 +571,7 @@
         <blockquote id="rd-text" class="review-modal-quote"></blockquote>
       </div>
       <div class="mc-dialog__foot">
-        <span id="rd-time" class="meta-pill"></span>
+        <span id="rd-result" class="meta-pill"></span>
         <a href="https://maps.app.goo.gl/VE5ZqxShZFKaAs8M6" target="_blank" rel="noopener noreferrer" class="mc-pill">
           <span class="mc-pill__label">GOOGLE MAPS</span>
           <span class="mc-pill__arrow" aria-hidden="true">

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caso de Estudio — MyNext by Musa</title>
+  <meta name="description" content="Descubre qué hay detrás de cada proyecto desarrollado por MyNext by Musa: estrategia, diseño web, cartas digitales QR, alérgenos e identidad física." />
+  <link rel="icon" type="image/svg+xml" href="/brand/favicon/favicon.svg" />
+  <link rel="icon" type="image/x-icon" href="/brand/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" href="/brand/favicon/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip">Saltar al contenido principal</a>
+
+  <!-- HEADER -->
+  <header class="site-header header-revelador" id="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-logo-link" aria-label="MyNext by Musa — Inicio">
+        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-dark" width="196" height="44" />
+        <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-light" width="196" height="44" />
+        <img src="/brand/logos/Avatar_Circular_Negro_Lavanda.svg" alt="MyNext by Musa" class="logo-mobile logo-for-dark" width="40" height="40" />
+        <span class="logo-mobile logo-mobile-frame logo-for-light" aria-hidden="true">
+          <img src="/brand/logos/Isotipo_P03C_Naranja_FondoClaro.svg" alt="MyNext by Musa" width="24" height="24" />
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a href="./index.html#inicio" class="nav-link" data-i18n="nav.home">INICIO</a>
+        <a href="./index.html#sobre-mi" class="nav-link" data-i18n="nav.about">SOBRE MÍ</a>
+        <a href="./index.html#proyectos" class="nav-link is-active" data-i18n="nav.projects">MIS PROYECTOS</a>
+        <a href="./index.html#proceso" class="nav-link" data-i18n="nav.process">CÓMO TRABAJO</a>
+        <a href="./planes.html" class="nav-link" data-i18n="nav.pricing">PRECIOS ↗</a>
+        <a href="./index.html#contacto" class="nav-link" data-i18n="nav.contact">CONTACTO</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
+          <span data-lang-badge="es" class="is-current">ES</span>
+          <span class="lang-sep">/</span>
+          <span data-lang-badge="en">EN</span>
+        </button>
+
+        <button type="button" id="mobile-menu-open" class="mobile-burger" aria-label="Abrir menú" aria-controls="mobile-nav-dialog">
+          <span></span><span></span><span></span>
+        </button>
+
+        <a href="./index.html#proyectos" class="mc-pill mc-pill--header">
+          <span class="mc-pill__label" data-i18n="back.projects">← PROYECTOS</span>
+          <span class="mc-pill__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <dialog id="mobile-nav-dialog" class="mobile-drawer" aria-label="Menú de navegación">
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__top">
+        <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="150" height="34" />
+        <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="150" height="34" />
+        <div class="mobile-drawer__top-actions">
+          <button type="button" id="lang-toggle-mobile" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
+            <span data-lang-badge="es" class="is-current">ES</span>
+            <span class="lang-sep">/</span>
+            <span data-lang-badge="en">EN</span>
+          </button>
+          <button type="button" id="mobile-menu-close" class="drawer-close" aria-label="Cerrar menú">✕</button>
+        </div>
+      </div>
+      <nav class="mobile-drawer__links">
+        <a href="./index.html#inicio" data-mobile-link data-i18n="nav.home">INICIO</a>
+        <a href="./index.html#sobre-mi" data-mobile-link data-i18n="nav.about">SOBRE MÍ</a>
+        <a href="./index.html#proyectos" data-mobile-link data-i18n="nav.projects">MIS PROYECTOS</a>
+        <a href="./index.html#proceso" data-mobile-link data-i18n="nav.process">CÓMO TRABAJO</a>
+        <a href="./planes.html" data-mobile-link data-i18n="nav.pricing">PRECIOS ↗</a>
+        <a href="./index.html#contacto" data-mobile-link class="is-accent" data-i18n="nav.contact">CONTACTO</a>
+      </nav>
+      <div class="mobile-drawer__footer">
+        <div class="eco-dots" aria-hidden="true">
+          <span class="eco-dot eco-dot--lavender"></span>
+          <span class="eco-dot eco-dot--orange"></span>
+          <span class="eco-dot eco-dot--cobalt"></span>
+        </div>
+        <p>Palma de Mallorca · +34 673 109 486</p>
+        <p>mynextbymusa@gmail.com</p>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content" class="case-page">
+    <!-- CASE STUDY HERO -->
+    <section class="case-hero">
+      <div class="mc-container">
+        <div class="case-breadcrumb">
+          <a href="./index.html#proyectos" class="filter-chip" data-i18n="back.all">← TODOS LOS PROYECTOS</a>
+          <span id="cp-meta-pill" class="case-sector-pill"></span>
+          <span id="cp-year" class="case-year-pill"></span>
+        </div>
+
+        <h1 id="cp-title" class="display-h2 case-hero__title"></h1>
+        <p id="cp-summary" class="eyebrow-lead case-hero__summary"></p>
+
+        <div class="case-hero__actions">
+          <a id="cp-live-btn" href="#" target="_blank" rel="noopener noreferrer" class="mc-pill">
+            <span class="mc-pill__label" data-i18n="btn.visit">VISITAR WEB EN VIVO</span>
+            <span class="mc-pill__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+
+          <a id="cp-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="filter-chip case-wa-chip" data-i18n="btn.similar">
+            QUIERO ALGO SIMILAR (WHATSAPP) →
+          </a>
+
+          <a href="./planes.html" target="_blank" rel="noopener noreferrer" class="filter-chip" data-i18n="btn.pricing">
+            VER PLANES Y PRECIOS ↗
+          </a>
+        </div>
+
+        <div id="cp-stats" class="metrics-strip case-stats-strip"></div>
+
+        <div class="case-cover">
+          <img id="cp-cover-img" src="" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CHALLENGE & SOLUTION -->
+    <section class="case-story">
+      <div class="mc-container case-story__grid">
+        <article class="case-story__card">
+          <span class="eyebrow-lead is-mono-kicker" data-i18n="story.challengeLabel">01 · EL RETO</span>
+          <h2 class="case-story__heading" data-i18n="story.challengeTitle">¿Qué necesitaba el negocio?</h2>
+          <p id="cp-challenge" class="body-copy"></p>
+        </article>
+
+        <article class="case-story__card case-story__card--accent">
+          <span class="eyebrow-lead is-mono-kicker" data-i18n="story.solutionLabel">02 · QUÉ HAY DETRÁS</span>
+          <h2 class="case-story__heading" data-i18n="story.solutionTitle">Cómo lo resolvimos en MYNEXT</h2>
+          <p id="cp-solution" class="body-copy"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DELIVERABLES -->
+    <section class="case-deliverables">
+      <div class="mc-container">
+        <div class="case-section-head">
+          <p class="eyebrow-lead is-mono-kicker" data-i18n="deliv.kicker">◊◊ TRABAJO REALIZADO</p>
+          <h2 class="display-h2 case-section-title" data-i18n="deliv.title">TODO LO QUE SE HA HECHO EN ESTE PROYECTO</h2>
+        </div>
+
+        <ul id="cp-deliverables" class="deliverables-grid"></ul>
+
+        <div class="case-tech-row">
+          <span class="eyebrow-lead is-mono-kicker" data-i18n="tech.label">STACK &amp; HERRAMIENTAS:</span>
+          <div id="cp-tech" class="mc-dialog__tags"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHYSICAL GALLERY (Only for projects with print/QR photos) -->
+    <section id="cp-gallery-section" class="case-gallery-section" hidden>
+      <div class="mc-container">
+        <div class="case-section-head">
+          <p id="cp-gallery-title" class="eyebrow-lead is-mono-kicker"></p>
+          <h2 id="cp-gallery-sub" class="eyebrow-lead case-gallery-sub"></h2>
+        </div>
+        <div id="cp-gallery" class="case-gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- VERIFIED CLIENT TESTIMONIAL (Only if available) -->
+    <section id="cp-testimonial-section" class="case-testimonial-section" hidden>
+      <div class="mc-container">
+        <div class="case-testimonial-card">
+          <span class="review-tile__stars" aria-label="5 estrellas">★★★★★</span>
+          <blockquote id="cp-quote" class="case-testimonial__quote"></blockquote>
+          <div class="case-testimonial__meta">
+            <strong id="cp-quote-name"></strong>
+            <span id="cp-quote-role"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED PROJECTS -->
+    <section class="case-related">
+      <div class="mc-container">
+        <div class="case-section-head case-related__head">
+          <div>
+            <p class="eyebrow-lead is-mono-kicker" data-i18n="related.kicker">◊◊ SIGUE EXPLORANDO</p>
+            <h2 class="display-h2 case-section-title" data-i18n="related.title">OTROS PROYECTOS REALES</h2>
+          </div>
+          <a href="./index.html#proyectos" class="filter-chip" data-i18n="related.all">VER TODOS (10) →</a>
+        </div>
+        <div id="cp-related" class="portfolio-grid case-related__grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer case-footer">
+    <div class="mc-container footer-legal">
+      <span>© 2026 MyNext by Musa · Palma de Mallorca</span>
+      <div class="footer-legal__links">
+        <a href="./index.html" data-i18n="nav.home">INICIO</a>
+        <a href="./planes.html" data-i18n="nav.pricing">PRECIOS ↗</a>
+        <a href="tel:+34673109486">+34 673 109 486</a>
+        <a href="mailto:mynextbymusa@gmail.com">MYNEXTBYMUSA@GMAIL.COM</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX FOR GALLERY ZOOM -->
+  <dialog id="img-zoom-dialog" class="mc-dialog" aria-labelledby="zoom-caption">
+    <div class="mc-dialog__panel">
+      <div class="mc-dialog__head">
+        <h3 id="zoom-caption" class="mc-dialog__title case-zoom-title"></h3>
+        <button type="button" class="drawer-close" data-close-dialog aria-label="Cerrar imagen">✕</button>
+      </div>
+      <div class="mc-dialog__body">
+        <img id="zoom-img" src="" alt="" class="case-zoom-img" />
+      </div>
+    </div>
+  </dialog>
+
+  <!-- FLOATING THEME TOGGLE -->
+  <button type="button" id="theme-toggle" class="tdnn" aria-label="Cambiar entre modo Noche Violeta y modo Día Naranja" aria-pressed="false">
+    <span class="tdnn__orb" aria-hidden="true">
+      <span class="tdnn__star tdnn__star--1"></span>
+      <span class="tdnn__star tdnn__star--2"></span>
+      <span class="tdnn__star tdnn__star--3"></span>
+    </span>
+  </button>
+
+  <script type="module" src="./proyecto.js"></script>
+</body>
+</html>
