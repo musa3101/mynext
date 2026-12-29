@@ -3422,12 +3422,14 @@ html[data-theme="light"] .tdnn__star {
 .case-hero__title {
   margin-bottom: 18px;
   max-width: 1120px;
+  min-height: 1.05em;
 }
 
 .case-hero__summary {
   max-width: 68ch;
   color: var(--body-ink);
   margin-bottom: 28px;
+  min-height: 4.4em;
 }
 
 .case-hero__actions {
