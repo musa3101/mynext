@@ -37,12 +37,12 @@ Todos los archivos son HTML/CSS/ES Modules vanilla (sin frameworks pesados), com
 ## 3. Identidad visual y temas (MNX-V2.0)
 - **Modo Día (por defecto al entrar, `html[data-theme="light"]`, clave `localStorage: mynext-v3-theme`) — Logo NARANJA + Fondo AZUL OSCURO MARINO**:
   - Base `#061B2E`, texto `#D9E4EF`, acento `#F15B21` / `#FF824D`.
-  - Bandas invertidas (`#proceso`, `#resenas`) en `#EEF4FA` con tinta azul oscuro y `--inv-accent: #B3390B` (`5.46:1` AA+).
-  - Logos limpios sin caja (`_Naranja_FondoOscuro.svg` sobre `#061B2E`) y marcas de agua `*_Mono_Blanco.svg` (`0.105–0.13`).
+  - Bandas invertidas (`#proceso`, `#resenas`) en **Azul Cobalto Profundo (`#0E2B47`)** con tinta `#F4F8FC`, superficies `#15385A`, `--inv-accent: #FF9466` (`5.17:1–6.2:1` AA+) y marcas de agua `*_Mono_Blanco.svg`.
+  - Logos limpios sin caja (`_Naranja_FondoOscuro.svg` sobre `#061B2E`) y marcas de agua `*_Mono_Blanco.svg` (`0.045–0.055`, siempre íntegras y sin recortar en el borde).
 - **Modo Noche (toggle, `html[data-theme="dark"]`) — Logo VIOLETA + Fondo POMELO-ROSA**:
   - Base `#F5B2C0`, tinta `#1B0D2E`, cuerpo `#2A1640`, acento `#4C1D95` / `#7C3AED`.
   - Bandas invertidas (`#proceso`, `#resenas`) y marquees en `#1B0D2E` con acento `#D8B4FE` y marcas de agua `*_Mono_Blanco.svg`.
-  - Logos limpios sin caja (`_Lavanda_FondoClaro.svg` sobre `#F5B2C0`) y marcas de agua `*_Mono_Negro.svg`.
+  - Logos limpios sin caja (`_Lavanda_FondoClaro.svg` sobre `#F5B2C0`) y marcas de agua `*_Mono_Negro.svg` (`0.045–0.055`, siempre íntegras y sin recortar en el borde).
 - **Mockups sobre fondo negro puro (`#050507`)**:
   - **Móvil (`<=767px`)**: `<slug>-mockup-mobile.webp` — **2 dispositivos grandes (Desktop + Móvil, sin iPad/Tablet)**.
   - **Tablet y Desktop (`>=768px`)**: `<slug>-mockup.webp` — **3 dispositivos (Desktop + Tablet + Móvil)**.
@@ -57,7 +57,7 @@ Todos los archivos son HTML/CSS/ES Modules vanilla (sin frameworks pesados), com
   3. Tarjetas del carrusel de reseñas.
   4. Diálogos modales y calendario interactivo.
 - **`.mc-pill`** se usa **únicamente** para CTAs principales.
-- **Integridad de logotipos**: nunca colocar isotipos pequeños sueltos junto a textos o coordenadas ni duplicarlos en el pie de página debajo del wordmark principal; los logotipos oficiales se muestran únicamente íntegros en header, drawer móvil y wordmark del footer (además de las marcas de agua sutiles de fondo). Las coordenadas de Palma (`39.5696° N, 2.6502° E`) van separadas en los datos de ubicación del footer.
+- **Integridad de logotipos y marcas de agua**: nunca colocar isotipos pequeños sueltos junto a textos o coordenadas ni duplicarlos en el pie de página debajo del wordmark principal; los logotipos oficiales se muestran únicamente íntegros en header, drawer móvil y wordmark del footer. Las marcas de agua de fondo van siempre sutiles (`0.045–0.055`), proporcionales (`clamp()`) e íntegras dentro de márgenes positivos (nunca recortadas en los bordes del viewport). Las coordenadas de Palma (`39.5696° N, 2.6502° E`) van separadas en los datos de ubicación del footer.
 
 ## 4. Movimiento, UI y compatibilidad de navegador
 - **Carrusel horizontal en móvil (`<=767px`)**: sección `#proyectos` con `scroll-snap-type: x mandatory` + controles táctiles/botones (`#portfolio-prev/next`).
