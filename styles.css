@@ -4156,153 +4156,107 @@ html[data-theme="light"] .tdnn__star {
 }
 
 /* ==========================================================================
-   BOOKING PAGE: reservar.html (Cal.com Inline Responsive Embed)
+   BOOKING PAGE: reservar.html (Mobile-First Full-Bleed Native Stage)
    ========================================================================== */
 .booking-page {
   min-height: 100svh;
-  padding: 108px 0 84px;
+  padding: 72px 0 36px;
   display: flex;
   flex-direction: column;
-  gap: 38px;
+  gap: 12px;
 }
 
-.booking-hero {
+.booking-header-wrap[hidden],
+.booking-stage[hidden] {
+  display: none !important;
+}
+
+.booking-header {
+  padding: 8px 0 4px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 6px;
 }
 
-.booking-hero__top {
+.booking-header__top {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 16px;
 }
 
 .booking-title {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 1.02;
+  font-size: clamp(1.65rem, 6.5vw, 2.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.booking-context {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
 }
 
 .booking-lead {
-  max-width: 68ch;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.42;
   color: var(--body-ink);
   margin: 0;
+  max-width: 60ch;
 }
 
-.booking-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.booking-shell {
+/* Full-bleed edge-to-edge on mobile (zero box, zero frame, zero borders) */
+.booking-stage {
   width: 100%;
-  margin-top: 28px;
-  border-radius: 24px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  box-shadow: var(--shadow-dialog);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.booking-shell__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 22px;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface-elevated);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--display-ink);
-}
-
-.booking-status-dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #22C55E;
-  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
-  margin-right: 8px;
-}
-
-.cal-embed-frame {
-  position: relative;
-  width: 100%;
-  min-height: 680px;
-  background: var(--surface);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  flex: 1 0 auto;
 }
 
 #my-cal-inline {
   width: 100%;
-  min-height: 680px;
-  overflow: auto;
+  min-height: calc(100svh - 170px);
+  overflow: visible;
+  background: transparent;
 }
 
+#my-cal-inline iframe,
 .cal-fallback-iframe {
   width: 100%;
-  height: 700px;
+  min-height: calc(100svh - 170px);
   border: 0;
   display: block;
-}
-
-.booking-shell__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
-  padding: 16px 22px;
-  border-top: 1px solid var(--line);
-  background: var(--surface-elevated);
-}
-
-.booking-emails {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--body-ink);
-}
-
-.booking-emails a {
-  color: var(--display-ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.booking-emails a:hover {
-  color: var(--accent-text);
+  background: transparent;
 }
 
 /* Booking Thank-You State */
+.booking-success-wrap {
+  width: 100%;
+}
+
 .booking-success {
-  margin-top: 28px;
-  padding: clamp(36px, 6vw, 72px) clamp(24px, 4vw, 56px);
-  border-radius: 24px;
-  border: 1.5px solid var(--accent);
+  margin: 16px auto 0;
+  max-width: 680px;
+  padding: clamp(32px, 6vw, 64px) clamp(20px, 4vw, 48px);
+  border-radius: 20px;
+  border: 1px solid var(--line-strong);
   background: var(--surface);
   box-shadow: var(--shadow-dialog);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 .booking-success[hidden] {
@@ -4310,36 +4264,36 @@ html[data-theme="light"] .tdnn__star {
 }
 
 .booking-success__icon {
-  width: 68px;
-  height: 68px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   background: var(--accent);
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 2rem;
+  font-size: 1.85rem;
   font-weight: 800;
   box-shadow: 0 14px 36px -10px var(--accent-glow);
 }
 
 .booking-success__title {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
   color: var(--display-ink);
 }
 
 .booking-success__text {
-  max-width: 58ch;
+  max-width: 54ch;
   color: var(--body-ink);
   margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.6;
+  font-size: 1.02rem;
+  line-height: 1.56;
 }
 
 .booking-success__details {
-  padding: 14px 20px;
-  border-radius: 14px;
+  padding: 12px 18px;
+  border-radius: 12px;
   border: 1px solid var(--line-strong);
   background: var(--surface-elevated);
   font-family: var(--font-mono);
@@ -4356,24 +4310,40 @@ html[data-theme="light"] .tdnn__star {
   margin-top: 8px;
 }
 
-@media (max-width: 767px) {
+/* Tablet & Desktop (progressive enhancement from mobile-first base) */
+@media (min-width: 768px) {
   .booking-page {
-    padding: 84px 0 60px;
+    padding: 96px 0 56px;
     gap: 20px;
   }
 
-  .booking-shell {
-    border-radius: 18px;
+  .booking-header {
+    padding: 10px 0 6px;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
   }
 
-  .booking-shell__bar,
-  .booking-shell__foot {
-    padding: 12px 16px;
+  .booking-title {
+    font-size: clamp(2rem, 3.6vw, 3rem);
   }
 
-  .cal-embed-frame,
-  #my-cal-inline {
-    min-height: 620px;
+  .booking-lead {
+    font-size: 1.02rem;
+    text-align: right;
+  }
+
+  .booking-stage {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  #my-cal-inline,
+  #my-cal-inline iframe,
+  .cal-fallback-iframe {
+    min-height: calc(100svh - 210px);
   }
 }
 

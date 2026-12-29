@@ -30,21 +30,15 @@ const I18N = {
     'nav.pricing': 'PRECIOS ↗',
     'nav.contact': 'CONTACTO',
     'nav.back': 'VOLVER A LA WEB',
-    'bk.kicker': '◊◊ PRIMERA CONSULTA GRATUITA',
-    'bk.title': 'RESERVA TU CITA CON MUSA',
-    'bk.lead': 'Elige el día y la hora que mejor te venga para hablar directamente sobre tu negocio, sin compromiso y sin salir de nuestra web.',
-    'bk.meta1': 'Videollamada o llamada',
-    'bk.meta2': 'Sin compromiso',
-    'bk.meta3': 'Trato directo 1:1 con Musa',
-    'bk.barTitle': 'Agenda en tiempo real · Palma de Mallorca (CET)',
-    'bk.externalLink': 'Abrir en ventana externa ↗',
-    'bk.emailHelp': '¿Prefieres escribir?',
-    'bk.alreadyBooked': 'Ya he reservado mi cita ✓',
-    'ok.kicker': '◊◊ RESERVA CONFIRMADA',
+    'bk.title': 'RESERVA TU CITA',
+    'bk.lead': 'Elige día y hora para hablar de tu proyecto.',
     'ok.title': '¡GRACIAS POR RESERVAR!',
-    'ok.text': 'Tu primera consulta ha quedado registrada. Revisa tu correo electrónico para ver los detalles de la cita y el enlace de conexión. ¡Qué ganas de hablar sobre tu proyecto!',
+    'ok.text': 'Tu primera consulta ha quedado registrada. Revisa tu correo electrónico para ver los detalles de la cita y el enlace de conexión.',
     'ok.homeBtn': 'VOLVER A LA WEB PRINCIPAL',
     'ok.projectsBtn': 'VER MIS PROYECTOS',
+    'legal.aviso': 'AVISO LEGAL',
+    'legal.privacidad': 'PRIVACIDAD',
+    'legal.cookies': 'COOKIES',
   },
   en: {
     'nav.home': 'HOME',
@@ -54,21 +48,15 @@ const I18N = {
     'nav.pricing': 'PRICING ↗',
     'nav.contact': 'CONTACT',
     'nav.back': 'BACK TO SITE',
-    'bk.kicker': '◊◊ FREE FIRST CONSULTATION',
-    'bk.title': 'BOOK YOUR CALL WITH MUSA',
-    'bk.lead': 'Pick the day and time that works best to talk directly about your business—no commitment and right inside our site.',
-    'bk.meta1': 'Video or phone call',
-    'bk.meta2': 'Zero commitment',
-    'bk.meta3': 'Direct 1:1 with Musa',
-    'bk.barTitle': 'Live availability · Palma de Mallorca (CET)',
-    'bk.externalLink': 'Open in new tab ↗',
-    'bk.emailHelp': 'Prefer email?',
-    'bk.alreadyBooked': 'I already booked my call ✓',
-    'ok.kicker': '◊◊ BOOKING CONFIRMED',
+    'bk.title': 'BOOK YOUR CALL',
+    'bk.lead': 'Pick a day and time to talk about your project.',
     'ok.title': 'THANK YOU FOR BOOKING!',
-    'ok.text': 'Your first consultation is confirmed. Check your inbox for calendar details and your call link. Looking forward to hearing about your project!',
+    'ok.text': 'Your first consultation is confirmed. Check your inbox for calendar details and your call link.',
     'ok.homeBtn': 'BACK TO MAIN WEBSITE',
     'ok.projectsBtn': 'VIEW MY PROJECTS',
+    'legal.aviso': 'LEGAL NOTICE',
+    'legal.privacidad': 'PRIVACY',
+    'legal.cookies': 'COOKIES',
   },
   de: {
     'nav.home': 'START',
@@ -78,21 +66,48 @@ const I18N = {
     'nav.pricing': 'PREISE ↗',
     'nav.contact': 'KONTAKT',
     'nav.back': 'ZUR WEBSITE',
-    'bk.kicker': '◊◊ KOSTENLOSES ERSTGESPRÄCH',
-    'bk.title': 'TERMIN MIT MUSA BUCHEN',
-    'bk.lead': 'Wähle Tag und Uhrzeit, die am besten passen, um direkt und unverbindlich über dein Projekt zu sprechen – direkt auf unserer Website.',
-    'bk.meta1': 'Video- oder Telefongespräch',
-    'bk.meta2': 'Unverbindlich',
-    'bk.meta3': 'Direkt 1:1 mit Musa',
-    'bk.barTitle': 'Verfügbarkeit in Echtzeit · Palma de Mallorca (CET)',
-    'bk.externalLink': 'In neuem Fenster öffnen ↗',
-    'bk.emailHelp': 'Lieber per E-Mail?',
-    'bk.alreadyBooked': 'Ich habe meinen Termin gebucht ✓',
-    'ok.kicker': '◊◊ TERMIN BESTÄTIGT',
+    'bk.title': 'TERMIN BUCHEN',
+    'bk.lead': 'Wähle Tag und Uhrzeit für dein Erstgespräch.',
     'ok.title': 'VIELEN DANK FÜR DEINE BUCHUNG!',
-    'ok.text': 'Dein Erstgespräch ist reserviert. Schau in dein E-Mail-Postfach für die Termindetails und den Link zum Gespräch. Ich freue mich auf dein Projekt!',
+    'ok.text': 'Dein Erstgespräch ist reserviert. Schau in dein E-Mail-Postfach für die Termindetails und den Link zum Gespräch.',
     'ok.homeBtn': 'ZURÜCK ZUR STARTSEITE',
     'ok.projectsBtn': 'PROJEKTE ANSEHEN',
+    'legal.aviso': 'IMPRESSUM',
+    'legal.privacidad': 'DATENSCHUTZ',
+    'legal.cookies': 'COOKIES',
+  },
+};
+
+const CAL_CSS_VARS_PER_THEME = {
+  dark: {
+    'cal-brand': '#F15B21',
+    'cal-brand-emphasis': '#FF7A45',
+    'cal-brand-text': '#FFFFFF',
+    'cal-bg': '#061B2E',
+    'cal-bg-emphasis': '#0B2742',
+    'cal-bg-subtle': '#082138',
+    'cal-bg-muted': '#0A2540',
+    'cal-border': 'rgba(244, 247, 251, 0.12)',
+    'cal-border-subtle': 'rgba(244, 247, 251, 0.08)',
+    'cal-border-booker': 'transparent',
+    'cal-text': '#F4F7FB',
+    'cal-text-emphasis': '#FFFFFF',
+    'cal-text-muted': '#B8C7D9',
+  },
+  light: {
+    'cal-brand': '#7C3AED',
+    'cal-brand-emphasis': '#4C1D95',
+    'cal-brand-text': '#FFFFFF',
+    'cal-bg': '#F5B2C0',
+    'cal-bg-emphasis': '#F9C5D0',
+    'cal-bg-subtle': '#F7BCC8',
+    'cal-bg-muted': '#F2A3B4',
+    'cal-border': 'rgba(27, 13, 46, 0.16)',
+    'cal-border-subtle': 'rgba(27, 13, 46, 0.10)',
+    'cal-border-booker': 'transparent',
+    'cal-text': '#1B0D2E',
+    'cal-text-emphasis': '#1B0D2E',
+    'cal-text-muted': '#4A2B66',
   },
 };
 
@@ -155,9 +170,11 @@ function showThankYou(detailsText = '') {
   if (bookingCompleted) return;
   bookingCompleted = true;
   const calSection = $('#booking-calendar-section');
+  const headerWrap = $('.booking-header-wrap');
   const successSection = $('#booking-success');
   const detailsBox = $('#booking-success-details');
   if (calSection) calSection.hidden = true;
+  if (headerWrap) headerWrap.hidden = true;
   if (successSection) successSection.hidden = false;
   if (detailsBox && detailsText) {
     detailsBox.textContent = detailsText;
@@ -183,14 +200,17 @@ function mountCalIframeFallback() {
   host.innerHTML = `<iframe class="cal-fallback-iframe" src="${src}" title="Reservar primera consulta con MyNext by Musa" loading="eager" allow="camera; microphone; fullscreen"></iframe>`;
 }
 
+let lastMountedTheme = null;
+
 function mountCalEmbed() {
   const theme = currentCalTheme();
+  lastMountedTheme = theme;
   const brandColor = currentCalBrandColor();
   const host = $('#my-cal-inline');
   if (!host) return;
   host.innerHTML = '';
 
-  // Official Cal.com inline embed loader
+  // Official inline embed loader
   (function (C, A, L) {
     const p = function (a, ar) { a.q.push(ar); };
     const d = C.document;
@@ -232,6 +252,7 @@ function mountCalEmbed() {
     });
     window.Cal.ns[nsName]('ui', {
       theme,
+      cssVarsPerTheme: CAL_CSS_VARS_PER_THEME,
       styles: {
         branding: { brandColor },
       },
@@ -265,7 +286,7 @@ function mountCalEmbed() {
   }, 5000);
 }
 
-// Also listen to raw Cal.com postMessage booking events for iframe fallback
+// Also listen to raw postMessage booking events for iframe fallback
 window.addEventListener('message', (event) => {
   if (!event || typeof event.origin !== 'string') return;
   if (!event.origin.includes('cal.com')) return;
@@ -287,28 +308,8 @@ window.addEventListener('message', (event) => {
 function syncCalThemeUI() {
   if (bookingCompleted) return;
   const theme = currentCalTheme();
-  const brandColor = currentCalBrandColor();
-  const ns = window.Cal?.ns?.['primera-consulta-mynext'];
-  if (ns) {
-    ns('ui', {
-      theme,
-      styles: { branding: { brandColor } },
-    });
-  }
-  const iframe = $('#my-cal-inline iframe');
-  if (iframe && iframe.src) {
-    try {
-      const url = new URL(iframe.src);
-      if (url.searchParams.get('theme') !== theme) {
-        url.searchParams.set('theme', theme);
-        iframe.src = url.toString();
-      }
-    } catch {
-      if (iframe.classList.contains('cal-fallback-iframe')) {
-        iframe.src = `${CONTACT.calUrl}?embed=true&theme=${theme}&layout=month_view`;
-      }
-    }
-  }
+  if (theme === lastMountedTheme) return;
+  mountCalEmbed();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -322,8 +323,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmartHeader();
   initDialogsAndDrawer();
   initScrollReveals();
-
-  $('#manual-confirm-btn')?.addEventListener('click', () => showThankYou());
 
   applyLang();
   mountCalEmbed();
