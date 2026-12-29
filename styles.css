@@ -1857,41 +1857,12 @@ html[data-theme="light"] .solution-card--ember {
 }
 
 /* ==========================================================================
-   8. PROCESO: MOBILE CAROUSEL · TABLET 2x2 · DESKTOP STICKY STACK
+   8. PROCESO: STICKY STACK VERTICAL 100SVH EN TODOS LOS VIEWPORTS
    ========================================================================== */
 .process-stack {
   position: relative;
   background-color: var(--inv-bg);
   color: var(--inv-ink);
-}
-
-.process-mobile-bar {
-  display: none;
-}
-
-.process-mobile-tabs {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.process-tab {
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 8px 2px;
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--inv-muted);
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.process-tab.is-active {
-  color: var(--inv-accent);
-  border-bottom-color: var(--inv-accent);
 }
 
 .process-panel {
@@ -2973,45 +2944,6 @@ html[data-theme="light"] .tdnn__star {
   }
 }
 
-/* Tablet bespoke layout (768px – 1023px): 2x2 architectural process grid instead of vertical stack */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .process-stack {
-    padding: 36px 0 44px;
-  }
-
-  .process-track {
-    max-width: var(--container-max);
-    margin: 0 auto;
-    padding: 0 24px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-
-  .process-panel {
-    position: static;
-    min-height: auto;
-    border-radius: 20px;
-    border: 1px solid var(--inv-line);
-    box-shadow: var(--inv-shadow);
-    padding: 26px 20px;
-    align-items: flex-start;
-  }
-
-  .process-panel .mc-container {
-    padding: 0;
-  }
-
-  .process-panel__title {
-    font-size: clamp(1.65rem, 3.2vw, 2.3rem);
-  }
-
-  .process-deliverables {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-}
-
 /* Desktop (>= 1024px) */
 @media (min-width: 1024px) {
   .logo-desktop {
@@ -3214,48 +3146,21 @@ html[data-theme="light"] .tdnn__star {
     scroll-snap-align: start;
   }
 
-  /* Horizontal 4-step snap carousel for Process on Mobile (saves ~2,600px scroll height) */
-  .process-mobile-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 24px;
-    padding-bottom: 10px;
-  }
-
-  .process-track {
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
-    padding: 10px 18px 34px;
-    scrollbar-width: none;
-  }
-
-  .process-track::-webkit-scrollbar {
-    display: none;
-  }
-
+  /* Vertical sticky stacking 100svh for Process on Mobile (matches reference scroll motion) */
   .process-panel {
-    position: static;
-    flex: 0 0 88vw;
-    min-height: auto;
-    padding: 22px 18px;
-    border: 1px solid var(--inv-line);
-    border-radius: 20px;
-    box-shadow: var(--inv-shadow);
-    scroll-snap-align: center;
-    align-items: flex-start;
-  }
-
-  .process-panel .mc-container {
-    padding: 0;
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    padding: 26px 0 38px;
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    align-items: center;
   }
 
   .process-panel--1 {
-    border-radius: 20px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    box-shadow: none;
   }
 
   .process-panel__inner {
@@ -3281,10 +3186,12 @@ html[data-theme="light"] .tdnn__star {
 
   .process-deliverables {
     gap: 8px 12px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
 
   .process-panel__right img {
+    width: 100%;
+    height: auto;
     aspect-ratio: 16 / 10;
   }
 
