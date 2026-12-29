@@ -1187,32 +1187,28 @@ function writeThemeCookie(mode) {
   }
 }
 
-function ensureSafariTopSentinel(bg, forceRepaint = false) {
+function syncSafariTopChrome(bg, forceReplace = false) {
   if (!document.body) return;
-  let el = document.getElementById('mnx-safari-chrome-top');
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'mnx-safari-chrome-top';
-    el.setAttribute('aria-hidden', 'true');
-    document.body.prepend(el);
+  const existing = document.getElementById('mnx-safari-chrome-top');
+  if (!existing) {
+    const fresh = document.createElement('div');
+    fresh.id = 'mnx-safari-chrome-top';
+    fresh.setAttribute('aria-hidden', 'true');
+    fresh.style.backgroundColor = bg;
+    document.body.prepend(fresh);
+    return;
   }
-  el.style.backgroundColor = bg;
-  if (forceRepaint) {
-    // Safari 26/27 caches top-bar sampled color until the fixed element leaves the render tree
-    el.style.display = 'none';
-    void el.offsetHeight;
-    const header = document.getElementById('site-header');
-    if (header) {
-      header.style.backgroundColor = bg;
-      void header.offsetHeight;
-    }
-    window.requestAnimationFrame(() => {
-      el.style.display = 'block';
-    });
+  if (forceReplace) {
+    // WebKit caches a sampled fixed element's tint color until the node is replaced in the DOM
+    const fresh = existing.cloneNode(false);
+    fresh.style.backgroundColor = bg;
+    existing.replaceWith(fresh);
+    return;
   }
+  existing.style.backgroundColor = bg;
 }
 
-function applyThemeChrome(theme, forceSafariRepaint = false) {
+function applyThemeChrome(theme, forceReplace = false) {
   const mode = theme === 'dark' ? 'dark' : 'light';
   const { bg, colorScheme } = THEME_CHROME[mode];
   const root = document.documentElement;
@@ -1224,15 +1220,25 @@ function applyThemeChrome(theme, forceSafariRepaint = false) {
   }
 
   if (document.head) {
-    document.head.querySelectorAll('meta[name="theme-color"]').forEach((node) => node.remove());
-    const meta = document.createElement('meta');
-    meta.setAttribute('name', 'theme-color');
-    meta.setAttribute('id', 'mnx-theme-color');
+    let csMeta = document.head.querySelector('meta[name="color-scheme"]');
+    if (!csMeta) {
+      csMeta = document.createElement('meta');
+      csMeta.setAttribute('name', 'color-scheme');
+      document.head.appendChild(csMeta);
+    }
+    csMeta.setAttribute('content', colorScheme);
+
+    let meta = document.head.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', 'theme-color');
+      meta.setAttribute('id', 'mnx-theme-color');
+      document.head.appendChild(meta);
+    }
     meta.setAttribute('content', bg);
-    document.head.appendChild(meta);
   }
 
-  ensureSafariTopSentinel(bg, forceSafariRepaint);
+  syncSafariTopChrome(bg, forceReplace);
   return mode;
 }
 
@@ -1254,16 +1260,16 @@ export function initThemeToggle(onThemeChange) {
     writeThemeCookie(mode);
   };
 
-  const syncFromStorage = (notify = true, forceRepaint = false) => {
+  const syncFromStorage = (notify = true, forceReplace = false) => {
     const prev = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     const next = readMode();
     persistMode(next);
-    applyThemeChrome(next, forceRepaint || next !== prev);
+    applyThemeChrome(next, forceReplace || next !== prev);
     if (btn) btn.setAttribute('aria-pressed', String(next === 'dark'));
     if (notify && next !== prev) onThemeChange?.(next);
   };
 
-  syncFromStorage(false, true);
+  syncFromStorage(false, false);
 
   if (btn) {
     btn.addEventListener('click', () => {
@@ -1285,9 +1291,9 @@ export function initThemeToggle(onThemeChange) {
     onThemeChange?.(next);
   });
 
-  window.addEventListener('pageshow', () => syncFromStorage(true, true));
+  window.addEventListener('pageshow', (e) => syncFromStorage(true, Boolean(e.persisted)));
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') syncFromStorage(true, true);
+    if (document.visibilityState === 'visible') syncFromStorage(true, false);
   });
 }
 

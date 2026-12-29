@@ -29,7 +29,10 @@
         var root = document.documentElement;
         root.setAttribute('data-theme', theme);
         var bg = theme === 'dark' ? '#F5B2C0' : '#061B2E';
-        root.style.colorScheme = theme === 'dark' ? 'light' : 'dark';
+        var cs = theme === 'dark' ? 'light' : 'dark';
+        root.style.colorScheme = cs;
+        var csMeta = document.querySelector('meta[name="color-scheme"]');
+        if (csMeta) csMeta.setAttribute('content', cs);
         root.style.backgroundColor = bg;
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', bg);
@@ -44,6 +47,7 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <div id="mnx-safari-chrome-top" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link" data-i18n="skip">Saltar al contenido principal</a>
 
   <!-- HEADER (.header-revelador) -->
