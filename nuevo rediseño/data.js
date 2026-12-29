@@ -484,21 +484,21 @@ export const PLANS = [
       de: '01 · MYNEXT ESSENTIAL',
     },
     badge: {
-      es: 'Ahorra 20€ · Entrega rápida',
-      en: 'Save €20 · Fast launch',
-      de: '20€ sparen · Schneller Start',
+      es: 'Pago único',
+      en: 'One-time payment',
+      de: 'Einmalzahlung',
     },
     name: {
       es: 'Plan Básico',
       en: 'Basic Plan',
       de: 'Basis-Paket',
     },
-    oldPrice: '300€',
-    price: '280€',
+    oldPrice: '',
+    price: '350€',
     note: {
-      es: '50€ por modificación posterior',
-      en: '€50 per future edit',
-      de: '50€ pro späterer Änderung',
+      es: 'Pago único por proyecto',
+      en: 'Single payment per project',
+      de: 'Einmalige Projektzahlung',
     },
     ideal: {
       es: 'Ideal para lanzar rápido tu presencia profesional local.',
@@ -513,6 +513,7 @@ export const PLANS = [
     features: {
       es: [
         'Web diseñada a tu medida (2–3 secciones)',
+        'Diseño adaptable a móvil, tablet y ordenador',
         'Vinculación directa con ficha local y reseñas',
         'Dominio y puesta en marcha incluidos (*1)',
         'Visibilidad local en buscadores y mapas',
@@ -520,6 +521,7 @@ export const PLANS = [
       ],
       en: [
         'Custom-designed website (2–3 sections)',
+        'Responsive design for phone, tablet & desktop',
         'Direct local profile & reviews link',
         'Domain & launch setup included (*1)',
         'Local visibility across search & maps',
@@ -527,6 +529,7 @@ export const PLANS = [
       ],
       de: [
         'Maßgeschneiderte Website (2–3 Bereiche)',
+        'Anpassbares Design für Smartphone, Tablet & Desktop',
         'Direkte Verknüpfung mit lokalem Profil & Bewertungen',
         'Domain und Einrichtung inklusive (*1)',
         'Lokale Sichtbarkeit in Suche & Karten',
@@ -539,7 +542,7 @@ export const PLANS = [
       de: 'BASIS-PAKET WÄHLEN',
     },
     variant: 'solution-card--mynext',
-    waText: 'Hola Musa, me interesa el Plan Básico (280€) de MYNEXT.',
+    waText: 'Hola Musa, me interesa el Plan Básico (350€) de MYNEXT.',
   },
   {
     id: 'business',
@@ -549,21 +552,21 @@ export const PLANS = [
       de: '02 · EMPFOHLEN',
     },
     badge: {
-      es: 'Ahorra 20€ · Más elegido',
-      en: 'Save €20 · Most popular',
-      de: '20€ sparen · Beliebteste Wahl',
+      es: 'Pago único · Recomendado',
+      en: 'One-time · Recommended',
+      de: 'Einmalzahlung · Empfohlen',
     },
     name: {
       es: 'Plan Business',
       en: 'Business Plan',
       de: 'Business-Paket',
     },
-    oldPrice: '400€',
-    price: '380€',
+    oldPrice: '',
+    price: '500€',
     note: {
-      es: 'Mantenimiento ligero incluido (*2)',
-      en: 'Light maintenance included (*2)',
-      de: 'Leichte Pflege inklusive (*2)',
+      es: 'Pago único por proyecto',
+      en: 'Single payment per project',
+      de: 'Einmalige Projektzahlung',
     },
     ideal: {
       es: 'Ideal para negocios que quieren crecer y diferenciarse de verdad.',
@@ -571,31 +574,34 @@ export const PLANS = [
       de: 'Ideal für Unternehmen, die sich klar abheben und wachsen wollen.',
     },
     desc: {
-      es: 'Todo lo del Plan Básico potenciado con estrategia de marca, diseño multipágina, reseñas reales y soporte prioritario directo.',
-      en: 'Everything in Basic upgraded with brand strategy, multi-page design, live reviews, and direct priority support.',
-      de: 'Alles aus dem Basis-Paket erweitert um Markenstrategie, mehrseitiges Design, echte Bewertungen und direkten Prioritäts-Support.',
+      es: 'Todo lo del Plan Básico potenciado con estrategia de marca, diseño multipágina, reseñas verificadas y trato prioritario directo.',
+      en: 'Everything in Basic upgraded with brand strategy, multi-page design, verified reviews, and direct priority attention.',
+      de: 'Alles aus dem Basis-Paket erweitert um Markenstrategie, mehrseitiges Design, verifizierte Bewertungen und direkte Prioritätsbetreuung.',
     },
     features: {
       es: [
         'Todo lo del Plan Básico, potenciado',
-        'Estrategia de marca y diseño a medida (*3)',
+        'Estrategia de marca y estructura multipágina (*3)',
+        'Diseño adaptable a móvil, tablet y ordenador',
         'Gestión total de tu dominio (*1)',
         'Integración de reseñas verificadas y mapa local',
-        'Soporte prioritario cuando lo necesites',
+        'Acompañamiento directo durante el lanzamiento',
       ],
       en: [
         'Everything in the Basic plan, boosted',
-        'Brand strategy & custom design (*3)',
+        'Brand strategy & multi-page structure (*3)',
+        'Responsive design for phone, tablet & desktop',
         'Full domain management (*1)',
         'Verified reviews & local map integration',
-        'Direct priority support when you need it',
+        'Direct hands-on guidance through launch',
       ],
       de: [
         'Alles aus dem Basis-Paket, erweitert',
-        'Markenstrategie & individuelles Design (*3)',
+        'Markenstrategie & mehrseitige Struktur (*3)',
+        'Anpassbares Design für Smartphone, Tablet & Desktop',
         'Komplette Domainverwaltung (*1)',
         'Einbindung verifizierter Bewertungen & lokaler Karte',
-        'Direkter Prioritäts-Support bei Bedarf',
+        'Persönliche Begleitung bis zum erfolgreichen Start',
       ],
     },
     cta: {
@@ -604,137 +610,235 @@ export const PLANS = [
       de: 'BUSINESS-PAKET WÄHLEN',
     },
     variant: 'solution-card--flagship',
-    waText: 'Hola Musa, me interesa el Plan Business (380€) de MYNEXT.',
+    waText: 'Hola Musa, me interesa el Plan Business (500€) de MYNEXT.',
   },
+];
+
+export const POST_LAUNCH_OPTIONS = [
   {
-    id: 'qr',
-    tier: {
-      es: '03 · HOSTELERÍA & QR',
-      en: '03 · HOSPITALITY & QR',
-      de: '03 · GASTRONOMIE & QR',
+    id: 'nextcare',
+    num: '01',
+    tag: {
+      es: 'MANTENIMIENTO OPCIONAL',
+      en: 'OPTIONAL CARE',
+      de: 'OPTIONALE BETREUUNG',
     },
-    badge: {
-      es: 'Digital + Físico',
-      en: 'Digital + Print',
-      de: 'Digital + Druck',
-    },
-    name: {
-      es: 'Cartas Digitales & QR',
-      en: 'Digital Menus & QR',
-      de: 'Digitale Speisekarten & QR',
-    },
-    oldPrice: '',
-    price: { es: 'A medida', en: 'Custom', de: 'Individuell' },
-    note: {
-      es: 'Sin cuotas ni comisiones por reserva',
-      en: 'Zero monthly booking fees',
-      de: 'Ohne monatliche Buchungsgebühren',
-    },
-    ideal: {
-      es: 'Ideal para restaurantes, bares, cafeterías y barberías.',
-      en: 'Ideal for restaurants, bars, cafes & barbershops.',
-      de: 'Ideal für Restaurants, Bars, Cafés und Barbershops.',
+    name: 'NextCare',
+    title: {
+      es: 'Mantenimiento y actualizaciones continuas',
+      en: 'Ongoing maintenance & updates',
+      de: 'Laufende Pflege & Aktualisierungen',
     },
     desc: {
-      es: 'Cartas interactivas multiidioma con alérgenos, app propia de edición y soportes físicos QR para mesas, fachadas o reseñas.',
-      en: 'Multi-language menus with allergens, custom edit apps, and physical QR stands for tables, shopfronts, and reviews.',
-      de: 'Mehrsprachige Karten mit Allergenen, eigene App zur Pflege und physische QR-Aufsteller für Tische, Schaufenster und Bewertungen.',
+      es: 'Si prefieres olvidarte de los cambios del día a día, me encargo de actualizar textos, fotos, horarios, nuevas secciones y revisar que tu web funcione siempre al cien por cien.',
+      en: 'If you prefer not to handle day-to-day edits, I take care of updating copy, photos, opening hours, new sections, and keeping your website running smoothly.',
+      de: 'Wenn du dich nicht selbst um Änderungen im Alltag kümmern möchtest, übernehme ich Texte, Fotos, Öffnungszeiten, neue Bereiche und die laufende Betreuung deiner Website.',
     },
-    features: {
-      es: [
-        'Carta interactiva multiidioma + leyenda alérgenos',
-        'Diseño de expositores QR para mesa y fachada',
-        'Soporte QR para captar reseñas verificadas',
-        'Sistema de reservas propio (0% comisiones)',
-        'Opción de app privada para editar precios/platos',
-      ],
-      en: [
-        'Multi-language menu + allergen legend',
-        'Print-ready table & storefront QR displays',
-        'QR stand to capture verified local reviews',
-        'Direct booking flow (0% commissions)',
-        'Optional private app to edit dishes & prices',
-      ],
-      de: [
-        'Mehrsprachige Karte + Allergenübersicht',
-        'Druckfertige QR-Aufsteller für Tisch & Schaufenster',
-        'QR-Aufsteller für verifizierte Kundenbewertungen',
-        'Eigenes Buchungssystem (0% Provision)',
-        'Optionale private App zum Bearbeiten von Preisen & Gerichten',
-      ],
+    foot: {
+      es: 'Presupuesto privado aparte según las necesidades de tu negocio.',
+      en: 'Private custom quote tailored to your business needs.',
+      de: 'Individuelles Angebot nach Bedarf deines Unternehmens.',
     },
     cta: {
-      es: 'PEDIR PRESUPUESTO QR',
-      en: 'ASK FOR QR QUOTE',
-      de: 'QR-ANGEBOT ANFRAGEN',
+      es: 'CONSULTAR NEXTCARE',
+      en: 'ASK ABOUT NEXTCARE',
+      de: 'NEXTCARE ANFRAGEN',
     },
-    variant: 'solution-card--cobalt',
-    waText: 'Hola Musa, me interesa una Carta Digital / Pack QR a medida para mi negocio.',
   },
   {
-    id: 'care',
-    tier: {
-      es: '04 · VISIBILIDAD LOCAL',
-      en: '04 · LOCAL VISIBILITY',
-      de: '04 · LOKALE SICHTBARKEIT',
+    id: 'nextool',
+    num: '02',
+    tag: {
+      es: 'AUTONOMÍA TOTAL',
+      en: 'FULL AUTONOMY',
+      de: 'VOLLE EIGENSTÄNDIGKEIT',
     },
-    badge: {
-      es: 'Soporte continuo',
-      en: 'Ongoing care',
-      de: 'Laufende Betreuung',
-    },
-    name: {
-      es: 'Visibilidad Local & Soporte',
-      en: 'Local Visibility & Care',
-      de: 'Lokale Sichtbarkeit & Betreuung',
-    },
-    oldPrice: '',
-    price: { es: 'Continuo', en: 'Ongoing', de: 'Laufend' },
-    note: {
-      es: 'Sin permanencia obligatoria',
-      en: 'No lock-in contracts',
-      de: 'Keine Mindestlaufzeit',
-    },
-    ideal: {
-      es: 'Ideal para negocios que quieren mejorar cada mes en buscadores y mapas locales.',
-      en: 'Ideal for businesses growing steadily in local search & maps.',
-      de: 'Ideal für Unternehmen, die in lokaler Suche & Karten stetig wachsen wollen.',
+    name: 'Nextool',
+    title: {
+      es: 'Panel o app privada para gestionar tu web tú mismo',
+      en: 'Private panel or app to manage your site yourself',
+      de: 'Eigenes Panel oder private App zur Selbstverwaltung',
     },
     desc: {
-      es: 'Acompañamiento continuo tras el lanzamiento: presencia en buscadores y mapas locales, actualizaciones de contenido y mejoras constantes.',
-      en: 'Ongoing post-launch care covering local search & maps presence, content updates, and steady improvements.',
-      de: 'Laufende Begleitung nach dem Launch: Pflege deines lokalen Profils, Inhaltsaktualisierungen und stetige Verbesserungen.',
+      es: 'Una herramienta privada hecha a medida para tu web personal o de negocio, desde la que puedes editar textos, fotos, precios o carta al instante y sin depender de nadie.',
+      en: 'A custom private tool built for your personal or business website, letting you update text, photos, prices, or your menu anytime without relying on anyone.',
+      de: 'Ein maßgeschneidertes privates Tool für deine persönliche oder geschäftliche Website, mit dem du Texte, Fotos, Preise oder deine Speisekarte jederzeit selbst änderst.',
     },
-    features: {
-      es: [
-        'Optimización de ficha local y visibilidad en tu zona',
-        'Monitorización de velocidad y disponibilidad 24/7',
-        'Cambios de contenido, fotos y nuevas secciones',
-        'Identidad impresa opcional (tarjetas y vinilos QR)',
-        'Acompañamiento directo 1:1 con Musa',
-      ],
-      en: [
-        'Local profile optimization & neighborhood visibility',
-        '24/7 uptime & speed monitoring',
-        'Content updates, photos & new sections',
-        'Optional print identity (QR cards & van wraps)',
-        'Direct 1:1 support with Musa',
-      ],
-      de: [
-        'Optimierung deines lokalen Profils & regionalen Sichtbarkeit',
-        '24/7-Überwachung von Ladezeit und Erreichbarkeit',
-        'Pflege von Texten, Fotos und neuen Bereichen',
-        'Optionale Print-Identität (QR-Visitenkarten & Fahrzeugfolien)',
-        'Persönliche 1:1-Betreuung durch Musa',
-      ],
+    foot: {
+      es: 'Presupuesto privado aparte según las necesidades de tu negocio.',
+      en: 'Private custom quote tailored to your business needs.',
+      de: 'Individuelles Angebot nach Bedarf deines Unternehmens.',
     },
     cta: {
-      es: 'CONSULTAR SOPORTE',
-      en: 'ASK ABOUT CARE',
-      de: 'BETREUUNG ANFRAGEN',
+      es: 'CONSULTAR NEXTOOL',
+      en: 'ASK ABOUT NEXTOOL',
+      de: 'NEXTOOL ANFRAGEN',
     },
-    variant: 'solution-card--ember',
-    waText: 'Hola Musa, quiero información sobre Visibilidad Local y mantenimiento continuo.',
+  },
+];
+
+export const EXTRA_SERVICES = [
+  {
+    id: 'menu-multiidioma',
+    num: '01',
+    title: {
+      es: 'Menú o carta digital en 3–4 idiomas con alérgenos',
+      en: 'Digital menu in 3–4 languages with allergens',
+      de: 'Digitale Speisekarte in 3–4 Sprachen mit Allergenen',
+    },
+    tag: {
+      es: 'HOSTELERÍA',
+      en: 'HOSPITALITY',
+      de: 'GASTRONOMIE',
+    },
+    desc: {
+      es: 'Carta digital clara, rápida y adaptable al móvil para bares y restaurantes, traducida a 3–4 idiomas con leyenda de alérgenos y opciones especiales.',
+      en: 'Clear, mobile-friendly digital menu for bars and restaurants, translated into 3–4 languages with allergen info and dietary options.',
+      de: 'Übersichtliche, mobiloptimierte digitale Speisekarte für Bars und Restaurants in 3–4 Sprachen inklusive Allergenen und besonderen Optionen.',
+    },
+    image: './brand/portfolio/tacos-marrakech-mockup.webp',
+    imageW: 1280,
+    imageH: 800,
+    imageAlt: {
+      es: 'Ejemplo real de web y carta digital multiidioma para restaurante en ordenador, tablet y móvil',
+      en: 'Real example of a multi-language digital menu website displayed across desktop, tablet, and phone',
+      de: 'Echtes Beispiel einer mehrsprachigen digitalen Speisekarten-Website auf Desktop, Tablet und Smartphone',
+    },
+  },
+  {
+    id: 'qr-mesa',
+    num: '02',
+    title: {
+      es: 'Diseño de QR de menú digital para mesas',
+      en: 'Table QR design for digital menus',
+      de: 'Tisch-QR-Design für digitale Speisekarten',
+    },
+    tag: {
+      es: 'IMPRESIÓN & QR',
+      en: 'PRINT & QR',
+      de: 'DRUCK & QR',
+    },
+    desc: {
+      es: 'Diseño listo para imprimir de expositores, pegatinas o soportes de mesa con el estilo de tu local para abrir tu carta al instante.',
+      en: 'Print-ready design for table stands, stickers, and holders matching your venue identity so guests open your menu instantly.',
+      de: 'Druckfertiges Design für Tischaufsteller, Sticker und Halter im Stil deines Lokals für den sofortigen Aufruf der Karte.',
+    },
+    image: './brand/portfolio/tacos-qr-2.webp',
+    imageW: 900,
+    imageH: 1200,
+    imageAlt: {
+      es: 'Expositor QR de menú digital colocado en mesa de restaurante',
+      en: 'Digital menu QR display stand on a restaurant table',
+      de: 'QR-Aufsteller für die digitale Speisekarte auf einem Restauranttisch',
+    },
+  },
+  {
+    id: 'qr-resenas',
+    num: '03',
+    title: {
+      es: 'Diseño de QR de reseñas y expositores',
+      en: 'Review QR codes & display stands',
+      de: 'QR-Design für Bewertungen & Aufsteller',
+    },
+    tag: {
+      es: 'REPUTACIÓN LOCAL',
+      en: 'LOCAL REPUTATION',
+      de: 'LOKALE REPUTATION',
+    },
+    desc: {
+      es: 'Expositores de mostrador y tarjetas de mesa con código QR directo para facilitar que tus clientes satisfechos dejen reseñas verificadas.',
+      en: 'Countertop displays and table cards with a direct QR code making it effortless for happy clients to leave verified reviews.',
+      de: 'Thekenaufsteller und Tischkarten mit direktem QR-Code, damit zufriedene Kunden mühelos verifizierte Bewertungen hinterlassen.',
+    },
+    image: './brand/portfolio/blessed-resena.webp',
+    imageW: 900,
+    imageH: 1200,
+    imageAlt: {
+      es: 'Expositor físico de mostrador con código QR para reseñas verificadas',
+      en: 'Physical countertop QR display stand for verified reviews',
+      de: 'Physischer Thekenaufsteller mit QR-Code für verifizierte Bewertungen',
+    },
+  },
+  {
+    id: 'qr-multilink',
+    num: '04',
+    title: {
+      es: 'Sistema multi-link en un único diseño QR',
+      en: 'Multi-link hub in a single QR design',
+      de: 'Multi-Link-System in einem einzigen QR-Design',
+    },
+    tag: {
+      es: 'TODO EN UNO',
+      en: 'ALL IN ONE',
+      de: 'ALLES IN EINEM',
+    },
+    desc: {
+      es: 'Reúne horarios, reservas, carta, mensajería directa, redes y reseñas en un único código QR limpio para escaparate, barra o mostrador.',
+      en: 'Bring opening hours, bookings, menu, direct messaging, socials, and reviews together inside one clean QR design for your window or counter.',
+      de: 'Bündle Öffnungszeiten, Buchungen, Karte, Direktnachricht, Social Media und Bewertungen in einem einzigen klaren QR-Design.',
+    },
+    image: './brand/portfolio/blessed-horario.webp',
+    imageW: 856,
+    imageH: 1200,
+    imageAlt: {
+      es: 'Cartel exterior con horarios y código QR de acceso multi-link',
+      en: 'Exterior opening hours poster featuring a multi-link QR code',
+      de: 'Außenplakat mit Öffnungszeiten und Multi-Link-QR-Code',
+    },
+  },
+  {
+    id: 'tarjetas-visita',
+    num: '05',
+    title: {
+      es: 'Tarjetas de visita de empresa o personal con QR',
+      en: 'Business & personal cards with QR code',
+      de: 'Firmen- oder persönliche Visitenkarten mit QR',
+    },
+    tag: {
+      es: 'IDENTIDAD FÍSICA',
+      en: 'PRINT IDENTITY',
+      de: 'PRINT-IDENTITÄT',
+    },
+    desc: {
+      es: 'Diseño profesional de tarjetas de visita listas para imprenta, con tu logotipo y un código QR que lleva directo a tu web o contacto.',
+      en: 'Print-ready business card design featuring your logo and a QR code linking straight to your website or contact details.',
+      de: 'Druckfertiges Visitenkartendesign mit deinem Logo und einem QR-Code direkt zu deiner Website oder deinem Kontakt.',
+    },
+    image: './brand/portfolio/ecuaplac-card-hand.webp',
+    imageW: 1024,
+    imageH: 765,
+    imageAlt: {
+      es: 'Tarjetas de visita corporativas con logotipo y código QR en mano',
+      en: 'Printed corporate business cards with logo and QR code in hand',
+      de: 'Gedruckte Firmenvisitenkarten mit Logo und QR-Code in der Hand',
+    },
+  },
+  {
+    id: 'branding-furgonetas',
+    num: '06',
+    title: {
+      es: 'Diseño y branding QR para furgonetas de empresa',
+      en: 'QR branding & wrap design for company vans',
+      de: 'QR-Design & Branding für Firmenfahrzeuge',
+    },
+    tag: {
+      es: 'FLOTA & VEHÍCULOS',
+      en: 'FLEET & VEHICLES',
+      de: 'FLOTTE & FAHRZEUGE',
+    },
+    desc: {
+      es: 'Preparamos el diseño visual y código QR de gran formato para rotular tus furgonetas o coches de empresa y convertir cada trayecto en visibilidad local.',
+      en: 'Large-format visual layout and QR design prepared for wrapping your company vans or cars, turning every drive into local visibility.',
+      de: 'Großformatiges Design und QR-Layout für die Beschriftung deiner Firmenwagen – damit jede Fahrt lokale Sichtbarkeit bringt.',
+    },
+    image: './brand/portfolio/ecuaplac-van-qr.webp',
+    imageW: 1024,
+    imageH: 544,
+    imageAlt: {
+      es: 'Furgoneta de empresa rotulada con identidad visual y código QR',
+      en: 'Company van wrapped with brand identity and direct QR code',
+      de: 'Firmenwagen mit Markenidentität und direktem QR-Code',
+    },
   },
 ];
 
@@ -747,7 +851,7 @@ export const PLAN_NOTES = [
       de: 'DOMAINVERWALTUNG',
     },
     text: {
-      es: 'El registro y renovación anual del dominio van siempre a tu nombre. Yo me encargo de toda la puesta en marcha para que no tengas que preocuparte de nada.',
+      es: 'El registro y la renovación anual del dominio van siempre a tu nombre. Yo me encargo de toda la puesta en marcha para que no tengas que preocuparte de nada.',
       en: 'Domain registration and annual renewal stay in your own name. I handle all setup so you never have to worry about a thing.',
       de: 'Registrierung und jährliche Verlängerung der Domain laufen immer auf deinen Namen. Ich übernehme die komplette Einrichtung, damit du dich um nichts kümmern musst.',
     },
@@ -755,14 +859,14 @@ export const PLAN_NOTES = [
   {
     mark: '*2',
     title: {
-      es: 'PEQUEÑOS AJUSTES',
-      en: 'SMALL UPDATES',
-      de: 'KLEINE ANPASSUNGEN',
+      es: 'PAGO ÚNICO Y EXTRAS PRIVADOS',
+      en: 'SINGLE PAYMENT & PRIVATE ADD-ONS',
+      de: 'EINMALZAHLUNG & PRIVATE EXTRAS',
     },
     text: {
-      es: 'En el Plan Business, cualquier ajuste puntual (textos, una foto nueva) está incluido si toma menos de 20 minutos. Para cambios mayores, acordamos antes un precio justo.',
-      en: 'In the Business Plan, quick tweaks (text or photo swaps under 20 min) are included. For larger features, we agree on a fair quote upfront.',
-      de: 'Im Business-Paket sind kleinere Anpassungen (Texte, ein neues Foto) unter 20 Minuten inklusive. Bei größeren Änderungen vereinbaren wir vorab einen fairen Preis.',
+      es: 'Los dos planes web son un pago único por proyecto, sin cuotas obligatorias ni permanencia. NextCare, Nextool y los servicios independientes se presupuestan en privado aparte según lo que necesites.',
+      en: 'Both web plans are a single payment per project with no mandatory fees or lock-in. NextCare, Nextool, and standalone services are quoted privately based on your needs.',
+      de: 'Beide Web-Pakete sind eine einmalige Projektzahlung ohne Pflichtabos oder Bindung. NextCare, Nextool und Einzelleistungen werden privat nach Bedarf angeboten.',
     },
   },
   {
@@ -773,9 +877,9 @@ export const PLAN_NOTES = [
       de: 'GESCHÄFTSBLICK',
     },
     text: {
-      es: 'No solo maqueto webs: me meto en tu negocio para que tu web, tu carta QR y tu ficha local trabajen juntos y conviertan visitas en clientes reales.',
-      en: 'I don’t just design pages: I align your website, QR menus, and local profile so every touchpoint turns visitors into real customers.',
-      de: 'Ich gestalte nicht nur Seiten: Ich stimme Website, QR-Speisekarte und lokales Profil so aufeinander ab, dass Besucher zu echten Kunden werden.',
+      es: 'No solo diseño páginas: alineo tu web, tus soportes QR y tu ficha local para que todos trabajen juntos y conviertan visitas en clientes reales.',
+      en: 'I don’t just design pages: I align your website, QR materials, and local profile so every touchpoint turns visitors into real customers.',
+      de: 'Ich gestalte nicht nur Seiten: Ich stimme Website, QR-Materialien und lokales Profil so aufeinander ab, dass Besucher zu echten Kunden werden.',
     },
   },
 ];
@@ -861,26 +965,38 @@ export const REVIEWS = [
 export const FAQS = [
   {
     q: {
-      es: '¿Qué es exactamente MyNext?',
-      en: 'What exactly is MyNext?',
-      de: 'Was genau ist MyNext?',
+      es: '¿Qué incluyen el Plan Básico (350€) y el Plan Business (500€)?',
+      en: 'What do the Basic Plan (350€) and Business Plan (500€) include?',
+      de: 'Was beinhalten das Basis-Paket (350€) und das Business-Paket (500€)?',
     },
     a: {
-      es: 'MyNext es mi estudio digital independiente en Palma de Mallorca. Diseño y desarrollo webs a medida para negocios locales, cartas digitales QR y herramientas propias. Cada proyecto nace desde cero adaptado a tu negocio real.',
-      en: 'MyNext is my independent digital studio in Palma de Mallorca. I design and build custom websites for local businesses, interactive QR menus, and bespoke tools from scratch.',
-      de: 'MyNext ist mein unabhängiges Digitalstudio in Palma de Mallorca. Ich gestalte und entwickle maßgeschneiderte Websites für lokale Betriebe, interaktive QR-Speisekarten und eigene Tools von Grund auf.',
+      es: 'Ambos son un pago único por proyecto, sin cuotas obligatorias ni permanencia. El Plan Básico (350€) cubre una web a medida de 2–3 secciones para lanzar rápido tu negocio local. El Plan Business (500€) amplía el proyecto con estrategia de marca, estructura multipágina y acompañamiento prioritario durante el lanzamiento.',
+      en: 'Both are a single payment per project with no mandatory fees or lock-in. The Basic Plan (350€) delivers a custom 2–3 section website to launch your local business fast. The Business Plan (500€) expands it with brand strategy, multi-page structure, and priority guidance through launch.',
+      de: 'Beide sind eine einmalige Projektzahlung ohne Pflichtabos oder Bindung. Das Basis-Paket (350€) bietet eine individuelle Website mit 2–3 Bereichen für den schnellen Start. Das Business-Paket (500€) erweitert dies um Markenstrategie, mehrseitige Struktur und persönliche Prioritätsbegleitung bis zum Start.',
     },
   },
   {
     q: {
-      es: '¿Por qué elegir MyNext frente a una agencia tradicional?',
-      en: 'Why choose MyNext over a traditional agency?',
-      de: 'Warum MyNext statt einer klassischen Agentur?',
+      es: '¿Cómo funcionan NextCare y Nextool después de entregar la web?',
+      en: 'How do NextCare and Nextool work after launch?',
+      de: 'Wie funktionieren NextCare und Nextool nach dem Launch?',
     },
     a: {
-      es: 'Porque hablas directamente conmigo, la persona que diseña y construye tu proyecto. Sin intermediarios, sin cadenas de correos y con decisiones rápidas y precios claros.',
-      en: 'Because you speak directly with the person designing and building your project. No middlemen, no endless email chains, fast decisions, and transparent pricing.',
-      de: 'Weil du direkt mit der Person sprichst, die dein Projekt gestaltet und umsetzt. Ohne Zwischenhändler, ohne endlose E-Mail-Ketten – dafür mit schnellen Entscheidungen und klaren Preisen.',
+      es: 'Son dos opciones privadas e independientes del plan web. Con NextCare me encargo del mantenimiento y las actualizaciones continuas por ti. Con Nextool te preparo un panel o app privada para gestionar tú mismo textos, fotos, precios o tu carta. En ambos casos preparamos un presupuesto privado aparte según lo que necesites.',
+      en: 'They are two optional private services separate from the web plan. With NextCare, I handle ongoing maintenance and updates for you. With Nextool, I build a private panel or app so you can manage copy, photos, prices, or your menu yourself. Both are quoted privately based on your needs.',
+      de: 'Beides sind optionale private Angebote unabhängig vom Web-Paket. Mit NextCare übernehme ich laufende Pflege und Aktualisierungen für dich. Mit Nextool erhältst du ein privates Panel oder eine eigene App, um Texte, Fotos, Preise oder deine Speisekarte selbst zu verwalten. Beide werden individuell und privat angeboten.',
+    },
+  },
+  {
+    q: {
+      es: '¿Puedo contratar un menú digital QR, tarjetas o diseño para furgonetas sin plan web?',
+      en: 'Can I book a digital QR menu, business cards, or van branding without a web plan?',
+      de: 'Kann ich eine digitale QR-Karte, Visitenkarten oder Fahrzeugdesign auch ohne Web-Paket buchen?',
+    },
+    a: {
+      es: 'Sí. Todos los servicios complementarios —carta digital multiidioma con alérgenos, QR de mesa, expositores de reseñas, sistema multi-link QR, tarjetas de visita y branding QR para furgonetas— se pueden contratar tanto junto a un plan web como de forma totalmente independiente, con presupuesto privado.',
+      en: 'Yes. Every extra service—multi-language digital menus with allergens, table QR stands, review displays, multi-link QR hubs, business cards, and van QR branding—can be booked alongside a web plan or completely standalone, with a private custom quote.',
+      de: 'Ja. Alle Zusatzleistungen – mehrsprachige digitale Speisekarte mit Allergenen, Tisch-QR-Aufsteller, Bewertungsdisplays, Multi-Link-QR-System, Visitenkarten und QR-Branding für Firmenfahrzeuge – sind sowohl mit einem Web-Paket als auch völlig unabhängig mit individuellem Angebot buchbar.',
     },
   },
   {
@@ -921,14 +1037,14 @@ export const FAQS = [
   },
   {
     q: {
-      es: '¿Qué ocurre una vez entregada la web?',
-      en: 'What happens after launch?',
-      de: 'Was passiert nach dem Launch der Website?',
+      es: '¿Por qué elegir MyNext frente a una agencia tradicional?',
+      en: 'Why choose MyNext over a traditional agency?',
+      de: 'Warum MyNext statt einer klassischen Agentur?',
     },
     a: {
-      es: 'Sigo disponible por videollamada o correo si necesitas actualizar precios, añadir fotos, crear nuevas secciones o imprimir nuevos soportes QR conforme crezca tu negocio.',
-      en: 'I remain a call or email away whenever you need to update pricing, add photos, launch new sections, or design print QR materials.',
-      de: 'Ich bleibe per Videocall oder E-Mail erreichbar, wenn du Preise aktualisieren, Fotos ergänzen, neue Bereiche hinzufügen oder neue QR-Materialien drucken möchtest.',
+      es: 'Porque hablas directamente conmigo, la persona que diseña y construye tu proyecto. Sin intermediarios, sin cadenas de correos y con decisiones rápidas y condiciones claras desde el primer día.',
+      en: 'Because you speak directly with the person designing and building your project. No middlemen, no endless email chains, fast decisions, and clear terms from day one.',
+      de: 'Weil du direkt mit der Person sprichst, die dein Projekt gestaltet und umsetzt. Ohne Zwischenhändler, ohne endlose E-Mail-Ketten – dafür mit schnellen Entscheidungen und klaren Konditionen ab dem ersten Tag.',
     },
   },
 ];
@@ -1362,3 +1478,20 @@ export function initScrollReveals() {
   );
   targets.forEach((el) => io.observe(el));
 }
+
+export function initExclusiveDetailsFallback(root = document) {
+  if (Object.hasOwn(HTMLDetailsElement.prototype, 'name')) return;
+  root.addEventListener(
+    'toggle',
+    (event) => {
+      const details = event.target;
+      if (!(details instanceof HTMLDetailsElement) || !details.open || !details.hasAttribute('name')) return;
+      const groupName = CSS.escape(details.getAttribute('name'));
+      root.querySelectorAll(`details[name="${groupName}"]`).forEach((other) => {
+        if (other !== details) other.open = false;
+      });
+    },
+    { capture: true },
+  );
+}
+

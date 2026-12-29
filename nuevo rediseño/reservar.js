@@ -7,6 +7,8 @@ import {
   CONTACT,
   PROJECTS,
   PLANS,
+  POST_LAUNCH_OPTIONS,
+  EXTRA_SERVICES,
   getSavedLang,
   initLangSwitcher,
   syncLangBadges,
@@ -110,13 +112,29 @@ function renderContextPill() {
   if (!pill) return;
   const params = new URLSearchParams(window.location.search);
   const planId = params.get('plan');
+  const serviceId = params.get('servicio');
   const slug = params.get('proyecto');
 
   if (planId) {
+    const label = lang === 'de' ? 'Thema' : lang === 'en' ? 'Topic' : 'Interés';
     const plan = PLANS.find((p) => p.id === planId);
     if (plan) {
-      const label = lang === 'de' ? 'Thema' : lang === 'en' ? 'Topic' : 'Interés';
       pill.textContent = `${label}: ${plan.name[lang] || plan.name.es}`;
+      pill.hidden = false;
+      return;
+    }
+    const postOpt = POST_LAUNCH_OPTIONS.find((o) => o.id === planId);
+    if (postOpt) {
+      pill.textContent = `${label}: ${postOpt.name}`;
+      pill.hidden = false;
+      return;
+    }
+  }
+  if (serviceId) {
+    const svc = EXTRA_SERVICES.find((s) => s.id === serviceId);
+    if (svc) {
+      const label = lang === 'de' ? 'Leistung' : lang === 'en' ? 'Service' : 'Servicio';
+      pill.textContent = `${label}: ${svc.title[lang] || svc.title.es}`;
       pill.hidden = false;
       return;
     }
