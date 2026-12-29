@@ -339,65 +339,6 @@ function initCarousels() {
     $('#portfolio-prev')?.addEventListener('click', () => stepPortfolio(-1));
     $('#portfolio-next')?.addEventListener('click', () => stepPortfolio(1));
   }
-
-  // Mobile horizontal process carousel tabs + arrows
-  const procTrack = $('#process-track');
-  const tabs = $$('.process-tab');
-  if (procTrack && tabs.length) {
-    const panels = $$('.process-panel', procTrack);
-    const setActiveTab = (idx) => {
-      tabs.forEach((t, i) => {
-        const active = i === idx;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-    };
-
-    const scrollToStep = (idx) => {
-      const target = panels[Math.max(0, Math.min(panels.length - 1, idx))];
-      if (target) {
-        procTrack.scrollTo({ left: target.offsetLeft - procTrack.offsetLeft - 18, behavior: 'smooth' });
-      }
-    };
-
-    tabs.forEach((t) => {
-      t.addEventListener('click', () => {
-        const idx = Number(t.getAttribute('data-step') || 0);
-        scrollToStep(idx);
-        setActiveTab(idx);
-      });
-    });
-
-    const getCurrentProcIndex = () => {
-      const left = procTrack.scrollLeft;
-      let best = 0;
-      let dist = Infinity;
-      panels.forEach((p, i) => {
-        const d = Math.abs(p.offsetLeft - procTrack.offsetLeft - 18 - left);
-        if (d < dist) {
-          dist = d;
-          best = i;
-        }
-      });
-      return best;
-    };
-
-    $('#process-prev')?.addEventListener('click', () => scrollToStep(getCurrentProcIndex() - 1));
-    $('#process-next')?.addEventListener('click', () => scrollToStep(getCurrentProcIndex() + 1));
-
-    let procTick = null;
-    procTrack.addEventListener(
-      'scroll',
-      () => {
-        if (procTick) return;
-        procTick = requestAnimationFrame(() => {
-          setActiveTab(getCurrentProcIndex());
-          procTick = null;
-        });
-      },
-      { passive: true },
-    );
-  }
 }
 
 function initProcessStackMotion() {
@@ -418,19 +359,6 @@ function initProcessStackMotion() {
   const LERP = 0.14;
 
   const step = () => {
-    // Only run sticky card depth compression on Desktop >= 1024px (Mobile uses horizontal carousel, Tablet uses 2x2 grid)
-    if (window.innerWidth < 1024) {
-      stateItems.forEach((item) => {
-        if (item.inner) {
-          item.inner.style.transform = '';
-          item.inner.style.opacity = '';
-        }
-        if (item.img) item.img.style.transform = '';
-      });
-      rafId = null;
-      return;
-    }
-
     const vh = window.innerHeight || 1;
     let active = false;
 

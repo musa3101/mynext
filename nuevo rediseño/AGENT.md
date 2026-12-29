@@ -11,7 +11,7 @@ Todos los archivos son HTML/CSS/ES Modules vanilla (sin frameworks pesados), com
 
 | Archivo | Propósito |
 | --- | --- |
-| `index.html` + `app.js` | Portada principal en 5 secciones (`#inicio` con banner cutout panorámico en escritorio y póster legible 2 líneas en móvil, `#sobre-mi`, `#proyectos` con 5 proyectos reales seleccionados en carrusel horizontal móvil + bento desktop/tablet, `#proceso` en carrusel horizontal móvil / grid 2×2 tablet / sticky stack desktop, `#contacto` con wordmark ancho completo, navegación+servicios, formulario compacto y franja legal). **Sin precios visibles en portada.** |
+| `index.html` + `app.js` | Portada principal en 5 secciones (`#inicio` con banner cutout panorámico en escritorio y póster legible 2 líneas en móvil, `#sobre-mi`, `#proyectos` con 5 proyectos reales seleccionados en carrusel horizontal móvil + bento desktop/tablet, `#proceso` en sticky stack vertical `100svh` con animación scroll en móvil, tablet y desktop, `#contacto` con wordmark ancho completo, navegación+servicios, formulario compacto y franja legal). **Sin precios visibles en portada.** |
 | `proyecto.html` + `proyecto.js` | Ficha corta y directa (`?slug=<slug>`, 5 proyectos reales verificados): mockup multidispositivo (Desktop + Tablet + Móvil), lista factual de servicios realizados, galería física ampliable `#img-zoom-dialog`, testimonio verificado y 2 proyectos relacionados. Aviso amigable si el slug no existe. |
 | `planes.html` + `planes.js` | Página separada de planes y precios (`280€`, `380€`, `A medida`, `Continuo`), notas `*1–*3`, garantías en lista editorial y 6 FAQ (`<details>`). |
 | `reservar.html` + `reservar.js` | Página de reservas con cabecera MyNext, menú móvil unificado `.mobile-drawer` y calendario Cal.com inline responsive (`mynextbymusa/primera-consulta-mynext`), sincronizado con el tema (`dark`+`#F15B21` sobre Azul Oscuro / `light`+`#7C3AED` sobre Pomelo-Rosa), pantalla de agradecimiento tras reservar (`bookingSuccessful` / `bookingSuccessfulV2`) y botón para volver a la web principal. |
@@ -32,9 +32,10 @@ Todos los archivos son HTML/CSS/ES Modules vanilla (sin frameworks pesados), com
 - **Anti-píldora**: solo `.mc-pill` se reserva para CTAs principales. El selector `ES / EN`, redes del footer y el sello isotipo van limpios sin caja ni píldora.
 
 ## 4. Movimiento y UI
-- **Carruseles horizontales en móvil (`<=767px`)**: proyectos y pasos de proceso con `scroll-snap-type: x mandatory` + controles táctiles/botones (`#portfolio-prev/next`, `.process-tab`), reduciendo la altura móvil de `12.950 px` a `~6.950 px`.
-- **Tablet (`768–1023px`)**: proyecto destacado a 2 columnas + grid 2×2 en `#proceso`.
-- **Desktop (`>=1024px`)**: proyecto destacado bento 2 columnas + sticky stacking de `#proceso` con interpolación `lerp`.
+- **Carrusel horizontal en móvil (`<=767px`)**: sección `#proyectos` con `scroll-snap-type: x mandatory` + controles táctiles/botones (`#portfolio-prev/next`).
+- **Sección `#proceso` (`CONSULTORÍA · ARQUITECTURA · DISEÑO & CREACIÓN · DESPEGUE`)**: sticky stacking vertical `100svh` con interpolación `lerp` en móvil, tablet y escritorio (replicando el efecto scroll vertical de la web de referencia).
+- **Tablet (`768–1023px`)**: proyecto destacado bento a 2 columnas.
+- **Desktop (`>=1024px`)**: proyecto destacado bento 2 columnas y layouts completos.
 - **Menú móvil `.mobile-drawer` unificado en los 7 HTML**: entrada/salida en top-layer con `@starting-style`, `transition-behavior: allow-discrete`, fallback `[data-closing]`, gesto **swipe derecha** y bloqueo de scroll con `html:has(dialog[open])`.
 
 ## 5. Despliegue de Preview (Cloudflare Pages)
