@@ -1,16 +1,29 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
+  <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <title>Planes y Precios — MyNext by Musa</title>
-  <meta name="description" content="Tarifas claras y transparentes de MyNext by Musa: Plan Básico (280€), Plan Business (380€), Cartas Digitales QR y SEO Local. Sin letra pequeña." />
+  <meta name="description" content="Tarifas claras y transparentes de MyNext by Musa: Plan Básico (280€), Plan Business (380€), Cartas Digitales QR y Visibilidad Local. Sin letra pequeña." />
   <link rel="icon" type="image/svg+xml" href="/brand/favicon/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="/brand/favicon/favicon.ico" />
   <link rel="apple-touch-icon" href="/brand/favicon/apple-touch-icon.png" />
   <link rel="preload" href="/brand/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/brand/fonts/PlusJakartaSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mynext-v3-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        var p = new URLSearchParams(window.location.search).get('lang');
+        var s = localStorage.getItem('mynext-v3-lang') || localStorage.getItem('mynext-v2-lang');
+        var nav = (navigator.language || '').slice(0, 2).toLowerCase();
+        var l = (p === 'es' || p === 'en' || p === 'de') ? p : (s === 'es' || s === 'en' || s === 'de') ? s : (nav === 'de' || nav === 'en' ? nav : 'es');
+        document.documentElement.lang = l;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -34,11 +47,13 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
-          <span data-lang-badge="es" class="is-current">ES</span>
-          <span class="lang-sep">/</span>
-          <span data-lang-badge="en">EN</span>
-        </button>
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language / Sprache">
+          <button type="button" class="lang-btn is-current" data-lang-btn="es" aria-pressed="true">ES</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+        </div>
 
         <button type="button" id="mobile-menu-open" class="mobile-burger" aria-label="Abrir menú" aria-controls="mobile-nav-dialog" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -65,11 +80,13 @@
         <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="150" height="34" />
         <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="150" height="34" />
         <div class="mobile-drawer__top-actions">
-          <button type="button" id="lang-toggle-mobile" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
-            <span data-lang-badge="es" class="is-current">ES</span>
-            <span class="lang-sep">/</span>
-            <span data-lang-badge="en">EN</span>
-          </button>
+          <div class="lang-toggle" role="group" aria-label="Idioma / Language / Sprache">
+            <button type="button" class="lang-btn is-current" data-lang-btn="es" aria-pressed="true">ES</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+          </div>
           <button type="button" id="mobile-menu-close" class="drawer-close" aria-label="Cerrar menú" autofocus>✕</button>
         </div>
       </div>
@@ -104,10 +121,10 @@
           <h1 class="display-h2 services-title" data-i18n="planes.title">PLANES Y PRECIOS CLAROS</h1>
           <div class="services-subgrid">
             <p class="body-copy" data-i18n="planes.p1">
-              Sin sorpresas ni presupuestos inflados de agencia. Trabajas directamente conmigo y el 100% del código y dominio quedan a tu nombre.
+              Sin sorpresas ni presupuestos inflados de agencia. Trabajas directamente conmigo y el 100% de tu web y dominio quedan a tu nombre.
             </p>
             <p class="body-copy" data-i18n="planes.p2">
-              Elige el plan que mejor encaje con tu negocio o reserva una llamada si necesitas una carta QR, una app propia o algo a medida.
+              Elige el plan que mejor encaje con tu negocio o reserva una llamada si necesitas una carta QR, una aplicación propia o algo a medida.
             </p>
           </div>
         </div>
@@ -120,7 +137,7 @@
           <div class="included-strip__items">
             <span data-i18n="planes.inc1">Diseño 100% desde cero</span>
             <span data-i18n="planes.inc2">Carga ultrarrápida</span>
-            <span data-i18n="planes.inc3">Mobile-First iOS / Android</span>
+            <span data-i18n="planes.inc3">Adaptable a móvil, tablet y ordenador</span>
             <span data-i18n="planes.inc4">Trato directo 1:1 con Musa</span>
           </div>
         </div>

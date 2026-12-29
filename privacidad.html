@@ -1,11 +1,27 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
+  <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mynext-v3-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        var p = new URLSearchParams(location.search).get('lang');
+        var l = (p === 'es' || p === 'en' || p === 'de') ? p
+          : (localStorage.getItem('mynext-v3-lang') || localStorage.getItem('mynext-v2-lang'));
+        if (l !== 'es' && l !== 'en' && l !== 'de') {
+          var n = (navigator.language || '').toLowerCase();
+          l = n.indexOf('de') === 0 ? 'de' : (n.indexOf('en') === 0 ? 'en' : 'es');
+        }
+        document.documentElement.lang = l;
+      } catch (e) {}
+    })();
+  </script>
   <title>Política de Privacidad — MyNext by Musa</title>
-  <meta name="description" content="Política de Privacidad de MyNext by Musa (Musa Abdul, DNI 55237858T). Cómo tratamos tus consultas y reservas de cita mediante Cal.com conforme al RGPD y LOPDGDD." />
+  <meta name="description" content="Política de Privacidad de MyNext by Musa (Musa Abdul, DNI 55237858T). Cómo tratamos tus consultas y reservas de cita en nuestra plataforma de agenda de citas integrada conforme al RGPD y LOPDGDD." />
   <link rel="icon" type="image/svg+xml" href="/brand/favicon/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="/brand/favicon/favicon.ico" />
   <link rel="apple-touch-icon" href="/brand/favicon/apple-touch-icon.png" />
@@ -34,11 +50,13 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
-          <span data-lang-badge="es" class="is-current">ES</span>
-          <span class="lang-sep">/</span>
-          <span data-lang-badge="en">EN</span>
-        </button>
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language / Sprache">
+          <button type="button" class="lang-btn is-current" data-lang-btn="es" aria-pressed="true">ES</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+        </div>
 
         <button type="button" id="mobile-menu-open" class="mobile-burger" aria-label="Abrir menú" aria-controls="mobile-nav-dialog" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -65,11 +83,13 @@
         <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="150" height="34" />
         <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="150" height="34" />
         <div class="mobile-drawer__top-actions">
-          <button type="button" id="lang-toggle-mobile" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
-            <span data-lang-badge="es" class="is-current">ES</span>
-            <span class="lang-sep">/</span>
-            <span data-lang-badge="en">EN</span>
-          </button>
+          <div class="lang-toggle" role="group" aria-label="Idioma / Language / Sprache">
+            <button type="button" class="lang-btn is-current" data-lang-btn="es" aria-pressed="true">ES</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+          </div>
           <button type="button" id="mobile-menu-close" class="drawer-close" aria-label="Cerrar menú" autofocus>✕</button>
         </div>
       </div>
@@ -109,7 +129,7 @@
         <p class="eyebrow-lead is-mono-kicker" data-i18n="priv.kicker">◊◊ RGPD · LOPDGDD · PROTECCIÓN DE DATOS</p>
         <h1 id="legal-heading" class="display-h2 case-hero__title legal-hero__title" data-i18n="priv.title">POLÍTICA DE PRIVACIDAD</h1>
         <p class="eyebrow-lead case-hero__summary legal-hero__summary" data-i18n="priv.lead">
-          Información clara y honesta sobre cómo tratamos los datos personales que compartes al escribirnos o al reservar una cita a través de Cal.com.
+          Información clara y honesta sobre cómo tratamos los datos personales que compartes al escribirnos o al reservar una cita mediante nuestra plataforma de agenda de citas integrada.
         </p>
 
         <nav class="legal-nav" aria-label="Documentos legales">
@@ -143,7 +163,7 @@
             </p>
             <ul class="legal-doc__list">
               <li class="body-copy" data-i18n="priv.s2.li1">Nos escribes mediante el formulario de contacto de la web, correo electrónico o llamada telefónica para solicitar información o presupuesto.</li>
-              <li class="body-copy" data-i18n-html="priv.s2.li2">Reservas una primera consulta gratuita a través del calendario de <strong>Cal.com</strong> (<a href="https://cal.com/mynextbymusa/primera-consulta-mynext" target="_blank" rel="noopener noreferrer">cal.com/mynextbymusa/primera-consulta-mynext</a>) para coordinar fecha, hora y enlace de videollamada.</li>
+              <li class="body-copy" data-i18n-html="priv.s2.li2">Reservas una primera consulta gratuita a través de nuestra <strong>plataforma de agenda de citas integrada</strong> (<a href="https://cal.com/mynextbymusa/primera-consulta-mynext" target="_blank" rel="noopener noreferrer">enlace de agenda</a>) para coordinar fecha, hora y detalles de la videollamada.</li>
             </ul>
           </article>
 
@@ -174,7 +194,7 @@
               No vendemos, alquilamos ni cedemos tus datos personales a terceros con fines comerciales o publicitarios.
             </p>
             <p class="body-copy" data-i18n-html="priv.s5.p2">
-              Solo intervienen como encargados o proveedores técnicos estrictamente necesarios nuestra infraestructura de correo electrónico y <strong>Cal.com</strong> cuando reservas una cita en <a href="./reservar.html">reservar.html</a>, sujetos a garantías adecuadas de seguridad y confidencialidad.
+              Solo intervienen como encargados o proveedores técnicos estrictamente necesarios nuestra infraestructura de correo electrónico y la <strong>plataforma de agenda de citas integrada</strong> cuando reservas una cita en la <a href="./reservar.html">página de reservas</a>, sujetos a garantías adecuadas de seguridad y confidencialidad.
             </p>
           </article>
 

@@ -1,11 +1,27 @@
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
+  <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mynext-v3-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        var p = new URLSearchParams(location.search).get('lang');
+        var l = (p === 'es' || p === 'en' || p === 'de') ? p
+          : (localStorage.getItem('mynext-v3-lang') || localStorage.getItem('mynext-v2-lang'));
+        if (l !== 'es' && l !== 'en' && l !== 'de') {
+          var n = (navigator.language || '').toLowerCase();
+          l = n.indexOf('de') === 0 ? 'de' : (n.indexOf('en') === 0 ? 'en' : 'es');
+        }
+        document.documentElement.lang = l;
+      } catch (e) {}
+    })();
+  </script>
   <title>Política de Cookies — MyNext by Musa</title>
-  <meta name="description" content="Política de Cookies y almacenamiento local de MyNext by Musa. Cero cookies publicitarias: solo preferencias técnicas en localStorage y cookies técnicas de Cal.com al reservar cita." />
+  <meta name="description" content="Política de Cookies y almacenamiento técnico de MyNext by Musa. Cero cookies publicitarias: solo preferencias técnicas en el navegador y cookies técnicas de la plataforma de agenda de citas integrada." />
   <link rel="icon" type="image/svg+xml" href="/brand/favicon/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="/brand/favicon/favicon.ico" />
   <link rel="apple-touch-icon" href="/brand/favicon/apple-touch-icon.png" />
@@ -34,11 +50,13 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
-          <span data-lang-badge="es" class="is-current">ES</span>
-          <span class="lang-sep">/</span>
-          <span data-lang-badge="en">EN</span>
-        </button>
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language / Sprache">
+          <button type="button" class="lang-btn is-current" data-lang-btn="es" aria-pressed="true">ES</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+        </div>
 
         <button type="button" id="mobile-menu-open" class="mobile-burger" aria-label="Abrir menú" aria-controls="mobile-nav-dialog" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -65,11 +83,13 @@
         <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="150" height="34" />
         <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="150" height="34" />
         <div class="mobile-drawer__top-actions">
-          <button type="button" id="lang-toggle-mobile" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
-            <span data-lang-badge="es" class="is-current">ES</span>
-            <span class="lang-sep">/</span>
-            <span data-lang-badge="en">EN</span>
-          </button>
+          <div class="lang-toggle" role="group" aria-label="Idioma / Language / Sprache">
+            <button type="button" class="lang-btn is-current" data-lang-btn="es" aria-pressed="true">ES</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+          </div>
           <button type="button" id="mobile-menu-close" class="drawer-close" aria-label="Cerrar menú" autofocus>✕</button>
         </div>
       </div>
@@ -109,7 +129,7 @@
         <p class="eyebrow-lead is-mono-kicker" data-i18n="cook.kicker">◊◊ LSSI-CE ARTÍCULO 22.2 · ALMACENAMIENTO TÉCNICO</p>
         <h1 id="legal-heading" class="display-h2 case-hero__title legal-hero__title" data-i18n="cook.title">POLÍTICA DE COOKIES</h1>
         <p class="eyebrow-lead case-hero__summary legal-hero__summary" data-i18n="cook.lead">
-          Política honesta: cero publicidad comportamental, cero rastreo oculto. Solo almacenamiento técnico local para recordar tu tema e idioma, y cookies técnicas de Cal.com cuando reservas cita.
+          Política honesta: cero publicidad comportamental, cero rastreo oculto. Solo memoria técnica local para recordar tus preferencias y cookies técnicas de la plataforma de agenda de citas integrada cuando reservas.
         </p>
 
         <nav class="legal-nav" aria-label="Documentos legales">
@@ -125,24 +145,26 @@
         <div class="case-story__grid legal-doc__grid">
           <article class="case-story__card case-story__card--accent legal-doc__card">
             <span class="is-mono-kicker legal-doc__num" data-i18n="cook.s1.kicker">01 · ALMACENAMIENTO LOCAL TÉCNICO</span>
-            <h2 class="case-story__heading legal-doc__heading" data-i18n="cook.s1.title">Preferencias técnicas en localStorage</h2>
+            <h2 class="case-story__heading legal-doc__heading" data-i18n="cook.s1.title">Preferencias técnicas en el navegador</h2>
             <p class="body-copy" data-i18n="cook.s1.p1">
-              En la web principal (https://mynextbymusa.com) no utilizamos cookies publicitarias ni analíticas invasivas. Empleamos únicamente almacenamiento técnico local del navegador (localStorage), estrictamente necesario para recordar tus preferencias de interfaz:
+              En la web principal (https://mynextbymusa.com) no utilizamos cookies publicitarias ni analíticas invasivas. Empleamos únicamente almacenamiento técnico local y de sesión del navegador, estrictamente necesario para recordar tus preferencias de uso:
             </p>
             <ul class="legal-doc__list">
-              <li class="body-copy" data-i18n-html="cook.s1.li1"><code>mynext-v3-theme</code> — Guarda tu elección visual de modo Día / Noche (<code>light</code> / <code>dark</code>). No realiza perfilado ni tiene caducidad publicitaria.</li>
-              <li class="body-copy" data-i18n-html="cook.s1.li2"><code>mynext-v2-lang</code> — Guarda tu preferencia de idioma (<code>es</code> / <code>en</code>) al navegar entre páginas.</li>
+              <li class="body-copy" data-i18n-html="cook.s1.li1"><code>mynext-v3-theme</code> (localStorage) — Guarda tu elección visual de modo Día / Noche (<code>light</code> / <code>dark</code>). Sin perfilado ni caducidad publicitaria.</li>
+              <li class="body-copy" data-i18n-html="cook.s1.li2"><code>mynext-v3-lang</code> (localStorage) — Guarda tu preferencia de idioma (<code>es</code> / <code>en</code> / <code>de</code>) al navegar entre páginas y sincroniza pestañas abiertas.</li>
+              <li class="body-copy" data-i18n-html="cook.s1.li3"><code>mynext-v3-filter</code> (localStorage) — Recuerda el último filtro de proyectos seleccionado (<code>all</code>, <code>restauracion</code> o <code>negocios</code>).</li>
+              <li class="body-copy" data-i18n-html="cook.s1.li4"><code>mynext-v3-contact-draft</code> (sessionStorage) — Guarda temporalmente tu borrador del formulario de contacto (nombre, correo y mensaje) mientras navegas y se borra automáticamente al enviarlo.</li>
             </ul>
           </article>
 
           <article class="case-story__card legal-doc__card">
-            <span class="is-mono-kicker legal-doc__num" data-i18n="cook.s2.kicker">02 · COOKIES DE TERCEROS (CAL.COM)</span>
-            <h2 class="case-story__heading legal-doc__heading" data-i18n="cook.s2.title">Calendario de reservas en reservar.html</h2>
+            <span class="is-mono-kicker legal-doc__num" data-i18n="cook.s2.kicker">02 · COOKIES TÉCNICAS DE AGENDA</span>
+            <h2 class="case-story__heading legal-doc__heading" data-i18n="cook.s2.title">Calendario de la página de reservas</h2>
             <p class="body-copy" data-i18n-html="cook.s2.p1">
-              Únicamente cuando accedes e interactúas con el calendario incrustado de <strong>Cal.com</strong> en <a href="./reservar.html">reservar.html</a>, dicho servicio puede establecer cookies técnicas propias necesarias para mostrar tu zona horaria, gestionar la sesión de reserva y proteger el formulario frente a abusos automatizados.
+              Únicamente cuando accedes e interactúas con la <strong>plataforma de agenda de citas integrada</strong> en la <a href="./reservar.html">página de reservas</a>, dicho servicio puede establecer cookies técnicas propias necesarias para mostrar tu zona horaria, gestionar la sesión de reserva y proteger el formulario frente a abusos automatizados.
             </p>
             <p class="body-copy" data-i18n-html="cook.s2.p2">
-              Puedes consultar la política de privacidad de Cal.com en <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer">cal.com/privacy</a> o reservar escribiendo directamente a <a href="mailto:hola@mynextbymusa.com">hola@mynextbymusa.com</a> si prefieres no cargar el widget.
+              Puedes consultar la <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidad del proveedor de agenda</a> o reservar escribiendo directamente a <a href="mailto:hola@mynextbymusa.com">hola@mynextbymusa.com</a> si prefieres no cargar el calendario integrado.
             </p>
           </article>
 
@@ -153,7 +175,7 @@
               MyNext by Musa no instala píxeles de seguimiento comercial, redes publicitarias de retargeting ni cookies de publicidad comportamental en ninguna de sus páginas.
             </p>
             <p class="body-copy" data-i18n="cook.s3.p2">
-              Por este motivo, el almacenamiento técnico de preferencias de diseño e idioma está exento de consentimiento publicitario conforme al art. 22.2 de la LSSI-CE y las guías de la AEPD.
+              Por este motivo, el almacenamiento técnico de preferencias de diseño, idioma, filtro y borrador temporal está exento de consentimiento publicitario conforme al art. 22.2 de la LSSI-CE y las guías de la AEPD.
             </p>
           </article>
 
@@ -161,18 +183,18 @@
             <span class="is-mono-kicker legal-doc__num" data-i18n="cook.s4.kicker">04 · GESTIÓN EN NAVEGADORES</span>
             <h2 class="case-story__heading legal-doc__heading" data-i18n="cook.s4.title">Cómo gestionar o borrar cookies</h2>
             <p class="body-copy" data-i18n="cook.s4.p1">
-              Puedes permitir, bloquear o eliminar en cualquier momento tanto las cookies como los datos de localStorage desde la configuración de tu navegador:
+              Puedes permitir, bloquear o eliminar en cualquier momento tanto las cookies como los datos guardados localmente desde la configuración de tu navegador:
             </p>
             <ul class="legal-doc__list">
-              <li class="body-copy" data-i18n-html="cook.s4.li1"><strong>Safari:</strong> <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">support.apple.com (Safari)</a></li>
-              <li class="body-copy" data-i18n-html="cook.s4.li2"><strong>Google Chrome:</strong> <a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="noopener noreferrer">support.google.com (Chrome)</a></li>
-              <li class="body-copy" data-i18n-html="cook.s4.li3"><strong>Mozilla Firefox:</strong> <a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener noreferrer">support.mozilla.org (Firefox)</a></li>
-              <li class="body-copy" data-i18n-html="cook.s4.li4"><strong>Microsoft Edge:</strong> <a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer">support.microsoft.com (Edge)</a></li>
+              <li class="body-copy" data-i18n-html="cook.s4.li1"><strong>Safari:</strong> <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">ayuda de Safari</a></li>
+              <li class="body-copy" data-i18n-html="cook.s4.li2"><strong>Chrome:</strong> <a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="noopener noreferrer">ayuda de Chrome</a></li>
+              <li class="body-copy" data-i18n-html="cook.s4.li3"><strong>Firefox:</strong> <a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener noreferrer">ayuda de Firefox</a></li>
+              <li class="body-copy" data-i18n-html="cook.s4.li4"><strong>Edge:</strong> <a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer">ayuda de Edge</a></li>
             </ul>
           </article>
 
           <article class="case-story__card case-story__card--accent legal-doc__card legal-doc__cta">
-            <span class="is-mono-kicker legal-doc__num" data-i18n="legal.contact.kicker">05 · CONTACTO Y DOCUMENTOS</span>
+            <span class="is-mono-kicker legal-doc__num" data-i18n="cook.s5.kicker">05 · CONTACTO Y DOCUMENTOS</span>
             <h2 class="case-story__heading legal-doc__heading" data-i18n="cook.s5.title">Responsable y consultas</h2>
             <p class="body-copy" data-i18n-html="cook.s5.p1">
               Titular: <strong>Musa Abdul</strong> (DNI 55237858T) · Palma de Mallorca (Illes Balears), España. Escríbenos a <a href="mailto:hola@mynextbymusa.com">hola@mynextbymusa.com</a> o <a href="mailto:soporte@mynextbymusa.com">soporte@mynextbymusa.com</a>.
