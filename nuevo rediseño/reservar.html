@@ -111,67 +111,32 @@
   </dialog>
 
   <main id="main-content" class="booking-page">
-    <div class="mc-container">
-      <!-- ENCABEZADO COMPACTO -->
-      <section class="booking-hero" aria-labelledby="booking-heading">
-        <img src="./brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="section-watermark section-watermark--subhero logo-for-dark" aria-hidden="true" width="260" height="260" />
-        <img src="./brand/logos/Isotipo_P03C_Mono_Blanco.svg" alt="" class="section-watermark section-watermark--subhero logo-for-light" aria-hidden="true" width="260" height="260" />
-        <div class="booking-hero__top">
-          <span class="eyebrow-lead is-mono-kicker" data-i18n="bk.kicker">◊◊ PRIMERA CONSULTA GRATUITA</span>
-          <span id="booking-context-pill" class="case-result-pill" hidden></span>
+    <div class="mc-container booking-header-wrap">
+      <header class="booking-header">
+        <div class="booking-header__top">
+          <h1 id="booking-heading" class="display-h1 booking-title" data-i18n="bk.title">RESERVA TU CITA</h1>
+          <span id="booking-context-pill" class="booking-context" hidden></span>
         </div>
-        <h1 id="booking-heading" class="display-h1 booking-title" data-i18n="bk.title">RESERVA TU CITA CON MUSA</h1>
-        <p class="body-copy booking-lead" data-i18n="bk.lead">
-          Elige el día y la hora que mejor te venga para hablar directamente sobre tu negocio, sin compromiso y sin salir de nuestra web.
+        <p class="booking-lead" data-i18n="bk.lead">
+          Elige día y hora para hablar de tu proyecto.
         </p>
-        <div class="booking-meta-row">
-          <span class="case-sector-pill" data-i18n="bk.meta1">Videollamada o llamada</span>
-          <span class="case-sector-pill" data-i18n="bk.meta2">Sin compromiso</span>
-          <span class="case-sector-pill" data-i18n="bk.meta3">Trato directo 1:1 con Musa</span>
-        </div>
-      </section>
+      </header>
+    </div>
 
-      <!-- CALENDARIO INLINE RESPONSIVE -->
-      <section id="booking-calendar-section" class="booking-shell" aria-label="Calendario de reservas">
-        <div class="booking-shell__bar">
-          <span>
-            <span class="booking-status-dot" aria-hidden="true"></span>
-            <span data-i18n="bk.barTitle">Agenda en tiempo real · Palma de Mallorca (CET)</span>
-          </span>
-          <a href="https://cal.com/mynextbymusa/primera-consulta-mynext" target="_blank" rel="noopener noreferrer" data-i18n="bk.externalLink">
-            Abrir en ventana externa ↗
-          </a>
-        </div>
+    <!-- AGENDA A PANTALLA COMPLETA (Full-bleed en móvil, centrada en tablet/desktop) -->
+    <section id="booking-calendar-section" class="booking-stage" aria-label="Agenda de reservas">
+      <div id="my-cal-inline" aria-label="Agenda interactiva para reservar primera consulta"></div>
+    </section>
 
-        <div class="cal-embed-frame">
-          <div id="my-cal-inline" aria-label="Calendario interactivo para reservar primera consulta"></div>
-        </div>
-
-        <div class="booking-shell__foot">
-          <div class="booking-emails">
-            <span data-i18n="bk.emailHelp">¿Prefieres escribir?</span>
-            <a href="mailto:hola@mynextbymusa.com">hola@mynextbymusa.com</a>
-            <a href="mailto:soporte@mynextbymusa.com">soporte@mynextbymusa.com</a>
-          </div>
-          <button type="button" id="manual-confirm-btn" class="editorial-link" data-i18n="bk.alreadyBooked">
-            Ya he reservado mi cita ✓
-          </button>
-        </div>
-      </section>
-
-      <!-- PANTALLA DE AGRADECIMIENTO TRAS CONFIRMAR CITA -->
+    <!-- PANTALLA DE AGRADECIMIENTO TRAS CONFIRMAR CITA -->
+    <div class="mc-container booking-success-wrap">
       <section id="booking-success" class="booking-success" aria-live="polite" hidden>
         <div class="booking-success__icon" aria-hidden="true">✓</div>
-        <span class="eyebrow-lead is-mono-kicker" data-i18n="ok.kicker">◊◊ RESERVA CONFIRMADA</span>
         <h2 class="display-h2 booking-success__title" data-i18n="ok.title">¡GRACIAS POR RESERVAR!</h2>
         <p class="booking-success__text" data-i18n="ok.text">
-          Tu primera consulta ha quedado registrada. Revisa tu correo electrónico para ver los detalles de la cita y el enlace de conexión. ¡Qué ganas de hablar sobre tu proyecto!
+          Tu primera consulta ha quedado registrada. Revisa tu correo electrónico para ver los detalles de la cita y el enlace de conexión.
         </p>
         <div id="booking-success-details" class="booking-success__details" hidden></div>
-        <div class="booking-emails">
-          <a href="mailto:hola@mynextbymusa.com">hola@mynextbymusa.com</a>
-          <a href="mailto:soporte@mynextbymusa.com">soporte@mynextbymusa.com</a>
-        </div>
         <div class="booking-success__actions">
           <a href="./index.html" class="mc-pill">
             <span class="mc-pill__label" data-i18n="ok.homeBtn">VOLVER A LA WEB PRINCIPAL</span>
@@ -194,9 +159,9 @@
         <a href="./index.html" data-i18n="nav.home">INICIO</a>
         <a href="./index.html#proyectos" data-i18n="nav.projects">MIS PROYECTOS</a>
         <a href="./planes.html" data-i18n="nav.pricing">PRECIOS</a>
-        <a href="./aviso-legal.html">AVISO LEGAL</a>
-        <a href="./privacidad.html">PRIVACIDAD</a>
-        <a href="./cookies.html">COOKIES</a>
+        <a href="./aviso-legal.html" data-i18n="legal.aviso">AVISO LEGAL</a>
+        <a href="./privacidad.html" data-i18n="legal.privacidad">PRIVACIDAD</a>
+        <a href="./cookies.html" data-i18n="legal.cookies">COOKIES</a>
         <a href="mailto:hola@mynextbymusa.com">HOLA@MYNEXTBYMUSA.COM</a>
         <a href="mailto:soporte@mynextbymusa.com">SOPORTE@MYNEXTBYMUSA.COM</a>
       </div>
