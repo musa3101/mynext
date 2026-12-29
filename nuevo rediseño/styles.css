@@ -520,14 +520,14 @@ textarea {
    ========================================================================== */
 #mnx-safari-chrome-top {
   position: fixed;
-  top: 0;
+  top: -9px;
   left: 0;
   right: 0;
   width: 100%;
-  height: max(6px, env(safe-area-inset-top, 0px));
+  height: calc(14px + env(safe-area-inset-top, 0px));
   background-color: var(--bg);
   pointer-events: none;
-  z-index: 9999;
+  z-index: 101;
 }
 
 .site-header {
@@ -541,7 +541,9 @@ textarea {
   display: flex;
   align-items: center;
   background-color: var(--bg);
-  transition: transform 0.38s var(--ease-out), height 0.28s var(--ease-out), background-color 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  backdrop-filter: saturate(100%);
+  -webkit-backdrop-filter: saturate(100%);
+  transition: transform 0.38s var(--ease-out), height 0.28s var(--ease-out), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .site-header.is-sticky {
@@ -3081,11 +3083,11 @@ html[data-theme="light"] .tdnn__star {
   }
 
   .site-header {
-    height: 76px;
+    height: calc(76px + env(safe-area-inset-top, 0px));
   }
 
   .site-header.is-sticky {
-    height: 66px;
+    height: calc(66px + env(safe-area-inset-top, 0px));
   }
 
   .logo-desktop {
