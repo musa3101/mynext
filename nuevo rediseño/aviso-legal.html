@@ -3,6 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mynext-v3-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        var p = new URLSearchParams(location.search).get('lang');
+        var l = (p === 'es' || p === 'en' || p === 'de') ? p
+          : (localStorage.getItem('mynext-v3-lang') || localStorage.getItem('mynext-v2-lang'));
+        if (l !== 'es' && l !== 'en' && l !== 'de') {
+          var n = (navigator.language || '').toLowerCase();
+          l = n.indexOf('de') === 0 ? 'de' : (n.indexOf('en') === 0 ? 'en' : 'es');
+        }
+        document.documentElement.lang = l;
+      } catch (e) {}
+    })();
+  </script>
   <title>Aviso Legal — MyNext by Musa</title>
   <meta name="description" content="Aviso Legal de MyNext by Musa (Musa Abdul, DNI 55237858T) conforme al art. 10 de la LSSI-CE. Palma de Mallorca (Illes Balears), España." />
   <link rel="icon" type="image/svg+xml" href="./brand/favicon/favicon.svg" />
@@ -33,11 +49,13 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
-          <span data-lang-badge="es" class="is-current">ES</span>
-          <span class="lang-sep">/</span>
-          <span data-lang-badge="en">EN</span>
-        </button>
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language / Sprache">
+          <button type="button" class="lang-btn is-current" data-lang-btn="es" aria-pressed="true">ES</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+        </div>
 
         <button type="button" id="mobile-menu-open" class="mobile-burger" aria-label="Abrir menú" aria-controls="mobile-nav-dialog" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -64,11 +82,13 @@
         <img src="./brand/logos/Logo_Horizontal_Header_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="150" height="34" />
         <img src="./brand/logos/Logo_Horizontal_Header_Naranja_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="150" height="34" />
         <div class="mobile-drawer__top-actions">
-          <button type="button" id="lang-toggle-mobile" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
-            <span data-lang-badge="es" class="is-current">ES</span>
-            <span class="lang-sep">/</span>
-            <span data-lang-badge="en">EN</span>
-          </button>
+          <div class="lang-toggle" role="group" aria-label="Idioma / Language / Sprache">
+            <button type="button" class="lang-btn is-current" data-lang-btn="es" aria-pressed="true">ES</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+          </div>
           <button type="button" id="mobile-menu-close" class="drawer-close" aria-label="Cerrar menú" autofocus>✕</button>
         </div>
       </div>
@@ -153,7 +173,7 @@
             <span class="is-mono-kicker legal-doc__num" data-i18n="aviso.s3.kicker">03 · PROPIEDAD INTELECTUAL</span>
             <h2 class="case-story__heading legal-doc__heading" data-i18n="aviso.s3.title">Propiedad intelectual e industrial</h2>
             <p class="body-copy" data-i18n="aviso.s3.p1">
-              Todos los elementos propios de este sitio —incluidos el diseño visual, código fuente, arquitectura, textos, logotipos e isotipos de MyNext by Musa— pertenecen a Musa Abdul o cuentan con licencia legítima para su uso. Queda prohibida su reproducción, distribución o transformación con fines comerciales sin autorización previa y expresa.
+              Todos los elementos propios de este sitio —incluidos el diseño visual, arquitectura, textos, logotipos e isotipos de MyNext by Musa— pertenecen a Musa Abdul o cuentan con licencia legítima para su uso. Queda prohibida su reproducción, distribución o transformación con fines comerciales sin autorización previa y expresa.
             </p>
             <p class="body-copy" data-i18n="aviso.s3.p2">
               Las marcas, nombres comerciales y capturas pertenecientes a clientes o proyectos mostrados en el portfolio figuran únicamente a título demostrativo de los trabajos realizados y pertenecen a sus respectivos titulares.
@@ -167,7 +187,7 @@
               El titular procura mantener el sitio actualizado y disponible de forma continua, aunque no garantiza la ausencia absoluta de interrupciones técnicas, errores puntuales o fallos ajenos derivados de redes de telecomunicaciones o servicios externos.
             </p>
             <p class="body-copy" data-i18n="aviso.s4.p2">
-              Esta web puede incluir enlaces a páginas de proyectos de clientes o herramientas de terceros (como la agenda de reservas en Cal.com). El titular no ejerce control editorial sobre los contenidos o políticas de dichos sitios externos ni asume responsabilidad por su disponibilidad o contenido posterior.
+              Esta web puede incluir enlaces a páginas de proyectos de clientes o herramientas de terceros (como la plataforma de agenda de citas integrada). El titular no ejerce control editorial sobre los contenidos o políticas de dichos sitios externos ni asume responsabilidad por su disponibilidad o contenido posterior.
             </p>
           </article>
 

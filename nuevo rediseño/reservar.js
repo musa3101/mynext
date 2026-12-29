@@ -8,7 +8,7 @@ import {
   PROJECTS,
   PLANS,
   getSavedLang,
-  setSavedLang,
+  initLangSwitcher,
   syncLangBadges,
   initThemeToggle,
   initSmartHeader,
@@ -68,10 +68,34 @@ const I18N = {
     'ok.homeBtn': 'BACK TO MAIN WEBSITE',
     'ok.projectsBtn': 'VIEW MY PROJECTS',
   },
+  de: {
+    'nav.home': 'START',
+    'nav.about': 'ÜBER MICH',
+    'nav.projects': 'PROJEKTE',
+    'nav.process': 'ARBEITSWEISE',
+    'nav.pricing': 'PREISE ↗',
+    'nav.contact': 'KONTAKT',
+    'nav.back': 'ZUR WEBSITE',
+    'bk.kicker': '◊◊ KOSTENLOSES ERSTGESPRÄCH',
+    'bk.title': 'TERMIN MIT MUSA BUCHEN',
+    'bk.lead': 'Wähle Tag und Uhrzeit, die am besten passen, um direkt und unverbindlich über dein Projekt zu sprechen – direkt auf unserer Website.',
+    'bk.meta1': 'Video- oder Telefongespräch',
+    'bk.meta2': 'Unverbindlich',
+    'bk.meta3': 'Direkt 1:1 mit Musa',
+    'bk.barTitle': 'Verfügbarkeit in Echtzeit · Palma de Mallorca (CET)',
+    'bk.externalLink': 'In neuem Fenster öffnen ↗',
+    'bk.emailHelp': 'Lieber per E-Mail?',
+    'bk.alreadyBooked': 'Ich habe meinen Termin gebucht ✓',
+    'ok.kicker': '◊◊ TERMIN BESTÄTIGT',
+    'ok.title': 'VIELEN DANK FÜR DEINE BUCHUNG!',
+    'ok.text': 'Dein Erstgespräch ist reserviert. Schau in dein E-Mail-Postfach für die Termindetails und den Link zum Gespräch. Ich freue mich auf dein Projekt!',
+    'ok.homeBtn': 'ZURÜCK ZUR STARTSEITE',
+    'ok.projectsBtn': 'PROJEKTE ANSEHEN',
+  },
 };
 
 function applyLang() {
-  const dict = I18N[lang];
+  const dict = I18N[lang] || I18N.es;
   document.documentElement.lang = lang;
   $$('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
@@ -91,7 +115,8 @@ function renderContextPill() {
   if (planId) {
     const plan = PLANS.find((p) => p.id === planId);
     if (plan) {
-      pill.textContent = lang === 'es' ? `Interés: ${plan.name.es}` : `Topic: ${plan.name.en}`;
+      const label = lang === 'de' ? 'Thema' : lang === 'en' ? 'Topic' : 'Interés';
+      pill.textContent = `${label}: ${plan.name[lang] || plan.name.es}`;
       pill.hidden = false;
       return;
     }
@@ -99,7 +124,8 @@ function renderContextPill() {
   if (slug) {
     const proj = PROJECTS.find((p) => p.slug === slug);
     if (proj) {
-      pill.textContent = lang === 'es' ? `Referencia: ${proj.title}` : `Reference: ${proj.title}`;
+      const label = lang === 'de' ? 'Referenz' : lang === 'en' ? 'Reference' : 'Referencia';
+      pill.textContent = `${label}: ${proj.title}`;
       pill.hidden = false;
       return;
     }
@@ -240,51 +266,46 @@ window.addEventListener('message', (event) => {
   }
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-  const toggleLang = () => {
-    lang = lang === 'es' ? 'en' : 'es';
-    setSavedLang(lang);
-    applyLang();
-  };
+function syncCalThemeUI() {
+  if (bookingCompleted) return;
+  const theme = currentCalTheme();
+  const brandColor = currentCalBrandColor();
+  const ns = window.Cal?.ns?.['primera-consulta-mynext'];
+  if (ns) {
+    ns('ui', {
+      theme,
+      styles: { branding: { brandColor } },
+    });
+  }
+  const iframe = $('#my-cal-inline iframe');
+  if (iframe && iframe.src) {
+    try {
+      const url = new URL(iframe.src);
+      if (url.searchParams.get('theme') !== theme) {
+        url.searchParams.set('theme', theme);
+        iframe.src = url.toString();
+      }
+    } catch {
+      if (iframe.classList.contains('cal-fallback-iframe')) {
+        iframe.src = `${CONTACT.calUrl}?embed=true&theme=${theme}&layout=month_view`;
+      }
+    }
+  }
+}
 
-  initThemeToggle();
+document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle(() => {
+    setTimeout(syncCalThemeUI, 60);
+  });
+  initLangSwitcher((nextLang) => {
+    lang = nextLang;
+    applyLang();
+  });
   initSmartHeader();
   initDialogsAndDrawer();
   initScrollReveals();
 
-  $('#lang-toggle')?.addEventListener('click', toggleLang);
-  $('#lang-toggle-mobile')?.addEventListener('click', toggleLang);
   $('#manual-confirm-btn')?.addEventListener('click', () => showThankYou());
-
-  // Sync Cal.com theme & accent color smoothly whenever the floating toggle flips Navy/Pomelo-Rosa
-  $('#theme-toggle')?.addEventListener('click', () => {
-    if (bookingCompleted) return;
-    setTimeout(() => {
-      const theme = currentCalTheme();
-      const brandColor = currentCalBrandColor();
-      const ns = window.Cal?.ns?.['primera-consulta-mynext'];
-      if (ns) {
-        ns('ui', {
-          theme,
-          styles: { branding: { brandColor } },
-        });
-      }
-      const iframe = $('#my-cal-inline iframe');
-      if (iframe && iframe.src) {
-        try {
-          const url = new URL(iframe.src);
-          if (url.searchParams.get('theme') !== theme) {
-            url.searchParams.set('theme', theme);
-            iframe.src = url.toString();
-          }
-        } catch {
-          if (iframe.classList.contains('cal-fallback-iframe')) {
-            iframe.src = `${CONTACT.calUrl}?embed=true&theme=${theme}&layout=month_view`;
-          }
-        }
-      }
-    }, 60);
-  });
 
   applyLang();
   mountCalEmbed();

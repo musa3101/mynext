@@ -14,7 +14,19 @@
   <meta property="og:title" content="MyNext by Musa — Diseño y Desarrollo Web" />
   <meta property="og:description" content="Webs memorables y sistemas digitales a medida para negocios locales." />
   <meta property="og:image" content="./brand/favicon/og-shareicon.png" />
-
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mynext-v3-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        var p = new URLSearchParams(window.location.search).get('lang');
+        var s = localStorage.getItem('mynext-v3-lang') || localStorage.getItem('mynext-v2-lang');
+        var nav = (navigator.language || '').slice(0, 2).toLowerCase();
+        var l = (p === 'es' || p === 'en' || p === 'de') ? p : (s === 'es' || s === 'en' || s === 'de') ? s : (nav === 'de' || nav === 'en' ? nav : 'es');
+        document.documentElement.lang = l;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -38,11 +50,13 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
-          <span data-lang-badge="es" class="is-current">ES</span>
-          <span class="lang-sep">/</span>
-          <span data-lang-badge="en">EN</span>
-        </button>
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language / Sprache">
+          <button type="button" class="lang-btn is-current" data-lang-btn="es" aria-pressed="true">ES</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+        </div>
 
         <button type="button" id="mobile-menu-open" class="mobile-burger" aria-label="Abrir menú" aria-controls="mobile-nav-dialog" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -72,11 +86,13 @@
         <img src="./brand/logos/Logo_Horizontal_Header_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-dark" width="150" height="34" />
         <img src="./brand/logos/Logo_Horizontal_Header_Naranja_FondoOscuro.svg" alt="MyNext by Musa" class="drawer-logo logo-for-light" width="150" height="34" />
         <div class="mobile-drawer__top-actions">
-          <button type="button" id="lang-toggle-mobile" class="lang-toggle" aria-label="Cambiar idioma ES/EN">
-            <span data-lang-badge="es" class="is-current">ES</span>
-            <span class="lang-sep">/</span>
-            <span data-lang-badge="en">EN</span>
-          </button>
+          <div class="lang-toggle" role="group" aria-label="Idioma / Language / Sprache">
+            <button type="button" class="lang-btn is-current" data-lang-btn="es" aria-pressed="true">ES</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+          </div>
           <button type="button" id="mobile-menu-close" class="drawer-close" aria-label="Cerrar menú" autofocus>✕</button>
         </div>
       </div>
@@ -209,7 +225,7 @@
                 No soy una agencia llena de intermediarios ni trabajo con plantillas lentas. Hablas directamente conmigo desde la primera idea hasta el día en que tu web, tu carta QR o tus reservas empiezan a traer clientes reales.
               </p>
               <p class="body-copy" data-i18n="about.p2">
-                Me encargo del entorno digital completo: web, cartas interactivas con alérgenos e idiomas, códigos QR físicos para mesas y furgonetas, posicionamiento en Google Maps y propiedad 100% del código para ti.
+                Me encargo del entorno digital completo: web, cartas interactivas con alérgenos e idiomas, códigos QR físicos para mesas y furgonetas, visibilidad en buscadores y mapas locales y propiedad 100% del proyecto para ti.
               </p>
             </div>
             <div class="manifesto-seal">
@@ -233,8 +249,8 @@
           </div>
           <div class="metric-item">
             <span class="metric-item__val">5.0 ★</span>
-            <strong class="metric-item__label" data-i18n="metrics.m2.label">Valoración en Google Maps</strong>
-            <span class="metric-item__sub" data-i18n="metrics.m2.sub">Reseñas reales verificadas</span>
+            <strong class="metric-item__label" data-i18n="metrics.m2.label">Valoración en reseñas verificadas</strong>
+            <span class="metric-item__sub" data-i18n="metrics.m2.sub">Opiniones reales de clientes</span>
           </div>
           <div class="metric-item">
             <span class="metric-item__val">0€</span>
@@ -244,7 +260,7 @@
           <div class="metric-item">
             <span class="metric-item__val">100%</span>
             <strong class="metric-item__label" data-i18n="metrics.m4.label">Propiedad total</strong>
-            <span class="metric-item__sub" data-i18n="metrics.m4.sub">Código fuente, dominio y activos tuyos</span>
+            <span class="metric-item__sub" data-i18n="metrics.m4.sub">Web, dominio y activos a tu nombre</span>
           </div>
         </div>
       </div>
@@ -318,12 +334,15 @@
             <div class="process-panel__body">
               <div class="process-panel__left">
                 <p class="body-copy" data-i18n="p1.desc1">Todo proyecto empieza escuchando de verdad. Antes de tocar una pantalla, me siento contigo (en persona en Palma o por llamada) para entender cómo funciona tu negocio, quién es tu cliente y qué necesitas resolver: más reservas, una carta QR clara o una imagen que transmita confianza.</p>
-                <p class="body-copy" data-i18n="p1.desc2">Analizo tu ficha de Google Maps y tu competencia local para detectar oportunidades reales y definir un alcance claro y honesto desde el primer día.</p>
+                <p class="body-copy" data-i18n="p1.desc2">Analizo tu ficha local, tus reseñas y tu competencia cercana para detectar oportunidades reales y definir un alcance claro y honesto desde el primer día.</p>
                 <div class="process-divider"></div>
                 <ul class="process-deliverables" id="p1-list"></ul>
               </div>
               <div class="process-panel__right">
-                <img src="./brand/portfolio/blessed-barber-studio-mockup.webp" alt="Consultoría y web Blessed Barber Studio" width="1280" height="800" loading="lazy" />
+                <picture>
+                  <source media="(max-width: 767px)" srcset="./brand/portfolio/blessed-barber-studio-mockup-mobile.webp" type="image/webp" />
+                  <img src="./brand/portfolio/blessed-barber-studio-mockup.webp" alt="Consultoría y web Blessed Barber Studio" width="1280" height="800" loading="lazy" />
+                </picture>
               </div>
             </div>
           </div>
@@ -342,13 +361,16 @@
             </div>
             <div class="process-panel__body">
               <div class="process-panel__left">
-                <p class="body-copy" data-i18n="p2.desc1">Ordeno la estructura para que cualquier persona entienda en 3 segundos qué haces, dónde estás y dónde pulsar para reservar mesa, pedir cita o escribirte por WhatsApp sin rodeos.</p>
+                <p class="body-copy" data-i18n="p2.desc1">Ordeno la estructura para que cualquier persona entienda en 3 segundos qué haces, dónde estás y dónde pulsar para reservar mesa, pedir cita o enviarte un mensaje directo sin rodeos.</p>
                 <p class="body-copy" data-i18n="p2.desc2">Planifico también los idiomas, los alérgenos en hostelería y la conexión con el mundo físico: códigos QR de mesa, carteles exteriores, tarjetas o vinilos de flota.</p>
                 <div class="process-divider"></div>
                 <ul class="process-deliverables" id="p2-list"></ul>
               </div>
               <div class="process-panel__right">
-                <img src="./brand/portfolio/ecuaplac-mockup.webp" alt="Arquitectura digital e identidad Ecuaplac" width="1280" height="800" loading="lazy" />
+                <picture>
+                  <source media="(max-width: 767px)" srcset="./brand/portfolio/ecuaplac-mockup-mobile.webp" type="image/webp" />
+                  <img src="./brand/portfolio/ecuaplac-mockup.webp" alt="Arquitectura digital e identidad Ecuaplac" width="1280" height="800" loading="lazy" />
+                </picture>
               </div>
             </div>
           </div>
@@ -368,12 +390,15 @@
             <div class="process-panel__body">
               <div class="process-panel__left">
                 <p class="body-copy" data-i18n="p3.desc1">Diseño la identidad visual y construyo tu web desde cero, rápida, clara y pensada para convertir visitas en clientes. Cero plantillas lentas ni ataduras.</p>
-                <p class="body-copy" data-i18n="p3.desc2">Cuido cada transición, el contraste Día/Noche, la lectura en iPhone y Android y las herramientas a medida que necesites: desde apps para editar tu carta hasta sistemas propios de reservas.</p>
+                <p class="body-copy" data-i18n="p3.desc2">Cuido cada transición, el contraste Día/Noche, la lectura en móvil, tablet y ordenador y las herramientas a medida que necesites: desde paneles para editar tu carta hasta sistemas propios de reservas.</p>
                 <div class="process-divider"></div>
                 <ul class="process-deliverables" id="p3-list"></ul>
               </div>
               <div class="process-panel__right">
-                <img src="./brand/portfolio/buon-appetito-mockup.webp" alt="Diseño web Restaurante Buon Appetito" width="1280" height="800" loading="lazy" />
+                <picture>
+                  <source media="(max-width: 767px)" srcset="./brand/portfolio/buon-appetito-mockup-mobile.webp" type="image/webp" />
+                  <img src="./brand/portfolio/buon-appetito-mockup.webp" alt="Diseño web Restaurante Buon Appetito" width="1280" height="800" loading="lazy" />
+                </picture>
               </div>
             </div>
           </div>
@@ -392,13 +417,16 @@
             </div>
             <div class="process-panel__body">
               <div class="process-panel__left">
-                <p class="body-copy" data-i18n="p4.desc1">Publico tu web lista para recibir clientes con dominio propio, conexión segura, carga ultrarrápida, presencia en Google Maps y reseñas verificadas.</p>
+                <p class="body-copy" data-i18n="p4.desc1">Publico tu web lista para recibir clientes con dominio propio, conexión segura, carga ultrarrápida, presencia en mapas locales y reseñas verificadas.</p>
                 <p class="body-copy" data-i18n="p4.desc2">El 100% de tu web y tus archivos son tuyos desde el primer día. Y después no desaparezco: sigo disponible por videollamada o correo para cambios, nuevos QR o mejoras futuras.</p>
                 <div class="process-divider"></div>
                 <ul class="process-deliverables" id="p4-list"></ul>
               </div>
               <div class="process-panel__right">
-                <img src="./brand/portfolio/tacos-marrakech-mockup.webp" alt="Despegue digital Tacos Marrakech" width="1280" height="800" loading="lazy" />
+                <picture>
+                  <source media="(max-width: 767px)" srcset="./brand/portfolio/tacos-marrakech-mockup-mobile.webp" type="image/webp" />
+                  <img src="./brand/portfolio/tacos-marrakech-mockup.webp" alt="Despegue digital Tacos Marrakech" width="1280" height="800" loading="lazy" />
+                </picture>
               </div>
             </div>
           </div>
@@ -443,12 +471,12 @@
     <!-- RESEÑAS VERIFICADAS (Deslizable en móvil + loop en desktop) -->
     <section id="resenas" class="reviews-section">
       <div class="mc-container reviews-head" data-reveal>
-        <p class="eyebrow-lead is-mono-kicker" data-i18n="reviews.eyebrow">◇◇ 5.0 ESTRELLAS EN GOOGLE MAPS</p>
+        <p class="eyebrow-lead is-mono-kicker" data-i18n="reviews.eyebrow">◇◇ 5.0 ESTRELLAS EN RESEÑAS VERIFICADAS</p>
         <h2 class="display-h2 reviews-title" data-i18n="reviews.title">
           LO QUE DICEN LOS NEGOCIOS QUE YA CONFÍAN EN MYNEXT
         </h2>
         <a href="https://maps.app.goo.gl/VE5ZqxShZFKaAs8M6" target="_blank" rel="noopener noreferrer" class="mc-pill mc-pill--inv">
-          <span class="mc-pill__label" data-i18n="reviews.cta">VER EN GOOGLE MAPS</span>
+          <span class="mc-pill__label" data-i18n="reviews.cta">VER RESEÑAS</span>
           <span class="mc-pill__arrow" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M13 5l7 7-7 7" />
@@ -474,13 +502,13 @@
       <div class="footer-left">
         <div class="footer-top-row">
           <div class="footer-socials" aria-label="Canales directos de contacto">
-            <a href="./reservar.html" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Cal.com — Reservar primera consulta">
+            <a href="./reservar.html" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Agenda — Reservar primera consulta">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
-              <span>Cal.com</span>
+              <span data-i18n="footer.linkAgenda">Agenda</span>
             </a>
-            <a href="https://maps.app.goo.gl/VE5ZqxShZFKaAs8M6" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Maps — Reseñas Google Maps MyNext">
+            <a href="https://maps.app.goo.gl/VE5ZqxShZFKaAs8M6" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="Reseñas verificadas de MyNext">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
-              <span>Maps</span>
+              <span data-i18n="footer.linkReviews">Reseñas</span>
             </a>
             <a href="mailto:hola@mynextbymusa.com" class="footer-icon-link" aria-label="Email — hola@mynextbymusa.com">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
@@ -488,7 +516,7 @@
             </a>
             <a href="tel:+34673109486" class="footer-icon-link" aria-label="Teléfono — +34 673 109 486">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-              <span>Teléfono</span>
+              <span data-i18n="footer.linkPhone">Teléfono</span>
             </a>
           </div>
           <div class="footer-iso-seal" title="MyNext by Musa · MNX-V2.0">
@@ -628,7 +656,7 @@
     <div class="mc-dialog__panel">
       <div class="mc-dialog__head">
         <div>
-          <p class="eyebrow-lead is-mono-kicker" aria-label="5 estrellas">★★★★★ · 5.0 GOOGLE MAPS</p>
+          <p class="eyebrow-lead is-mono-kicker" aria-label="5 estrellas" data-i18n="reviewModal.kicker">★★★★★ · 5.0 RESEÑAS VERIFICADAS</p>
           <h3 id="rd-name" class="mc-dialog__title"></h3>
           <p id="rd-company" class="body-copy"></p>
         </div>
@@ -640,7 +668,7 @@
       <div class="mc-dialog__foot">
         <span id="rd-result" class="meta-pill"></span>
         <a href="https://maps.app.goo.gl/VE5ZqxShZFKaAs8M6" target="_blank" rel="noopener noreferrer" class="mc-pill">
-          <span class="mc-pill__label">GOOGLE MAPS</span>
+          <span class="mc-pill__label" data-i18n="reviewModal.cta">VER RESEÑAS</span>
           <span class="mc-pill__arrow" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M13 5l7 7-7 7" />

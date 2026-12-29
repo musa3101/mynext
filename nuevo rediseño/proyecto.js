@@ -3,12 +3,13 @@ import {
   $,
   $$,
   getSavedLang,
-  setSavedLang,
   initThemeToggle,
   initSmartHeader,
   initDialogsAndDrawer,
   initScrollReveals,
+  initLangSwitcher,
   syncLangBadges,
+  renderProjectPicture,
 } from './data.js';
 
 let lang = getSavedLang();
@@ -62,6 +63,30 @@ const uiCopy = {
     'legal.privacidad': 'PRIVACY',
     'legal.cookies': 'COOKIES',
   },
+  de: {
+    skip: 'Zum Hauptinhalt springen',
+    'nav.home': 'START',
+    'nav.about': 'ÜBER MICH',
+    'nav.projects': 'PROJEKTE',
+    'nav.process': 'ARBEITSWEISE',
+    'nav.pricing': 'PREISE ↗',
+    'nav.contact': 'KONTAKT',
+    'back.projects': 'PROJEKTE',
+    'back.all': '← ALLE PROJEKTE',
+    'btn.visit': 'LIVE-WEBSITE ANSEHEN',
+    'btn.similar': 'ÄHNLICHES PROJEKT ANFRAGEN →',
+    'btn.pricing': 'PAKETE & PREISE ↗',
+    'deliv.kicker': '◊◊ UMSETZUNG',
+    'deliv.title': 'WAS WIR UMGESETZT HABEN',
+    'related.kicker': '◊◊ WEITER ENTDECKEN',
+    'related.title': 'WEITERE ECHTE PROJEKTE',
+    'related.all': 'ALLE ANSEHEN (5) →',
+    'card.viewCase': 'DETAILS ANSEHEN →',
+    'notfound.notice': 'Das gesuchte Projekt ist nicht mehr im Portfolio enthalten. Wir zeigen dir unser erstes Referenzprojekt.',
+    'legal.aviso': 'IMPRESSUM',
+    'legal.privacidad': 'DATENSCHUTZ',
+    'legal.cookies': 'COOKIES',
+  },
 };
 
 function getCurrentProject() {
@@ -76,7 +101,7 @@ function getCurrentProject() {
 
 function render() {
   const { project, notFound } = getCurrentProject();
-  const dict = uiCopy[lang];
+  const dict = uiCopy[lang] || uiCopy.es;
   syncLangBadges(lang);
 
   $$('[data-i18n]').forEach((el) => {
@@ -95,11 +120,20 @@ function render() {
   $('#cp-live-btn').href = project.url;
   $('#cp-wa-btn').href = `./reservar.html?proyecto=${encodeURIComponent(project.slug)}`;
 
+  const coverMobile = $('#cp-cover-mobile');
+  if (coverMobile) {
+    coverMobile.srcset = project.imageMobile || project.image;
+  }
   const cover = $('#cp-cover-img');
   cover.src = project.image;
   cover.width = project.imageW || 1280;
   cover.height = project.imageH || 800;
-  cover.alt = `${project.title} — Mockup Desktop, Tablet y Móvil`;
+  cover.alt =
+    lang === 'de'
+      ? `${project.title} — Vorschau auf Desktop, Tablet und Smartphone`
+      : lang === 'en'
+        ? `${project.title} — Desktop, tablet & mobile preview`
+        : `${project.title} — Vista en ordenador, tablet y móvil`;
 
   $('#cp-services').innerHTML = project.services[lang]
     .map((item) => `<li class="deliverable-card">${item}</li>`)
@@ -150,7 +184,7 @@ function render() {
       (p) => `
       <a href="./proyecto.html?slug=${p.slug}" class="case-card">
         <div class="case-card__media">
-          <img src="${p.image}" alt="${p.title}" width="${p.imageW || 1280}" height="${p.imageH || 800}" loading="lazy" />
+          ${renderProjectPicture(p, { eager: false, alt: p.title })}
         </div>
         <div class="case-card__tags">
           <span class="case-sector-pill">${p.sector[lang]}</span>
@@ -169,14 +203,10 @@ function render() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const toggleLang = () => {
-    lang = lang === 'es' ? 'en' : 'es';
-    setSavedLang(lang);
+  initLangSwitcher((nextLang) => {
+    lang = nextLang;
     render();
-  };
-  $('#lang-toggle')?.addEventListener('click', toggleLang);
-  $('#lang-toggle-mobile')?.addEventListener('click', toggleLang);
-
+  });
   initThemeToggle();
   initSmartHeader();
   initDialogsAndDrawer();
