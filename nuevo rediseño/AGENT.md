@@ -11,40 +11,41 @@ Todos los archivos son HTML/CSS/ES Modules vanilla (sin frameworks pesados), com
 
 | Archivo | Propósito |
 | --- | --- |
-| `index.html` + `app.js` | Portada principal en 5 secciones (`#inicio` con banner cutout `MYNEXT BY MUSA`, `#sobre-mi` sin píldora de ubicación, `#proyectos`, `#proceso` con 4 tarjetas sticky al scroll con lerp suave, `#contacto`), reseñas verificadas de Google Maps y carruseles clicables que vuelven arriba (`data-back-top`). **Sin precios visibles en portada.** |
-| `proyecto.html` + `proyecto.js` | Ficha individual de cada proyecto (`?slug=<slug>`), abierta en pestaña nueva (`target="_blank"`). Detalla el trabajo real detrás de cada cliente (cartas con alérgenos, idiomas, QR de mesa/reseñas, tarjetas, vinilado de furgoneta, galería ampliable `#img-zoom-dialog`, testimonio y proyectos relacionados). |
+| `index.html` + `app.js` | Portada principal en 5 secciones (`#inicio` con banner cutout panorámico en escritorio y póster legible 2 líneas en móvil, `#sobre-mi`, `#proyectos` con 5 proyectos reales seleccionados en carrusel horizontal móvil + bento desktop/tablet, `#proceso` en carrusel horizontal móvil / grid 2×2 tablet / sticky stack desktop, `#contacto` con wordmark ancho completo, navegación+servicios, formulario compacto y franja legal). **Sin precios visibles en portada.** |
+| `proyecto.html` + `proyecto.js` | Ficha corta y directa (`?slug=<slug>`, 5 proyectos reales verificados): mockup multidispositivo (Desktop + Tablet + Móvil), lista factual de servicios realizados, galería física ampliable `#img-zoom-dialog`, testimonio verificado y 2 proyectos relacionados. Aviso amigable si el slug no existe. |
 | `planes.html` + `planes.js` | Página separada de planes y precios (`280€`, `380€`, `A medida`, `Continuo`), notas `*1–*3`, garantías en lista editorial y 6 FAQ (`<details>`). |
 | `reservar.html` + `reservar.js` | Página de reservas con cabecera MyNext, menú móvil unificado `.mobile-drawer` y calendario Cal.com inline responsive (`mynextbymusa/primera-consulta-mynext`), sincronizado con el tema (`dark`+`#F15B21` sobre Azul Oscuro / `light`+`#7C3AED` sobre Pomelo-Rosa), pantalla de agradecimiento tras reservar (`bookingSuccessful` / `bookingSuccessfulV2`) y botón para volver a la web principal. |
-| `data.js` | Fuente única de datos (10 proyectos reales sin jerga técnica, planes, notas, reseñas, FAQs, contacto con `hola@mynextbymusa.com` y `consulta@mynextbymusa.com`) y helpers compartidos (tema por defecto `'light'` con clave `mynext-v3-theme`, idioma ES/EN, header inteligente con deadzone de 8px, drawer/modales animados con swipe-to-dismiss y fallback `[data-closing]`, `initScrollReveals`). |
-| `styles.css` | Sistema visual completo con tokens de doble tema (`data-theme="light"` **default**: Azul Oscuro `#061B2E` + Naranja `#F15B21` / `data-theme="dark"`: Pomelo-Rosa `#F5B2C0` + Violeta `#7C3AED`), marcas de agua mono de doble contraste, estética editorial anti-píldora, layouts responsive (`390px`, `768px`, `1440px`) y sticky stacking compatible con iOS Safari (`overflow-x: clip`, **nunca** `overflow-x: hidden`). |
-| `brand/` | Activos oficiales extraídos del ZIP `MNX-V2.0 NEW BRAND BRIEF- LOGO`: `logos/` (variantes Naranja, Lavanda, Cobalto, Mono, Isotipo `P03C`, Avatar circular, Wordmark), `fonts/` (`Space Grotesk`, `Plus Jakarta Sans`, `JetBrains Mono`) y `favicon/`. |
+| `aviso-legal.html`, `privacidad.html`, `cookies.html` + `legal.js` | Páginas legales completas ES/EN conformes a LSSI-CE y RGPD (titular: Musa Abdul, DNI `55237858T`, Palma de Mallorca, correos `hola@mynextbymusa.com` y `soporte@mynextbymusa.com`, almacenamiento técnico `mynext-v3-theme` y `Cal.com`). |
+| `data.js` | Fuente única de datos (5 proyectos verificados con `services[]` factuales sin jerga ni nombres de herramientas externas, planes, notas, 5 reseñas reales verificadas, FAQs, contacto con `hola@mynextbymusa.com` y `soporte@mynextbymusa.com`) y helpers compartidos. |
+| `styles.css` | Sistema visual completo con fuentes WOFF2 precargadas (`Space Grotesk`, `Plus Jakarta Sans`, `JetBrains Mono`), contraste AA/AAA verificado por Lighthouse (`--inv-accent: #B3390B` / `#D8B4FE`), doble tema (`light` Azul Oscuro `#061B2E` + Naranja / `dark` Pomelo-Rosa `#F5B2C0` + Violeta), marcas de agua `0.10–0.13`, header con logo horizontal en todos los tamaños y layouts propios para móvil (`overflow-x: clip`), tablet y escritorio. |
+| `brand/` | Activos oficiales `MNX-V2.0`: `logos/` (variantes Naranja, Lavanda, Cobalto, Mono, Isotipo `P03C`, Wordmark), `fonts/` (`.woff2` optimizadas + `.ttf` respaldo), `portfolio/` (mockups multidispositivo `1280×800` WebP y fotos físicas reales) y `favicon/`. |
 
 ## 3. Identidad visual y temas (MNX-V2.0)
 - **Modo Día (por defecto al entrar, `html[data-theme="light"]`, clave `localStorage: mynext-v3-theme`) — Logo NARANJA + Fondo AZUL OSCURO MARINO**:
-  - Base `#061B2E` (inspirado en el navy de referencia `mobile_navy.png`), tinta hielo `#F4F8FC` (`17.64:1`, AAA), acento `#F15B21` (`5.26:1`, AA) / `#FF703B` (`6.41:1`, AA+).
-  - Bandas invertidas (`#proceso`, `#resenas`) en `#EEF4FA` claro con tinta azul oscuro y marcas de agua `*_Mono_Negro.svg`; marquees en `#F15B21` con tinta `#061B2E` e isotipo `Isotipo_P03C_Mono_Negro.svg`.
-  - Logos limpios sin caja (`_Naranja_FondoOscuro.svg` sobre `#061B2E` y marcas de agua `*_Mono_Blanco.svg`).
+  - Base `#061B2E`, texto `#D9E4EF`, acento `#F15B21` / `#FF824D`.
+  - Bandas invertidas (`#proceso`, `#resenas`) en `#EEF4FA` con tinta azul oscuro y `--inv-accent: #B3390B` (`5.46:1` AA+).
+  - Logos limpios sin caja (`_Naranja_FondoOscuro.svg` sobre `#061B2E`, visible en tamaño completo también en header móvil) y marcas de agua `*_Mono_Blanco.svg` (`0.105–0.13`).
 - **Modo Noche (toggle, `html[data-theme="dark"]`) — Logo VIOLETA + Fondo POMELO-ROSA**:
-  - Base `#F5B2C0` (Pomelo tirando a rosa, variante propia del rosa pastel de referencia `desktop_rosa.png`), tinta `#1B0D2E` (`10.71:1`, AAA), acento `#7C3AED` / `#5B21B6` (`5.24:1`, AA).
-  - Bandas invertidas (`#proceso`, `#resenas`) y marquees en `#1B0D2E` con acento `#C4B5FD` / `#F5B2C0` y marcas de agua `*_Mono_Blanco.svg` (isotipo `Lavanda_FondoOscuro` en marquees oscuros).
-  - Logos limpios sin caja (`_Lavanda_FondoClaro.svg` sobre `#F5B2C0` y marcas de agua `*_Mono_Negro.svg`).
-- **Marcas de agua arquitectónicas**: SVGs mono oficiales de doble contraste (`*_Mono_Blanco.svg` sobre Azul Oscuro, `*_Mono_Negro.svg` sobre Pomelo-Rosa, invertidas en los paneles `#proceso`) en baja opacidad (`0.04–0.065`) y `pointer-events: none` en `#sobre-mi`, `#proyectos`, `#proceso`, banner de planes, drawer móvil y cabeceras de subpáginas.
-- **Anti-píldora**: solo `.mc-pill` se reserva para CTAs principales. Filtros son pestañas con subrayado; etiquetas de proyectos, pasos de proceso, reseñas, tecnologías y metas de reserva usan tipografía monoespaciada limpia separada por `·`. Sin píldora `"Palma de Mallorca"` en el inicio.
+  - Base `#F5B2C0`, tinta `#1B0D2E`, cuerpo `#2A1640`, acento `#4C1D95` / `#7C3AED`.
+  - Bandas invertidas (`#proceso`, `#resenas`) y marquees en `#1B0D2E` con acento `#D8B4FE` y marcas de agua `*_Mono_Blanco.svg`.
+  - Logos limpios sin caja (`_Lavanda_FondoClaro.svg` sobre `#F5B2C0`) y marcas de agua `*_Mono_Negro.svg`.
+- **Anti-píldora**: solo `.mc-pill` se reserva para CTAs principales. El selector `ES / EN`, redes del footer y el sello isotipo van limpios sin caja ni píldora.
 
 ## 4. Movimiento y UI
-- **Menú móvil `.mobile-drawer` unificado en los 4 HTML**: entrada/salida en top-layer con `@starting-style`, `transition-behavior: allow-discrete`, `overlay`, fallback `[data-closing]` + `getAnimations()` (Safari/Firefox), stagger en los 6 enlaces, bloqueo de scroll con `html:has(dialog[open])` y gesto **swipe derecha** para cerrar.
-- **Modales `.mc-dialog`**: animación suave `scale(0.95) -> 1` + fade.
-- **Scroll fluido**: `[data-reveal]` progresivo con CSS `animation-timeline: view()` + fallback `IntersectionObserver`, stack sticky de `#proceso` con interpolación `lerp` (se detiene solo al reposar, 0% CPU en idle) y header inteligente con deadzone de `8px`.
+- **Carruseles horizontales en móvil (`<=767px`)**: proyectos y pasos de proceso con `scroll-snap-type: x mandatory` + controles táctiles/botones (`#portfolio-prev/next`, `.process-tab`), reduciendo la altura móvil de `12.950 px` a `~6.950 px`.
+- **Tablet (`768–1023px`)**: proyecto destacado a 2 columnas + grid 2×2 en `#proceso`.
+- **Desktop (`>=1024px`)**: proyecto destacado bento 2 columnas + sticky stacking de `#proceso` con interpolación `lerp`.
+- **Menú móvil `.mobile-drawer` unificado en los 7 HTML**: entrada/salida en top-layer con `@starting-style`, `transition-behavior: allow-discrete`, fallback `[data-closing]`, gesto **swipe derecha** y bloqueo de scroll con `html:has(dialog[open])`.
 
 ## 5. Despliegue de Preview (Cloudflare Pages)
 - Rama aislada: **`origin/preview-rediseno`**
 - URL pública de prueba (no indexada): `https://preview-rediseno.mynextbymusa.pages.dev/`
 - Protección obligatoria en `preview-rediseno`:
-  - `<meta name="robots" content="noindex, nofollow" />` en todos los HTML.
+  - `<meta name="robots" content="noindex, nofollow" />` en los 7 HTML (`index`, `proyecto`, `planes`, `reservar`, `aviso-legal`, `privacidad`, `cookies`).
   - `public/robots.txt` con `Disallow: /`.
-  - `public/_headers` con `X-Robots-Tag: noindex, nofollow` y CSP que permite Cal.com (`https://cal.com` y `https://app.cal.com`).
+  - `public/_headers` con `X-Robots-Tag: noindex, nofollow` y CSP que permite Cal.com (`https://cal.com`, `https://app.cal.com`) y `https://static.cloudflareinsights.com`.
   - `public/_redirects` vacío (sin redirección a producción).
-- Proceso: copiar `nuevo rediseño/` a un `git worktree` temporal de `preview-rediseno`, copiar `brand/` a `public/brand/`, reescribir `./brand/` → `/brand/`, actualizar `vite.config.ts` (`rollupOptions.input` con los 4 HTML: `index`, `proyecto`, `planes`, `reservar`), verificar `npm run build`, commitear y `git push origin preview-rediseno`.
+- Proceso: copiar `nuevo rediseño/` a un `git worktree` temporal de `preview-rediseno`, copiar `brand/` a `public/brand/`, reescribir `./brand/` → `/brand/`, actualizar `vite.config.ts` (`rollupOptions.input` con los 7 HTML), verificar `npm run build`, commitear y `git push origin preview-rediseno`.
 
 ## 6. Reglas importantes
 - Responder siempre en **español**.
