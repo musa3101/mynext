@@ -1752,8 +1752,8 @@ function initMain() {
               const safeClientName = escapeHtml(clientName);
               const safeClientEmail = escapeHtml(clientEmail);
               successMsg.innerHTML = isEs
-                ? `¡Gracias, ${safeClientName}! Hemos recibido tu propuesta.<br><span class="text-xs text-white/70 font-normal">Te hemos enviado un correo de confirmación a <strong>${safeClientEmail}</strong>. Nos pondremos en contacto contigo muy pronto.</span>`
-                : `Thank you, ${safeClientName}! We received your proposal.<br><span class="text-xs text-white/70 font-normal">We sent a confirmation email to <strong>${safeClientEmail}</strong>. We will get in touch with you very soon.</span>`;
+                ? `¡Gracias, ${safeClientName}! Hemos recibido tu propuesta.<br><span class="text-xs text-white/70 font-normal">Nos pondremos en contacto contigo muy pronto en <strong>${safeClientEmail}</strong>.</span>`
+                : `Thank you, ${safeClientName}! We received your proposal.<br><span class="text-xs text-white/70 font-normal">We will get in touch with you very soon at <strong>${safeClientEmail}</strong>.</span>`;
 
               const formParent = formElement.parentElement;
               if (formParent) formParent.appendChild(successMsg);
