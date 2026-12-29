@@ -518,24 +518,35 @@ textarea {
 /* ==========================================================================
    1. HEADER
    ========================================================================== */
+#mnx-safari-chrome-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: max(6px, env(safe-area-inset-top, 0px));
+  background-color: var(--bg);
+  pointer-events: none;
+  z-index: 9999;
+}
+
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 92px;
+  height: calc(92px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
   z-index: 100;
   display: flex;
   align-items: center;
-  background: transparent;
-  transition: transform 0.38s var(--ease-out), height 0.28s var(--ease-out), background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  background-color: var(--bg);
+  transition: transform 0.38s var(--ease-out), height 0.28s var(--ease-out), background-color 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .site-header.is-sticky {
-  height: 76px;
-  background: var(--header-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  height: calc(76px + env(safe-area-inset-top, 0px));
+  background-color: var(--bg);
   border-bottom: 1px solid var(--line);
   box-shadow: 0 12px 32px -18px rgba(17, 38, 54, 0.28);
 }
@@ -4183,7 +4194,7 @@ html[data-theme="light"] .tdnn__star {
   min-height: calc(100svh - 170px);
   overflow: hidden;
   border-radius: 18px;
-  background: #FFFFFF;
+  background: #EFE8DA;
   box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.45);
 }
 
