@@ -1168,13 +1168,60 @@ const THEME_CHROME = {
   dark: { bg: '#F5B2C0', colorScheme: 'light' },
 };
 
-function applyThemeChrome(theme) {
+const THEME_COOKIE = 'mnx_theme';
+
+function readThemeCookie() {
+  try {
+    const match = document.cookie.match(/(?:^|;\s*)mnx_theme=(dark|light)(?:;|$)/);
+    return match ? match[1] : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeThemeCookie(mode) {
+  try {
+    document.cookie = `${THEME_COOKIE}=${mode}; path=/; max-age=31536000; SameSite=Lax`;
+  } catch {
+    /* ignore cookie restrictions */
+  }
+}
+
+function ensureSafariTopSentinel(bg, forceRepaint = false) {
+  if (!document.body) return;
+  let el = document.getElementById('mnx-safari-chrome-top');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'mnx-safari-chrome-top';
+    el.setAttribute('aria-hidden', 'true');
+    document.body.prepend(el);
+  }
+  el.style.backgroundColor = bg;
+  if (forceRepaint) {
+    // Safari 26/27 caches top-bar sampled color until the fixed element leaves the render tree
+    el.style.display = 'none';
+    void el.offsetHeight;
+    const header = document.getElementById('site-header');
+    if (header) {
+      header.style.backgroundColor = bg;
+      void header.offsetHeight;
+    }
+    window.requestAnimationFrame(() => {
+      el.style.display = 'block';
+    });
+  }
+}
+
+function applyThemeChrome(theme, forceSafariRepaint = false) {
   const mode = theme === 'dark' ? 'dark' : 'light';
   const { bg, colorScheme } = THEME_CHROME[mode];
   const root = document.documentElement;
   root.setAttribute('data-theme', mode);
   root.style.colorScheme = colorScheme;
   root.style.backgroundColor = bg;
+  if (document.body) {
+    document.body.style.backgroundColor = bg;
+  }
 
   if (document.head) {
     document.head.querySelectorAll('meta[name="theme-color"]').forEach((node) => node.remove());
@@ -1184,28 +1231,46 @@ function applyThemeChrome(theme) {
     meta.setAttribute('content', bg);
     document.head.appendChild(meta);
   }
+
+  ensureSafariTopSentinel(bg, forceSafariRepaint);
   return mode;
 }
 
 export function initThemeToggle(onThemeChange) {
   const btn = $('#theme-toggle');
-  const readMode = () => (safeGet(window.localStorage, THEME_KEY) === 'dark' ? 'dark' : 'light');
+  const readMode = () => {
+    const stored = safeGet(window.localStorage, THEME_KEY);
+    if (stored === 'dark' || stored === 'light') return stored;
+    const fromCookie = readThemeCookie();
+    if (fromCookie === 'dark' || fromCookie === 'light') {
+      safeSet(window.localStorage, THEME_KEY, fromCookie);
+      return fromCookie;
+    }
+    return 'light';
+  };
 
-  const syncFromStorage = (notify = true) => {
+  const persistMode = (mode) => {
+    safeSet(window.localStorage, THEME_KEY, mode);
+    writeThemeCookie(mode);
+  };
+
+  const syncFromStorage = (notify = true, forceRepaint = false) => {
     const prev = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-    const next = applyThemeChrome(readMode());
+    const next = readMode();
+    persistMode(next);
+    applyThemeChrome(next, forceRepaint || next !== prev);
     if (btn) btn.setAttribute('aria-pressed', String(next === 'dark'));
     if (notify && next !== prev) onThemeChange?.(next);
   };
 
-  syncFromStorage(false);
+  syncFromStorage(false, true);
 
   if (btn) {
     btn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       const next = current === 'light' ? 'dark' : 'light';
-      safeSet(window.localStorage, THEME_KEY, next);
-      applyThemeChrome(next);
+      persistMode(next);
+      applyThemeChrome(next, true);
       btn.setAttribute('aria-pressed', String(next === 'dark'));
       onThemeChange?.(next);
     });
@@ -1213,14 +1278,16 @@ export function initThemeToggle(onThemeChange) {
 
   window.addEventListener('storage', (e) => {
     if (e.key !== THEME_KEY) return;
-    const next = applyThemeChrome(e.newValue === 'dark' ? 'dark' : 'light');
+    const next = e.newValue === 'dark' ? 'dark' : 'light';
+    writeThemeCookie(next);
+    applyThemeChrome(next, true);
     if (btn) btn.setAttribute('aria-pressed', String(next === 'dark'));
     onThemeChange?.(next);
   });
 
-  window.addEventListener('pageshow', () => syncFromStorage(true));
+  window.addEventListener('pageshow', () => syncFromStorage(true, true));
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') syncFromStorage(true);
+    if (document.visibilityState === 'visible') syncFromStorage(true, true);
   });
 }
 
