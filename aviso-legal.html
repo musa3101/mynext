@@ -4,11 +4,20 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" id="mnx-theme-color" content="#061B2E" />
   <script>
     (function () {
       try {
         var t = localStorage.getItem('mynext-v3-theme');
-        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        var theme = t === 'dark' ? 'dark' : 'light';
+        var root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        var bg = theme === 'dark' ? '#F5B2C0' : '#061B2E';
+        root.style.colorScheme = theme === 'dark' ? 'light' : 'dark';
+        root.style.backgroundColor = bg;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', bg);
         var p = new URLSearchParams(location.search).get('lang');
         var l = (p === 'es' || p === 'en' || p === 'de') ? p
           : (localStorage.getItem('mynext-v3-lang') || localStorage.getItem('mynext-v2-lang'));
@@ -16,7 +25,7 @@
           var n = (navigator.language || '').toLowerCase();
           l = n.indexOf('de') === 0 ? 'de' : (n.indexOf('en') === 0 ? 'en' : 'es');
         }
-        document.documentElement.lang = l;
+        root.lang = l;
       } catch (e) {}
     })();
   </script>

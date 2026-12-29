@@ -57,6 +57,7 @@ Todos los archivos son HTML/CSS/ES Modules vanilla (sin frameworks pesados), com
   3. Tarjetas del carrusel de reseñas.
   4. Diálogos modales y calendario interactivo.
 - **`.mc-pill`** se usa **únicamente** para CTAs principales.
+- **Integridad de logotipos**: nunca colocar isotipos pequeños sueltos junto a textos o coordenadas ni duplicarlos en el pie de página debajo del wordmark principal; los logotipos oficiales se muestran únicamente íntegros en header, drawer móvil y wordmark del footer (además de las marcas de agua sutiles de fondo). Las coordenadas de Palma (`39.5696° N, 2.6502° E`) van separadas en los datos de ubicación del footer.
 
 ## 4. Movimiento, UI y compatibilidad de navegador
 - **Carrusel horizontal en móvil (`<=767px`)**: sección `#proyectos` con `scroll-snap-type: x mandatory` + controles táctiles/botones (`#portfolio-prev/next`).
@@ -67,7 +68,8 @@ Todos los archivos son HTML/CSS/ES Modules vanilla (sin frameworks pesados), com
 - **Soporte de navegador (features *Newly Available* de Modern Web Guidance)**: se utilizan de forma progresiva `<details name="...">` (acordeón exclusivo en FAQ de `planes.html`), `::details-content`, `interpolate-size` y `@container`. Cada mejora incluye un fallback ligero sin dependencias externas (por ejemplo, `initExclusiveDetailsFallback()` feature-detected en `data.js` usando `Object.hasOwn(HTMLDetailsElement.prototype, 'name')` y `[data-closing]` / `IntersectionObserver` para transiciones y reveals) garantizando degradación limpia en navegadores anteriores.
 
 ## 5. Memoria persistente de la web (y sincronización entre pestañas)
-Todas las páginas incluyen un script inline en `<head>` que restaura tema e idioma antes del primer pintado (sin parpadeos) y `data.js` gestiona las claves técnicas con `try/catch` (compatible con navegación privada en Safari):
+Todas las páginas incluyen un script inline en `<head>` que restaura tema, `color-scheme`, fondo raíz, `<meta name="theme-color">` e idioma antes del primer pintado (sin parpadeos) y `data.js` gestiona las claves técnicas con `try/catch` (compatible con navegación privada en Safari):
+- **Sincronización de navegador/iOS (`theme-color` y `color-scheme`)**: todos los HTML incluyen `<meta name="color-scheme" content="dark light">` y `<meta name="theme-color" id="mnx-theme-color">` actualizado antes del primer pintado y recreado dinámicamente en `data.js` (`#061B2E` + `color-scheme: dark` en Modo Día `light`; `#F5B2C0` + `color-scheme: light` en Modo Noche `dark`), además de resincronizarse en `storage`, `pageshow` (bfcache de iOS Safari) y `visibilitychange`.
 - **`localStorage['mynext-v3-theme']`**: tema elegido (`light` Azul Oscuro / `dark` Pomelo-Rosa), sincronizado en tiempo real entre pestañas mediante evento `storage`.
 - **`localStorage['mynext-v3-lang']`**: idioma elegido (`es` / `en` / `de`), con prioridad `URL ?lang=` → `mynext-v3-lang` → migración desde `mynext-v2-lang` → `navigator.language` → `'es'`, sincronizado entre pestañas.
 - **`localStorage['mynext-v3-filter']`**: último filtro de proyectos seleccionado (`all` / `hospitality` / `local`).

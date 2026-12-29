@@ -4,6 +4,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" id="mnx-theme-color" content="#061B2E" />
   <title>Reservar Primera Consulta — MyNext by Musa</title>
   <meta name="description" content="Reserva tu primera consulta gratuita con MyNext by Musa directamente en el calendario, sin salir de nuestra web." />
   <link rel="icon" type="image/svg+xml" href="/brand/favicon/favicon.svg" />
@@ -15,12 +17,19 @@
     (function () {
       try {
         var t = localStorage.getItem('mynext-v3-theme');
-        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        var theme = t === 'dark' ? 'dark' : 'light';
+        var root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        var bg = theme === 'dark' ? '#F5B2C0' : '#061B2E';
+        root.style.colorScheme = theme === 'dark' ? 'light' : 'dark';
+        root.style.backgroundColor = bg;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', bg);
         var p = new URLSearchParams(window.location.search).get('lang');
         var s = localStorage.getItem('mynext-v3-lang') || localStorage.getItem('mynext-v2-lang');
         var nav = (navigator.language || '').slice(0, 2).toLowerCase();
         var l = (p === 'es' || p === 'en' || p === 'de') ? p : (s === 'es' || s === 'en' || s === 'de') ? s : (nav === 'de' || nav === 'en' ? nav : 'es');
-        document.documentElement.lang = l;
+        root.lang = l;
       } catch (e) {}
     })();
   </script>
