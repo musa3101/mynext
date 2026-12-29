@@ -272,8 +272,10 @@ export async function onRequestPost(context: EventContext<Env, any, any>): Promi
 
   let emailDelivered = false;
   let emailErrorDetail = '';
+  let emailProvider = 'none';
 
   if (resendApiKey) {
+    emailProvider = 'resend';
     try {
       const resendRes = await fetch('https://api.resend.com/emails', {
         method: 'POST',
@@ -312,9 +314,8 @@ export async function onRequestPost(context: EventContext<Env, any, any>): Promi
       emailErrorDetail = resendErr?.message || String(resendErr);
       console.error('❌ [Contact API - Resend Exception]:', emailErrorDetail);
     }
-  }
-
-  if (!emailDelivered) {
+  } else {
+    emailProvider = 'formsubmit';
     try {
       const fsRes = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
         method: 'POST',
@@ -414,6 +415,8 @@ export async function onRequestPost(context: EventContext<Env, any, any>): Promi
     return new Response(
       JSON.stringify({
         success: false,
+        provider: emailProvider,
+        detail: emailErrorDetail.slice(0, 220),
         savedToCrm: supabaseSaved,
         error: isEs
           ? 'No pudimos entregar el correo en este momento. Por favor, escríbenos directo a hola@mynextbymusa.com.'
@@ -426,6 +429,7 @@ export async function onRequestPost(context: EventContext<Env, any, any>): Promi
   return new Response(
     JSON.stringify({
       success: true,
+      provider: emailProvider,
       message: isEs
         ? '¡Gracias! Hemos recibido tu propuesta y nos pondremos en contacto contigo muy pronto.'
         : 'Thank you! We received your proposal and will get in touch with you very soon.',
