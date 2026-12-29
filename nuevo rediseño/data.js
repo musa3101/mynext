@@ -1163,29 +1163,64 @@ export function initLangSwitcher(onChange) {
   });
 }
 
+const THEME_CHROME = {
+  light: { bg: '#061B2E', colorScheme: 'dark' },
+  dark: { bg: '#F5B2C0', colorScheme: 'light' },
+};
+
+function applyThemeChrome(theme) {
+  const mode = theme === 'dark' ? 'dark' : 'light';
+  const { bg, colorScheme } = THEME_CHROME[mode];
+  const root = document.documentElement;
+  root.setAttribute('data-theme', mode);
+  root.style.colorScheme = colorScheme;
+  root.style.backgroundColor = bg;
+
+  if (document.head) {
+    document.head.querySelectorAll('meta[name="theme-color"]').forEach((node) => node.remove());
+    const meta = document.createElement('meta');
+    meta.setAttribute('name', 'theme-color');
+    meta.setAttribute('id', 'mnx-theme-color');
+    meta.setAttribute('content', bg);
+    document.head.appendChild(meta);
+  }
+  return mode;
+}
+
 export function initThemeToggle(onThemeChange) {
   const btn = $('#theme-toggle');
-  const saved = safeGet(window.localStorage, THEME_KEY);
-  const initial = saved === 'dark' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', initial);
+  const readMode = () => (safeGet(window.localStorage, THEME_KEY) === 'dark' ? 'dark' : 'light');
+
+  const syncFromStorage = (notify = true) => {
+    const prev = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = applyThemeChrome(readMode());
+    if (btn) btn.setAttribute('aria-pressed', String(next === 'dark'));
+    if (notify && next !== prev) onThemeChange?.(next);
+  };
+
+  syncFromStorage(false);
+
   if (btn) {
-    btn.setAttribute('aria-pressed', String(initial === 'dark'));
     btn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       const next = current === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', next);
-      btn.setAttribute('aria-pressed', String(next === 'dark'));
       safeSet(window.localStorage, THEME_KEY, next);
+      applyThemeChrome(next);
+      btn.setAttribute('aria-pressed', String(next === 'dark'));
       onThemeChange?.(next);
     });
   }
 
   window.addEventListener('storage', (e) => {
     if (e.key !== THEME_KEY) return;
-    const next = e.newValue === 'dark' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
+    const next = applyThemeChrome(e.newValue === 'dark' ? 'dark' : 'light');
     if (btn) btn.setAttribute('aria-pressed', String(next === 'dark'));
     onThemeChange?.(next);
+  });
+
+  window.addEventListener('pageshow', () => syncFromStorage(true));
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncFromStorage(true);
   });
 }
 

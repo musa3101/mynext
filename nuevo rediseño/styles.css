@@ -53,6 +53,7 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   /* Modo Noche (data-theme="dark") — Logo VIOLETA + POMELO TIRANDO A ROSA (#F5B2C0) */
+  color-scheme: light;
   --bg: #F5B2C0;
   --surface: #FAD0DA;
   --surface-elevated: #FDE2E8;
@@ -124,6 +125,7 @@
 
 html[data-theme="light"] {
   /* Modo Día (DEFAULT) — Logo NARANJA + AZUL OSCURO MARINO (#061B2E) */
+  color-scheme: dark;
   --bg: #061B2E;
   --surface: #0D263E;
   --surface-elevated: #13314E;
@@ -215,6 +217,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   overflow-x: clip;
+  background-color: var(--bg);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -227,7 +230,7 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.4s ease, color 0.35s ease;
+  transition: color 0.2s ease;
 }
 
 img {
@@ -1125,8 +1128,7 @@ html[data-theme="light"] .manifesto-watermark {
 }
 
 .manifesto-lead-box,
-.manifesto-body-box,
-.manifesto-seal {
+.manifesto-body-box {
   position: relative;
   z-index: 1;
 }
@@ -1154,50 +1156,6 @@ html[data-theme="light"] .manifesto-body-box .body-copy {
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-
-.manifesto-seal {
-  margin-top: 28px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.manifesto-seal__mark {
-  width: 28px;
-  height: 28px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.manifesto-seal__mark img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.manifesto-seal__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-family: var(--font-mono);
-}
-
-.manifesto-seal__code {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--display-ink);
-}
-
-.manifesto-seal__loc {
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  color: var(--accent-text);
 }
 
 /* Proof & Guarantees 4-Column Hairline Strip */
@@ -4111,25 +4069,12 @@ html[data-theme="light"] .tdnn__star {
   font-size: clamp(2rem, 5vw, 4.2rem);
 }
 
-/* Footer isotipo seal & contact metadata (index.html) */
-.footer-iso-seal {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1.5px solid var(--line-strong);
-  box-shadow: var(--shadow-card);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-  flex-shrink: 0;
-}
-
-.footer-iso-seal img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+/* Footer contact metadata & standalone Palma coordinates (index.html) */
+.footer-coords {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
 }
 
 .footer-contact-meta {
@@ -4687,17 +4632,6 @@ button.filter-chip:not([data-filter]):active {
   margin: 0 12px;
   color: var(--accent-text);
   font-weight: 700;
-}
-
-/* 9. Footer isotipo seal -> clean unboxed brand mark */
-.footer-iso-seal {
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
 }
 
 /* 10. Tactile press physics on primary CTA & social links */
