@@ -1,5 +1,4 @@
 import {
-  CONTACT,
   PROJECTS,
   $,
   $$,
@@ -28,17 +27,16 @@ const uiCopy = {
     'btn.visit': 'VISITAR WEB EN VIVO',
     'btn.similar': 'RESERVAR CONSULTA SIMILAR →',
     'btn.pricing': 'VER PLANES Y PRECIOS ↗',
-    'story.challengeLabel': '01 · EL RETO',
-    'story.challengeTitle': '¿Qué necesitaba el negocio?',
-    'story.solutionLabel': '02 · QUÉ HAY DETRÁS',
-    'story.solutionTitle': 'Cómo lo resolvimos en MYNEXT',
     'deliv.kicker': '◊◊ TRABAJO REALIZADO',
-    'deliv.title': 'TODO LO QUE SE HA HECHO EN ESTE PROYECTO',
-    'tech.label': 'ÁREAS TRABAJADAS:',
+    'deliv.title': 'QUÉ HICIMOS EN ESTE PROYECTO',
     'related.kicker': '◊◊ SIGUE EXPLORANDO',
     'related.title': 'OTROS PROYECTOS REALES',
-    'related.all': 'VER TODOS (10) →',
+    'related.all': 'VER TODOS (5) →',
     'card.viewCase': 'VER QUÉ SE HIZO →',
+    'notfound.notice': 'El proyecto solicitado no está en el portfolio actual. Mostramos nuestro primer proyecto destacado.',
+    'legal.aviso': 'AVISO LEGAL',
+    'legal.privacidad': 'PRIVACIDAD',
+    'legal.cookies': 'COOKIES',
   },
   en: {
     skip: 'Skip to main content',
@@ -53,27 +51,31 @@ const uiCopy = {
     'btn.visit': 'VISIT LIVE SITE',
     'btn.similar': 'BOOK A SIMILAR PROJECT →',
     'btn.pricing': 'VIEW PLANS & PRICING ↗',
-    'story.challengeLabel': '01 · THE CHALLENGE',
-    'story.challengeTitle': 'What did the business need?',
-    'story.solutionLabel': '02 · BEHIND THE SCENES',
-    'story.solutionTitle': 'How we built it at MYNEXT',
-    'deliv.kicker': '◊◊ REAL DELIVERABLES',
-    'deliv.title': 'EVERYTHING BUILT FOR THIS PROJECT',
-    'tech.label': 'WHAT WE BUILT:',
+    'deliv.kicker': '◊◊ REAL WORK DELIVERED',
+    'deliv.title': 'WHAT WE BUILT FOR THIS PROJECT',
     'related.kicker': '◊◊ KEEP EXPLORING',
     'related.title': 'OTHER REAL PROJECTS',
-    'related.all': 'VIEW ALL (10) →',
+    'related.all': 'VIEW ALL (5) →',
     'card.viewCase': 'SEE WHAT WE BUILT →',
+    'notfound.notice': 'The requested project is no longer in the curated portfolio. Showing our featured case study instead.',
+    'legal.aviso': 'LEGAL NOTICE',
+    'legal.privacidad': 'PRIVACY',
+    'legal.cookies': 'COOKIES',
   },
 };
 
 function getCurrentProject() {
-  const slug = new URLSearchParams(window.location.search).get('slug');
-  return PROJECTS.find((p) => p.slug === slug) || PROJECTS[0];
+  const rawSlug = new URLSearchParams(window.location.search).get('slug');
+  const normalizedSlug = rawSlug === 'tacos-french-pere-garau' ? 'tacos-marrakech' : rawSlug;
+  const found = PROJECTS.find((p) => p.slug === normalizedSlug);
+  return {
+    project: found || PROJECTS[0],
+    notFound: Boolean(rawSlug && !found),
+  };
 }
 
 function render() {
-  const project = getCurrentProject();
+  const { project, notFound } = getCurrentProject();
   const dict = uiCopy[lang];
   syncLangBadges(lang);
 
@@ -82,9 +84,11 @@ function render() {
     if (dict[key]) el.textContent = dict[key];
   });
 
+  const nfBanner = $('#cp-notfound-banner');
+  if (nfBanner) nfBanner.hidden = !notFound;
+
   document.title = `${project.title} — MyNext by Musa`;
   $('#cp-meta-pill').textContent = `${project.sector[lang]} · ${project.location}`;
-  $('#cp-year').textContent = project.year;
   $('#cp-title').textContent = project.title;
   $('#cp-summary').textContent = project.summary[lang];
 
@@ -93,28 +97,12 @@ function render() {
 
   const cover = $('#cp-cover-img');
   cover.src = project.image;
-  cover.alt = project.title;
+  cover.width = project.imageW || 1280;
+  cover.height = project.imageH || 800;
+  cover.alt = `${project.title} — Mockup Desktop, Tablet y Móvil`;
 
-  $('#cp-stats').innerHTML = project.stats
-    .map(
-      (s) => `
-      <div class="metric-item">
-        <span class="metric-item__val">${s.value}</span>
-        <strong class="metric-item__label">${s.label[lang]}</strong>
-      </div>
-    `,
-    )
-    .join('');
-
-  $('#cp-challenge').textContent = project.challenge[lang];
-  $('#cp-solution').textContent = project.solution[lang];
-
-  $('#cp-deliverables').innerHTML = project.deliverables[lang]
+  $('#cp-services').innerHTML = project.services[lang]
     .map((item) => `<li class="deliverable-card">${item}</li>`)
-    .join('');
-
-  $('#cp-tech').innerHTML = project.tech
-    .map((t) => `<span class="meta-pill">${t}</span>`)
     .join('');
 
   const galSection = $('#cp-gallery-section');
@@ -126,7 +114,7 @@ function render() {
       .map(
         (g, idx) => `
         <button type="button" class="case-gallery-item" data-zoom-idx="${idx}">
-          <img src="${g.url}" alt="${g.caption[lang]}" loading="lazy" />
+          <img src="${g.url}" alt="${g.caption[lang]}" width="${g.w || 900}" height="${g.h || 1200}" loading="lazy" />
           <span>${g.caption[lang]}</span>
         </button>
       `,
@@ -162,7 +150,7 @@ function render() {
       (p) => `
       <a href="./proyecto.html?slug=${p.slug}" class="case-card">
         <div class="case-card__media">
-          <img src="${p.image}" alt="${p.title}" loading="lazy" />
+          <img src="${p.image}" alt="${p.title}" width="${p.imageW || 1280}" height="${p.imageH || 800}" loading="lazy" />
         </div>
         <div class="case-card__tags">
           <span class="case-sector-pill">${p.sector[lang]}</span>

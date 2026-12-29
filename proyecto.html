@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Caso de Estudio — MyNext by Musa</title>
-  <meta name="description" content="Descubre qué hay detrás de cada proyecto desarrollado por MyNext by Musa: estrategia, diseño web, cartas digitales QR, alérgenos e identidad física." />
+  <meta name="description" content="Servicios y soluciones reales desarrolladas por MyNext by Musa: diseño web, cartas digitales QR, reservas y material impreso." />
   <link rel="icon" type="image/svg+xml" href="/brand/favicon/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="/brand/favicon/favicon.ico" />
   <link rel="apple-touch-icon" href="/brand/favicon/apple-touch-icon.png" />
+  <link rel="preload" href="/brand/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/brand/fonts/PlusJakartaSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -20,8 +22,6 @@
       <a href="./index.html" class="brand-logo-link" aria-label="MyNext by Musa — Inicio">
         <img src="/brand/logos/Logo_Horizontal_Header_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-dark" width="196" height="44" />
         <img src="/brand/logos/Logo_Horizontal_Header_Naranja_FondoOscuro.svg" alt="MyNext by Musa" class="logo-desktop logo-for-light" width="196" height="44" />
-        <img src="/brand/logos/Isotipo_P03C_Lavanda_FondoClaro.svg" alt="MyNext by Musa" class="logo-mobile logo-for-dark" width="34" height="34" />
-        <img src="/brand/logos/Isotipo_P03C_Naranja_FondoOscuro.svg" alt="MyNext by Musa" class="logo-mobile logo-for-light" width="34" height="34" />
       </a>
 
       <nav class="nav-desktop" aria-label="Navegación principal">
@@ -89,21 +89,25 @@
         </div>
         <p>Palma de Mallorca · +34 673 109 486</p>
         <p>hola@mynextbymusa.com</p>
-        <p>consulta@mynextbymusa.com</p>
+        <p>soporte@mynextbymusa.com</p>
       </div>
     </div>
   </dialog>
 
   <main id="main-content" class="case-page">
-    <!-- CASE STUDY HERO -->
+    <!-- CASE STUDY HERO (Lean & Direct) -->
     <section class="case-hero">
       <img src="/brand/logos/Isotipo_P03C_Mono_Negro.svg" alt="" class="section-watermark section-watermark--subhero logo-for-dark" aria-hidden="true" width="280" height="280" />
       <img src="/brand/logos/Isotipo_P03C_Mono_Blanco.svg" alt="" class="section-watermark section-watermark--subhero logo-for-light" aria-hidden="true" width="280" height="280" />
       <div class="mc-container">
+        <div id="cp-notfound-banner" class="case-notfound-banner" role="status" hidden>
+          <span data-i18n="notfound.notice">Proyecto no encontrado en el portfolio actual. Mostrando proyecto destacado.</span>
+          <a href="./index.html#proyectos" class="filter-chip" data-i18n="back.all">← TODOS LOS PROYECTOS</a>
+        </div>
+
         <div class="case-breadcrumb">
           <a href="./index.html#proyectos" class="filter-chip" data-i18n="back.all">← TODOS LOS PROYECTOS</a>
           <span id="cp-meta-pill" class="case-sector-pill"></span>
-          <span id="cp-year" class="case-year-pill"></span>
         </div>
 
         <h1 id="cp-title" class="display-h2 case-hero__title"></h1>
@@ -128,45 +132,21 @@
           </a>
         </div>
 
-        <div id="cp-stats" class="metrics-strip case-stats-strip"></div>
-
         <div class="case-cover">
-          <img id="cp-cover-img" src="" alt="" />
+          <img id="cp-cover-img" src="/brand/portfolio/ecuaplac-mockup.webp" alt="" width="1280" height="800" fetchpriority="high" />
         </div>
       </div>
     </section>
 
-    <!-- CHALLENGE & SOLUTION -->
-    <section class="case-story">
-      <div class="mc-container case-story__grid">
-        <article class="case-story__card">
-          <span class="eyebrow-lead is-mono-kicker" data-i18n="story.challengeLabel">01 · EL RETO</span>
-          <h2 class="case-story__heading" data-i18n="story.challengeTitle">¿Qué necesitaba el negocio?</h2>
-          <p id="cp-challenge" class="body-copy"></p>
-        </article>
-
-        <article class="case-story__card case-story__card--accent">
-          <span class="eyebrow-lead is-mono-kicker" data-i18n="story.solutionLabel">02 · QUÉ HAY DETRÁS</span>
-          <h2 class="case-story__heading" data-i18n="story.solutionTitle">Cómo lo resolvimos en MYNEXT</h2>
-          <p id="cp-solution" class="body-copy"></p>
-        </article>
-      </div>
-    </section>
-
-    <!-- DELIVERABLES -->
+    <!-- REAL SERVICES DELIVERED (Qué se hizo realmente) -->
     <section class="case-deliverables">
       <div class="mc-container">
         <div class="case-section-head">
           <p class="eyebrow-lead is-mono-kicker" data-i18n="deliv.kicker">◊◊ TRABAJO REALIZADO</p>
-          <h2 class="display-h2 case-section-title" data-i18n="deliv.title">TODO LO QUE SE HA HECHO EN ESTE PROYECTO</h2>
+          <h2 class="display-h2 case-section-title" data-i18n="deliv.title">QUÉ HICIMOS EN ESTE PROYECTO</h2>
         </div>
 
-        <ul id="cp-deliverables" class="deliverables-grid"></ul>
-
-        <div class="case-tech-row">
-          <span class="eyebrow-lead is-mono-kicker" data-i18n="tech.label">ÁREAS TRABAJADAS:</span>
-          <div id="cp-tech" class="mc-dialog__tags"></div>
-        </div>
+        <ul id="cp-services" class="deliverables-grid"></ul>
       </div>
     </section>
 
@@ -181,7 +161,7 @@
       </div>
     </section>
 
-    <!-- VERIFIED CLIENT TESTIMONIAL (Only if available) -->
+    <!-- VERIFIED CLIENT TESTIMONIAL (Only if real client quote exists) -->
     <section id="cp-testimonial-section" class="case-testimonial-section" hidden>
       <div class="mc-container">
         <div class="case-testimonial-card">
@@ -195,7 +175,7 @@
       </div>
     </section>
 
-    <!-- RELATED PROJECTS -->
+    <!-- RELATED PROJECTS (Strictly from the 5 selected real projects) -->
     <section class="case-related">
       <div class="mc-container">
         <div class="case-section-head case-related__head">
@@ -203,7 +183,7 @@
             <p class="eyebrow-lead is-mono-kicker" data-i18n="related.kicker">◊◊ SIGUE EXPLORANDO</p>
             <h2 class="display-h2 case-section-title" data-i18n="related.title">OTROS PROYECTOS REALES</h2>
           </div>
-          <a href="./index.html#proyectos" class="filter-chip" data-i18n="related.all">VER TODOS (10) →</a>
+          <a href="./index.html#proyectos" class="filter-chip" data-i18n="related.all">VER TODOS (5) →</a>
         </div>
         <div id="cp-related" class="portfolio-grid case-related__grid"></div>
       </div>
@@ -213,13 +193,16 @@
   <!-- FOOTER -->
   <footer class="site-footer case-footer">
     <div class="mc-container footer-legal">
-      <span>© 2026 MyNext by Musa · Palma de Mallorca</span>
+      <span>© 2026 MyNext by Musa · Musa Abdul (DNI 55237858T) · Palma de Mallorca</span>
       <div class="footer-legal__links">
         <a href="./index.html" data-i18n="nav.home">INICIO</a>
         <a href="./planes.html" data-i18n="nav.pricing">PRECIOS ↗</a>
+        <a href="./aviso-legal.html" data-i18n="legal.aviso">AVISO LEGAL</a>
+        <a href="./privacidad.html" data-i18n="legal.privacidad">PRIVACIDAD</a>
+        <a href="./cookies.html" data-i18n="legal.cookies">COOKIES</a>
         <a href="tel:+34673109486">+34 673 109 486</a>
         <a href="mailto:hola@mynextbymusa.com">HOLA@MYNEXTBYMUSA.COM</a>
-        <a href="mailto:consulta@mynextbymusa.com">CONSULTA@MYNEXTBYMUSA.COM</a>
+        <a href="mailto:soporte@mynextbymusa.com">SOPORTE@MYNEXTBYMUSA.COM</a>
       </div>
     </div>
   </footer>
