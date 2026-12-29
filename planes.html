@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Planes y Precios — MyNext by Musa</title>
-  <meta name="description" content="Tarifas claras y transparentes de MyNext by Musa: Plan Básico (280€), Plan Business (380€), Cartas Digitales QR y Visibilidad Local. Sin letra pequeña." />
+  <meta name="description" content="Tarifas claras de MyNext by Musa: Plan Básico (350€) y Plan Business (500€) en pago único, acompañamiento post-entrega y servicios independientes a medida." />
   <link rel="icon" type="image/svg+xml" href="/brand/favicon/favicon.svg" />
   <link rel="icon" type="image/x-icon" href="/brand/favicon/favicon.ico" />
   <link rel="apple-touch-icon" href="/brand/favicon/apple-touch-icon.png" />
@@ -117,14 +117,14 @@
       <img src="/brand/logos/Isotipo_P03C_Mono_Blanco.svg" alt="" class="section-watermark section-watermark--subhero logo-for-light" aria-hidden="true" width="280" height="280" />
       <div class="mc-container">
         <div class="services-head">
-          <p class="eyebrow-lead is-mono-kicker" data-i18n="planes.kicker">◊◊ TARIFAS TRANSPARENTES · SIN LETRA PEQUEÑA</p>
+          <p class="eyebrow-lead is-mono-kicker" data-i18n="planes.kicker">◊◊ PRECIOS TRANSPARENTES · SIN LETRA PEQUEÑA</p>
           <h1 class="display-h2 services-title" data-i18n="planes.title">PLANES Y PRECIOS CLAROS</h1>
           <div class="services-subgrid">
             <p class="body-copy" data-i18n="planes.p1">
-              Sin sorpresas ni presupuestos inflados de agencia. Trabajas directamente conmigo y el 100% de tu web y dominio quedan a tu nombre.
+              Dos planes de pago único con precio cerrado: Básico (350€) y Business (500€). Sin suscripciones obligatorias ni sorpresas: tu web y tu dominio quedan siempre a tu nombre.
             </p>
             <p class="body-copy" data-i18n="planes.p2">
-              Elige el plan que mejor encaje con tu negocio o reserva una llamada si necesitas una carta QR, una aplicación propia o algo a medida.
+              ¿Ya tienes tu web o buscas algo distinto? También ofrecemos acompañamiento y mejoras post-entrega, además de servicios independientes a medida con presupuesto privado.
             </p>
           </div>
         </div>
@@ -144,6 +144,35 @@
 
         <!-- 3 Real Footnotes from original planes/index.html -->
         <div id="planes-notes-grid" class="plan-notes-grid"></div>
+      </div>
+    </section>
+
+    <!-- POST-LAUNCH OPTIONS -->
+    <section id="post-entrega" class="post-launch-section" aria-labelledby="post-entrega-heading">
+      <div class="mc-container">
+        <p class="eyebrow-lead is-mono-kicker" data-i18n="post.kicker">◊◊ DESPUÉS DEL LANZAMIENTO</p>
+        <h2 id="post-entrega-heading" class="display-h2 post-launch-title" data-i18n="post.title">CUIDAMOS Y HACEMOS CRECER TU WEB</h2>
+        <p class="body-copy post-launch-lead" data-i18n="post.lead">
+          Cuando tu proyecto ya está en marcha, puedes contar con nosotros de forma puntual o continua. Dos opciones claras, siempre a medida y con presupuesto privado según tus necesidades.
+        </p>
+        <div id="planes-postlaunch-grid" class="post-launch-grid"></div>
+      </div>
+    </section>
+
+    <!-- EXTRA / STANDALONE SERVICES -->
+    <section id="otros-servicios" class="extra-services-section" aria-labelledby="extras-heading">
+      <div class="mc-container">
+        <div class="extra-services-head">
+          <p class="eyebrow-lead is-mono-kicker" data-i18n="extras.kicker">◊◊ SOLUCIONES INDEPENDIENTES Y A MEDIDA</p>
+          <h2 id="extras-heading" class="display-h2 extra-services-title" data-i18n="extras.title">OTROS SERVICIOS</h2>
+          <p class="body-copy extra-services-lead" data-i18n="extras.lead">
+            Todos estos servicios se pueden añadir a tu nueva web o contratar de forma completamente independiente, sin necesidad de hacer un plan web completo. Cuéntanos qué necesitas y te preparamos una propuesta privada.
+          </p>
+        </div>
+        <div class="extra-services-layout">
+          <div id="planes-extras-list" class="extra-services-list"></div>
+          <aside id="planes-extras-stage" class="extra-services-stage" aria-live="polite"></aside>
+        </div>
       </div>
     </section>
 
@@ -178,14 +207,27 @@
         <a href="./index.html" data-i18n="nav.home">INICIO</a>
         <a href="./index.html#proyectos" data-i18n="nav.projects">MIS PROYECTOS</a>
         <a href="tel:+34673109486">+34 673 109 486</a>
-        <a href="./aviso-legal.html">AVISO LEGAL</a>
-        <a href="./privacidad.html">PRIVACIDAD</a>
-        <a href="./cookies.html">COOKIES</a>
+        <a href="./aviso-legal.html" data-i18n="legal.aviso">AVISO LEGAL</a>
+        <a href="./privacidad.html" data-i18n="legal.privacidad">PRIVACIDAD</a>
+        <a href="./cookies.html" data-i18n="legal.cookies">COOKIES</a>
         <a href="mailto:hola@mynextbymusa.com">HOLA@MYNEXTBYMUSA.COM</a>
         <a href="mailto:soporte@mynextbymusa.com">SOPORTE@MYNEXTBYMUSA.COM</a>
       </div>
     </div>
   </footer>
+
+  <!-- IMAGE ZOOM DIALOG -->
+  <dialog id="planes-img-zoom-dialog" class="mc-dialog mc-dialog--zoom" aria-labelledby="planes-zoom-caption">
+    <div class="mc-dialog__panel">
+      <div class="mc-dialog__head">
+        <p id="planes-zoom-caption" class="body-copy"></p>
+        <button type="button" class="drawer-close" data-close-dialog aria-label="Cerrar imagen">✕</button>
+      </div>
+      <div class="mc-dialog__body">
+        <img id="planes-zoom-img" src="" alt="" class="case-zoom-img" />
+      </div>
+    </div>
+  </dialog>
 
   <!-- FLOATING THEME TOGGLE -->
   <button type="button" id="theme-toggle" class="tdnn" aria-label="Cambiar entre modo Día Azul Oscuro (Naranja) y modo Noche Pomelo-Rosa (Violeta)" aria-pressed="false">
