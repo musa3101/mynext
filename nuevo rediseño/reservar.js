@@ -79,35 +79,35 @@ const I18N = {
 };
 
 const CAL_CSS_VARS_PER_THEME = {
-  dark: {
-    'cal-brand': '#F15B21',
-    'cal-brand-emphasis': '#FF7A45',
-    'cal-brand-text': '#FFFFFF',
-    'cal-bg': '#061B2E',
-    'cal-bg-emphasis': '#0B2742',
-    'cal-bg-subtle': '#082138',
-    'cal-bg-muted': '#0A2540',
-    'cal-border': 'rgba(244, 247, 251, 0.12)',
-    'cal-border-subtle': 'rgba(244, 247, 251, 0.08)',
-    'cal-border-booker': 'transparent',
-    'cal-text': '#F4F7FB',
-    'cal-text-emphasis': '#FFFFFF',
-    'cal-text-muted': '#B8C7D9',
-  },
   light: {
-    'cal-brand': '#7C3AED',
-    'cal-brand-emphasis': '#4C1D95',
+    'cal-brand': '#F15B21',
+    'cal-brand-emphasis': '#D94A14',
     'cal-brand-text': '#FFFFFF',
-    'cal-bg': '#F5B2C0',
-    'cal-bg-emphasis': '#F9C5D0',
-    'cal-bg-subtle': '#F7BCC8',
-    'cal-bg-muted': '#F2A3B4',
-    'cal-border': 'rgba(27, 13, 46, 0.16)',
-    'cal-border-subtle': 'rgba(27, 13, 46, 0.10)',
-    'cal-border-booker': 'transparent',
-    'cal-text': '#1B0D2E',
-    'cal-text-emphasis': '#1B0D2E',
-    'cal-text-muted': '#4A2B66',
+    'cal-bg': '#FFFFFF',
+    'cal-bg-emphasis': '#F3F4F6',
+    'cal-bg-subtle': '#F8FAFC',
+    'cal-bg-muted': '#F1F5F9',
+    'cal-border': '#E2E8F0',
+    'cal-border-subtle': '#EEF2F6',
+    'cal-border-booker': '#E2E8F0',
+    'cal-text': '#0F172A',
+    'cal-text-emphasis': '#061B2E',
+    'cal-text-muted': '#475569',
+  },
+  dark: {
+    'cal-brand': '#7C3AED',
+    'cal-brand-emphasis': '#6D28D9',
+    'cal-brand-text': '#FFFFFF',
+    'cal-bg': '#09090B',
+    'cal-bg-emphasis': '#18181B',
+    'cal-bg-subtle': '#111114',
+    'cal-bg-muted': '#141418',
+    'cal-border': 'rgba(255, 255, 255, 0.14)',
+    'cal-border-subtle': 'rgba(255, 255, 255, 0.08)',
+    'cal-border-booker': 'rgba(255, 255, 255, 0.12)',
+    'cal-text': '#F4F4F5',
+    'cal-text-emphasis': '#FFFFFF',
+    'cal-text-muted': '#A1A1AA',
   },
 };
 
@@ -184,8 +184,8 @@ function showThankYou(detailsText = '') {
 }
 
 function currentCalTheme() {
-  // data-theme="light" is Azul Oscuro (#061B2E) -> dark Cal UI; data-theme="dark" is Pomelo-Rosa (#F5B2C0) -> light Cal UI
-  return document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  // Día (Azul Oscuro) -> calendario blanco ('light') con acento naranja; Noche (Pomelo-Rosa) -> calendario negro oscuro ('dark') con acento violeta
+  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
 
 function currentCalBrandColor() {

@@ -4166,11 +4166,11 @@ html[data-theme="light"] .tdnn__star {
   max-width: 60ch;
 }
 
-/* Full-bleed edge-to-edge on mobile (zero box, zero frame, zero borders) */
+/* High-contrast card surface on mobile (white on Navy Day, black on Pomelo Night) */
 .booking-stage {
   width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 0 12px;
   background: transparent;
   border: none;
   border-radius: 0;
@@ -4181,8 +4181,14 @@ html[data-theme="light"] .tdnn__star {
 #my-cal-inline {
   width: 100%;
   min-height: calc(100svh - 170px);
-  overflow: visible;
-  background: transparent;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] #my-cal-inline {
+  background: #09090B;
 }
 
 #my-cal-inline iframe,
@@ -4299,6 +4305,14 @@ html[data-theme="light"] .tdnn__star {
   #my-cal-inline iframe,
   .cal-fallback-iframe {
     min-height: calc(100svh - 210px);
+  }
+
+  #my-cal-inline,
+  html[data-theme="dark"] #my-cal-inline {
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
   }
 }
 
