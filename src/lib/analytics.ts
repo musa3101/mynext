@@ -86,7 +86,7 @@ export function initAnalyticsListeners(): void {
   });
 
   // 2. Formulario de contacto
-  const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
+  const contactForm = document.getElementById('email-contact-form') as HTMLFormElement | null;
   if (contactForm) {
     contactForm.addEventListener('submit', () => {
       const projectTypeInput = contactForm.querySelector<HTMLSelectElement | HTMLInputElement>('[name="project_type"], select');

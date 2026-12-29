@@ -17,6 +17,7 @@ interface Env {
   VITE_SUPABASE_ANON_KEY?: string;
   SUPABASE_SERVICE_ROLE_KEY?: string;
   RESEND_API_KEY?: string;
+  RESEND_FROM_EMAIL?: string;
   CALLMEBOT_PHONE?: string;
   CALLMEBOT_API_KEY?: string;
   LEAD_WEBHOOK_URL?: string;
@@ -47,7 +48,7 @@ interface ContactPayload {
 
 const DEFAULT_SUPABASE_URL = 'https://elfdkbqlvawaprgidqhd.supabase.co';
 const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_9qAEy3xuzB8HU2wSW1e36w_n051oO66';
-const DEFAULT_TARGET_EMAIL = 'mynextbymusa@gmail.com';
+const DEFAULT_TARGET_EMAIL = 'hola@mynextbymusa.com';
 const DEFAULT_CALLMEBOT_PHONE = '34673109486';
 const DEFAULT_CALLMEBOT_API_KEY = '2243347';
 const DEFAULT_RESEND_API_KEY = '';
@@ -223,9 +224,10 @@ export async function onRequestPost(context: EventContext<Env, any, any>): Promi
   // 6. Registro Soberano de Lead en Supabase (Solo leads verificados)
   const supabaseUrl = (env.VITE_SUPABASE_URL || DEFAULT_SUPABASE_URL).replace(/\/$/, '');
   const supabaseKey = env.SUPABASE_SERVICE_ROLE_KEY || env.VITE_SUPABASE_ANON_KEY || DEFAULT_SUPABASE_ANON_KEY;
+  let supabaseSaved = false;
 
   try {
-    await fetch(`${supabaseUrl}/rest/v1/mynext_client_emails`, {
+    const sbRes = await fetch(`${supabaseUrl}/rest/v1/mynext_client_emails`, {
       method: 'POST',
       headers: {
         apikey: supabaseKey,
@@ -248,19 +250,115 @@ export async function onRequestPost(context: EventContext<Env, any, any>): Promi
       }),
       signal: AbortSignal.timeout(4000),
     });
+    if (sbRes.ok) {
+      supabaseSaved = true;
+    } else {
+      console.warn('⚠️ [Contact API - Supabase Insert Error]:', sbRes.status, await sbRes.text().catch(() => ''));
+    }
   } catch (supabaseErr) {
     console.warn('⚠️ [Contact API - Supabase Insert Warning]:', supabaseErr);
   }
 
-  // 7. Notificaciones en Segundo Plano (WhatsApp CallMeBot + Email Resend/Fallback)
-  // Se ejecutan con context.waitUntil para que el usuario reciba su respuesta en <200ms
+  // 7. Envío real de correo (verificando res.ok) + alertas en segundo plano
   const targetEmail = env.FORMSUBMIT_TARGET_EMAIL || DEFAULT_TARGET_EMAIL;
   const targetPhone = env.CALLMEBOT_PHONE || DEFAULT_CALLMEBOT_PHONE;
   const callmebotApiKey = env.CALLMEBOT_API_KEY || DEFAULT_CALLMEBOT_API_KEY;
+  const resendApiKey = env.RESEND_API_KEY || DEFAULT_RESEND_API_KEY;
+  const resendFrom = env.RESEND_FROM_EMAIL || 'MYNEXT Leads <onboarding@resend.dev>';
 
-  const asyncDispatch = async () => {
-    // 7A. Alerta Instantánea por WhatsApp (CallMeBot)
-    // Minimización de PII: no enviamos datos de contacto sensibles ni mensaje completo por GET URL
+  const emailSubject = isEs
+    ? `🚀 Nueva Solicitud de Proyecto Web: ${name} (${projectType})`
+    : `🚀 New Web Project Request: ${name} (${projectType})`;
+
+  let emailDelivered = false;
+  let emailErrorDetail = '';
+
+  if (resendApiKey) {
+    try {
+      const resendRes = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: resendFrom,
+          to: [targetEmail],
+          reply_to: email,
+          subject: emailSubject,
+          html: `
+            <h2>🚀 Nueva Solicitud de Propuesta Web</h2>
+            <table cellpadding="8" style="border-collapse: collapse; width: 100%; max-width: 600px; font-family: sans-serif;">
+              <tr><td style="font-weight: bold; background: #f4f4f4;">Cliente:</td><td>${escapeHtml(name)}</td></tr>
+              <tr><td style="font-weight: bold; background: #f4f4f4;">Email:</td><td><a href="mailto:${encodeURIComponent(email)}">${escapeHtml(email)}</a></td></tr>
+              <tr><td style="font-weight: bold; background: #f4f4f4;">Teléfono / WhatsApp:</td><td>${escapeHtml(phone || 'No especificado')}</td></tr>
+              <tr><td style="font-weight: bold; background: #f4f4f4;">Tipo de Proyecto:</td><td>${escapeHtml(projectType)}</td></tr>
+              <tr><td style="font-weight: bold; background: #f4f4f4;">Plan de Interés:</td><td>${escapeHtml(budget)}</td></tr>
+              <tr><td style="font-weight: bold; background: #f4f4f4;">Detalles / Mensaje:</td><td>${escapeHtml(message || 'Sin mensaje adicional').replace(/\n/g, '<br>')}</td></tr>
+              <tr><td style="font-weight: bold; background: #f4f4f4;">Página de Origen:</td><td>${escapeHtml(sourcePage)}</td></tr>
+              <tr><td style="font-weight: bold; background: #f4f4f4;">Seguridad:</td><td>Cloudflare Turnstile Verified ✓</td></tr>
+            </table>
+          `,
+        }),
+        signal: AbortSignal.timeout(4500),
+      });
+      if (resendRes.ok) {
+        emailDelivered = true;
+      } else {
+        emailErrorDetail = `Resend ${resendRes.status}: ${await resendRes.text().catch(() => '')}`;
+        console.error('❌ [Contact API - Resend Error]:', emailErrorDetail);
+      }
+    } catch (resendErr: any) {
+      emailErrorDetail = resendErr?.message || String(resendErr);
+      console.error('❌ [Contact API - Resend Exception]:', emailErrorDetail);
+    }
+  }
+
+  if (!emailDelivered) {
+    try {
+      const fsRes = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: emailSubject,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: '',
+          "Cliente / Negocio": name,
+          "Email de Contacto": email,
+          "Teléfono / WhatsApp": phone || (isEs ? 'No especificado' : 'Not specified'),
+          "Tipo de Proyecto": projectType,
+          "Plan de Interés": budget,
+          "Detalles / Idea del Proyecto": message,
+          "Página de Origen": sourcePage,
+          "Idioma": lang.toUpperCase(),
+          "Seguridad Cloudflare": "Turnstile Verified ✓",
+        }),
+        signal: AbortSignal.timeout(4000),
+      });
+      if (fsRes.ok) {
+        const fsJson = (await fsRes.json().catch(() => ({}))) as { success?: boolean | string };
+        if (fsJson.success !== false && fsJson.success !== 'false') {
+          emailDelivered = true;
+        } else {
+          emailErrorDetail = `FormSubmit rejected: ${JSON.stringify(fsJson)}`;
+          console.error('❌ [Contact API - FormSubmit Rejected]:', emailErrorDetail);
+        }
+      } else {
+        emailErrorDetail = `FormSubmit ${fsRes.status}: ${await fsRes.text().catch(() => '')}`;
+        console.error('❌ [Contact API - FormSubmit Error]:', emailErrorDetail);
+      }
+    } catch (fsErr: any) {
+      emailErrorDetail = fsErr?.message || String(fsErr);
+      console.error('❌ [Contact API - FormSubmit Exception]:', emailErrorDetail);
+    }
+  }
+
+  // Alertas secundarias en segundo plano (CallMeBot + Webhook opcional)
+  const asyncAlerts = async () => {
     try {
       const waMsg = [
         '🚀 *NUEVO LEAD EN MYNEXT* 🚀',
@@ -274,12 +372,14 @@ export async function onRequestPost(context: EventContext<Env, any, any>): Promi
       ].join('\n');
 
       const waUrl = `https://api.callmebot.com/whatsapp.php?phone=${targetPhone}&text=${encodeURIComponent(waMsg)}&apikey=${callmebotApiKey}`;
-      await fetch(waUrl, { signal: AbortSignal.timeout(4000) });
+      const waRes = await fetch(waUrl, { signal: AbortSignal.timeout(4000) });
+      if (!waRes.ok) {
+        console.warn('⚠️ [Contact API - WhatsApp Alert Status]:', waRes.status);
+      }
     } catch (waErr) {
       console.warn('⚠️ [Contact API - WhatsApp Alert Warning]:', waErr);
     }
 
-    // 7B. Webhook Redundante Opcional (Discord / Slack / Zapier / Make / N8N)
     if (env.LEAD_WEBHOOK_URL) {
       try {
         await fetch(env.LEAD_WEBHOOK_URL, {
@@ -301,84 +401,28 @@ export async function onRequestPost(context: EventContext<Env, any, any>): Promi
         console.warn('⚠️ [Contact API - Webhook Dispatch Warning]:', whErr);
       }
     }
-
-    // 7C. Notificación por Correo Electrónico (Resend API o Fallback FormSubmit con Timeout)
-    try {
-      const emailSubject = isEs
-        ? `🚀 Nueva Solicitud de Proyecto Web: ${name} (${projectType})`
-        : `🚀 New Web Project Request: ${name} (${projectType})`;
-
-      const resendApiKey = env.RESEND_API_KEY || DEFAULT_RESEND_API_KEY;
-
-      if (resendApiKey) {
-        // Vía Resend (Entrega garantizada sin caídas)
-        await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${resendApiKey}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            from: 'MYNEXT Leads <onboarding@resend.dev>',
-            to: [targetEmail],
-            reply_to: email,
-            subject: emailSubject,
-            html: `
-              <h2>🚀 Nueva Solicitud de Propuesta Web</h2>
-              <table cellpadding="8" style="border-collapse: collapse; width: 100%; max-width: 600px; font-family: sans-serif;">
-                <tr><td style="font-weight: bold; background: #f4f4f4;">Cliente:</td><td>${escapeHtml(name)}</td></tr>
-                <tr><td style="font-weight: bold; background: #f4f4f4;">Email:</td><td><a href="mailto:${encodeURIComponent(email)}">${escapeHtml(email)}</a></td></tr>
-                <tr><td style="font-weight: bold; background: #f4f4f4;">Teléfono / WhatsApp:</td><td>${escapeHtml(phone || 'No especificado')}</td></tr>
-                <tr><td style="font-weight: bold; background: #f4f4f4;">Tipo de Proyecto:</td><td>${escapeHtml(projectType)}</td></tr>
-                <tr><td style="font-weight: bold; background: #f4f4f4;">Plan de Interés:</td><td>${escapeHtml(budget)}</td></tr>
-                <tr><td style="font-weight: bold; background: #f4f4f4;">Detalles / Mensaje:</td><td>${escapeHtml(message || 'Sin mensaje adicional').replace(/\n/g, '<br>')}</td></tr>
-                <tr><td style="font-weight: bold; background: #f4f4f4;">Página de Origen:</td><td>${escapeHtml(sourcePage)}</td></tr>
-                <tr><td style="font-weight: bold; background: #f4f4f4;">Seguridad:</td><td>Cloudflare Turnstile Verified ✓</td></tr>
-              </table>
-            `,
-          }),
-          signal: AbortSignal.timeout(4000),
-        });
-      } else {
-        // Fallback FormSubmit con timeout estricto de 2.5 segundos para no colgar peticiones en caso de caída del proveedor
-        await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            _subject: emailSubject,
-            _template: 'table',
-            _captcha: 'false',
-            _honey: '',
-            "Cliente / Negocio": name,
-            "Email de Contacto": email,
-            "Teléfono / WhatsApp": phone || (isEs ? 'No especificado' : 'Not specified'),
-            "Tipo de Proyecto": projectType,
-            "Plan de Interés": budget,
-            "Detalles / Idea del Proyecto": message,
-            "Página de Origen": sourcePage,
-            "Idioma": lang.toUpperCase(),
-            "Seguridad Cloudflare": "Turnstile Verified ✓",
-          }),
-          signal: AbortSignal.timeout(2500),
-        });
-      }
-    } catch (emailErr) {
-      console.warn('⚠️ [Contact API - Email Dispatch Warning]:', emailErr);
-    }
   };
 
-  // Desacoplar las notificaciones del ciclo de vida de la respuesta al cliente
   if (context && typeof context.waitUntil === 'function') {
-    context.waitUntil(asyncDispatch());
+    context.waitUntil(asyncAlerts());
   } else {
-    // Si corre en un entorno simulado sin waitUntil
-    void asyncDispatch();
+    void asyncAlerts();
   }
 
-  // 8. Respuesta de Éxito Inmediata al Cliente
+  // 8. Respuesta real según si se entregó el correo o se guardó el lead
+  if (!emailDelivered) {
+    return new Response(
+      JSON.stringify({
+        success: false,
+        savedToCrm: supabaseSaved,
+        error: isEs
+          ? 'No pudimos entregar el correo en este momento. Por favor, escríbenos directo a hola@mynextbymusa.com.'
+          : 'Could not deliver the email right now. Please write directly to hola@mynextbymusa.com.',
+      }),
+      { status: 502, headers: { 'Content-Type': 'application/json' } }
+    );
+  }
+
   return new Response(
     JSON.stringify({
       success: true,
